@@ -14,6 +14,7 @@ type: software
 authors:
   - family-names: "Salavatov"
     given-names: "Rustam"
+    orcid: "https://orcid.org/0009-0002-1620-1897"
     alias: "fortunto2"
     affiliation: "SuperDuperAI"
 keywords:
