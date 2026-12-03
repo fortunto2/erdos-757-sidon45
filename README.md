@@ -7,7 +7,8 @@ of optimisation constants. The constant is the largest c such that every (4,5)-s
 n reals contains a Sidon subset of size c·n. A (4,5)-set is a set in which every 4
 points determine at least 5 distinct differences. Ma–Tang (arXiv 2602.23282, 2026) prove
 9/17 ≤ c ≤ 4/7; a self-similar family (erdosproblemaday.com, 2026-10-17) gives c ≤ 5/9,
-with 65 points in its first set below 4/7.
+with 65 points in its first set below 4/7. The smallest known set below 4/7 has 30 points
+(h = 17, K. Choi, doi:10.5281/zenodo.24651310), so the open range is 25 ≤ n ≤ 29.
 
 ## Results
 

@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+cff-version: 1.2.1
 message: "If you use these results or code, please cite them as below."
 title: "Erdős Problem #757: no (4,5)-set with Sidon ratio below 4/7 on fewer than 25 points, and the 14-point classification"
 abstract: >-
@@ -28,7 +28,7 @@ license: MIT
 doi: "10.5281/zenodo.23494596"
 repository-code: "https://github.com/fortunto2/erdos-757-sidon45"
 date-released: 2026-12-03
-version: 1.2.0
+version: 1.2.1
 references:
   - type: article
     title: "Largest Sidon subsets in weak Sidon sets"
