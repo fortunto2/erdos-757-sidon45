@@ -9,10 +9,11 @@
 \newcommand{\cH}{\mathcal{H}}
 
 \title[Small $(4,5)$-sets and Sidon subsets]{Small $(4,5)$-sets with few Sidon elements:\\
-a computer-assisted study of Erd\H{o}s Problem \#757}
+an independent computer-assisted verification for Erd\H{o}s Problem \#757}
 \author{Rustam Salavatov}
 \address{SuperDuperAI, Antalya, T\"urkiye}
 \email{info@superduperai.co}
+\urladdr{ORCID: \url{https://orcid.org/0009-0002-1620-1897}}
 \date{\today}
 
 \begin{document}
@@ -24,13 +25,15 @@ that every $(4,5)$-set $A$ contains a Sidon subset of size $c|A|$. Ma and Tang s
 $9/17\le c\le 4/7$, the upper bound coming from a $14$-point set. We study the
 smallest sets. By the Henning--Yeo transversal bound, within $n\le 24$ points the only
 shapes that could go below $4/7$ are $(n,h)=(16,9)$, $(18,10)$, $(20,11)$, $(22,12)$ and
-$(23,13)$, where $h$ is the largest Sidon subset. Exhaustive, isomorph-free enumerations of
-linear $3$-graphs, combined with an exact rank test for realisability, rule out all five.
-The cases $n=16$, $18$ and $20$ do not use the Henning--Yeo bound; $n=22$ and $23$ do, and
-so does the list of shapes itself. Hence every $(4,5)$-set with Sidon ratio below $4/7$ has
-at least $25$ points, while the smallest known example has $30$. We also classify the $14$-point
-$(4,5)$-sets with $h=8$: each has exactly $12$ three-term progressions and one of $9$
-progression-hypergraph types.
+$(23,13)$, where $h$ is the largest Sidon subset. All five were first ruled out by
+Turcotte's computer-assisted certificates (October 2026), through an induction on the
+inequality $11\tau\le 3n+2m$. We verify them independently with a different method:
+exhaustive, isomorph-free enumerations of linear $3$-graphs along minimum- and maximum-degree
+deletion chains, combined with an exact rank test for realisability. The cases $n=16$, $18$
+and $20$ do not use the Henning--Yeo bound; $n=22$ and $23$ do. Hence every $(4,5)$-set with
+Sidon ratio below $4/7$ has at least $25$ points, while the smallest known example (Gill) has
+$30$. We also confirm that every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term
+progressions, and show that its progression hypergraph is one of $9$ isomorphism types.
 \end{abstract}
 
 \maketitle
@@ -50,13 +53,24 @@ reweighted Henning--Yeo lower bound $c\ge 9001/17000$ have been checked in Lean~
 both are recorded, as unverified, on the page for $C_{5b}$ in Tao's repository of optimisation
 constants~\cite{Tao5b}. That page also lists exact values of $f(n)$ for $6\le n\le 15$ and for
 $n=17,19,21$, where an explicit set meets the Henning--Yeo lower bound~\cite{SK26}, and reports
-that a heuristic search at $n=16,18,20,22,23$ found nothing below $\lceil 4n/7\rceil$. The
-theorem below makes that negative search result rigorous for $n\le 23$. Choi~\cite{Ch26} has since
-given a $30$-point set with $h=17$, so $f(30)=17$ and $17/30<4/7$; this is the smallest known set
-below $4/7$. Using separate code, he also reproduces our exclusions for $n=16,18,20,22$, the last
-two without the Henning--Yeo bound.
+that a heuristic search at $n=16,18,20,22,23$ found nothing below $\lceil 4n/7\rceil$.
 
-We ask how small such a set can be.
+\emph{Prior and parallel work.} The exact values $f(16)=10$, $f(18)=11$, $f(20)=12$,
+$f(22)=13$ and $f(23)=14$ were first established by Turcotte~\cite{Tu26}, in a public
+repository of computer-assisted certificates dated 17 October 2026 ($n\le 22$) and
+20 October 2026 ($n=23$), each checked by independent referee runs. His method is an
+induction over window cells for the inequality $11\tau\le 3n+2m$ on linear $F_7$-free
+$3$-graphs; the same repository proves that every $14$-point $(4,5)$-set with $h=8$ has
+exactly $12$ progressions and lists all $2{,}910$ such sets up to affine equivalence. We found
+that work only after our own runs and first preprint (20--21 October 2026). Clark~\cite{Cl26}
+has since given a short human-checkable proof of $f(18)$, $f(20)$ and $f(22)$. Gill~\cite{Gi26}
+gave a $30$-point set with $h=17$, so $f(30)=17$ and $17/30<4/7$; this is the smallest known set
+below $4/7$. Choi~\cite{Ch26} also proves $f(30)=17$ and, with separate code, reproduces
+$f(16)$, $f(18)$, $f(20)$ and $f(22)$.
+
+This paper gives an independent verification of the small cases by a different method, with
+the full enumeration data released. Agreement between independent searches is the main
+safeguard for computer-assisted results of this kind.
 
 \begin{theorem}\label{thm:main}
 No $(4,5)$-set has $|A|=16$ and $h\le 9$, $|A|=18$ and $h\le 10$, $|A|=20$ and $h\le 11$,
@@ -66,9 +80,13 @@ Henning--Yeo bound~\cite{HY21}, for the range of $m$ and for the degree cap. Com
 with Henning--Yeo for the remaining $n$, $f(n)/n\ge 4/7$ for all $n\le 24$.
 \end{theorem}
 
-\begin{corollary}
+\begin{corollary}[Turcotte~\cite{Tu26}]
 Every $(4,5)$-set with $h(A)/|A|<4/7$ has at least $25$ points.
 \end{corollary}
+
+Theorem~\ref{thm:main} and its corollary are due to Turcotte~\cite{Tu26}; our contribution is
+a second proof by an unrelated method. The count of progressions in Theorem~\ref{thm:n14} is
+also in~\cite{Tu26}; the classification into $9$ hypergraph types is, to our knowledge, new.
 
 \begin{theorem}\label{thm:n14}
 Every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term arithmetic
@@ -244,8 +262,9 @@ from~\cite{EA280}, $\{0,108,190,216,242,272,328,353,378,396,414,475,484,554\}$, 
 progression hypergraph isomorphic to type~8.
 
 \section{Discussion}
-The interval $25\le n\le 29$ is open: which is the smallest $(4,5)$-set with Sidon
-ratio below $4/7$? The next shape is $n=25$, $\tau=11$, $21\le m\le 23$. An equality
+Two independent methods now agree on every size $n\le 24$. The interval $25\le n\le 29$ is
+open: which is the smallest $(4,5)$-set with Sidon ratio below $4/7$? The next shape is
+$n=25$, $\tau=11$, $21\le m\le 23$. An equality
 characterisation of the Henning--Yeo bound would explain why so few near-extremal
 hypergraphs survive.
 
@@ -264,6 +283,9 @@ direction; every number above comes from the released code and data.
 \bibitem{SK26} S.~Suresh Kannan, Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, GitHub \texttt{JeetuSK0808/tao-constants-certificates}, commit afa2e10 (2026).
 \bibitem{Tao5b} T.~Tao et al., Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 3 Dec 2026).
 \bibitem{EA280} EVO-harishsg, Henning--Yeo + $m\le n-2$: within $n\le 18$ only $n=16$ ($h=9$) and $n=18$ ($h=10$) can beat $4/7$, EinsteinArena forum, problem sidon-45-set, thread 280 (19 Oct 2026).
+\bibitem{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).
+\bibitem{Cl26} J.~Clark, A short proof that $f(18)=11$, $f(20)=12$ and $f(22)=13$ in Erd\H{o}s Problem \#757, preprint (26 Nov 2026), doi:10.5281/zenodo.24571312.
+\bibitem{Gi26} K.~Gill, A 30-point extremizer and compact constructions for Erd\H{o}s Problem 757, preprint (24 Nov 2026), doi:10.5281/zenodo.24521014.
 \bibitem{Ch26} K.~Choi, Finite extremal values and forbidden configurations for Erd\H{o}s Problem 757, preprint (29 Nov 2026), doi:10.5281/zenodo.24651310.
 \bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
 \end{thebibliography}

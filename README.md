@@ -1,4 +1,4 @@
-# Erdős Problem #757: no (4,5)-set below 4/7 on fewer than 25 points
+# Erdős Problem #757: independent verification that no (4,5)-set below 4/7 has fewer than 25 points
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -8,18 +8,28 @@ n reals contains a Sidon subset of size c·n. A (4,5)-set is a set in which ever
 points determine at least 5 distinct differences. Ma–Tang (arXiv 2602.23282, 2026) prove
 9/17 ≤ c ≤ 4/7; a self-similar family (erdosproblemaday.com, 2026-10-17) gives c ≤ 5/9,
 with 65 points in its first set below 4/7. The smallest known set below 4/7 has 30 points
-(h = 17, K. Choi, doi:10.5281/zenodo.24651310), so the open range is 25 ≤ n ≤ 29.
+(h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
+doi:10.5281/zenodo.24651310), so the open range is 25 ≤ n ≤ 29.
+
+**Priority.** The values f(16) = 10, f(18) = 11, f(20) = 12, f(22) = 13 and f(23) = 14 (hence
+"no set below 4/7 on fewer than 25 points"), and the fact that every extremal 14-point set has
+12 progressions, were first proved by H. Turcotte in
+[hturcotte1/Erdos-757](https://github.com/hturcotte1/Erdos-757) (certificates dated 17 and
+20 Oct 2026). We found that work after our own runs. This repository is an independent
+verification by a different method (degree-ordered deletion chains + exact rank test, versus
+Turcotte's 11τ ≤ 3n + 2m window-cell induction). J. Clark gives a short human-checkable proof
+of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: the 9 hypergraph types at n = 14.
 
 ## Results
 
-1. **No (4,5)-set has (n, h) with n = 16, h ≤ 9; n = 18, h ≤ 10; n = 20, h ≤ 11;
+1. **(Independent check of Turcotte's result.) No (4,5)-set has (n, h) with n = 16, h ≤ 9; n = 18, h ≤ 10; n = 20, h ≤ 11;
    n = 22, h ≤ 12; or n = 23, h ≤ 13.** Here h is the size of the largest Sidon subset.
    By Henning–Yeo these are the only shapes with n ≤ 24 that could beat 4/7, so **every
    (4,5)-set with h/n < 4/7 has at least 25 points.** n = 16, 18, 20 are Henning–Yeo-free;
    n = 22, 23 use it (m range and degree cap). n = 23 leaves 86,094 hypergraph classes, none
    realisable (`results/n18-23/`).
 2. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
-   three-term progressions. Its progression hypergraph is one of 9 isomorphism types,
+   three-term progressions (also proved by Turcotte). Its progression hypergraph is one of 9 isomorphism types,
    and each type is realised by an integer set (listed in `results/RESULTS.md`).
 3. A 14-point set with h = 8 that differs from Ma–Tang's set:
    `0 323 416 468 509 517 537 557 566 575 613 646 717 1018`.
