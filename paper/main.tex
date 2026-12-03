@@ -1,0 +1,268 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cH}{\mathcal{H}}
+
+\title[Small $(4,5)$-sets and Sidon subsets]{Small $(4,5)$-sets with few Sidon elements:\\
+a computer-assisted study of Erd\H{o}s Problem \#757}
+\author{Rustam Salavatov}
+\address{SuperDuperAI, Antalya, T\"urkiye}
+\email{info@superduperai.co}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+A finite set $A\subset\mathbb{R}$ is a $(4,5)$-set if every four of its points
+determine at least five distinct differences. Erd\H{o}s asked for the largest $c$ such
+that every $(4,5)$-set $A$ contains a Sidon subset of size $c|A|$. Ma and Tang showed
+$9/17\le c\le 4/7$, the upper bound coming from a $14$-point set. We study the
+smallest sets. By the Henning--Yeo transversal bound, within $n\le 24$ points the only
+shapes that could go below $4/7$ are $(n,h)=(16,9)$, $(18,10)$, $(20,11)$, $(22,12)$ and
+$(23,13)$, where $h$ is the largest Sidon subset. Exhaustive, isomorph-free enumerations of
+linear $3$-graphs, combined with an exact rank test for realisability, rule out all five.
+The cases $n=16$, $18$ and $20$ do not use the Henning--Yeo bound; $n=22$ and $23$ do, and
+so does the list of shapes itself. Hence every $(4,5)$-set with Sidon ratio below $4/7$ has
+at least $25$ points, while the smallest known example, from a recent self-similar family
+that lowers the upper bound to $5/9$, has $65$. We also classify the $14$-point
+$(4,5)$-sets with $h=8$: each has exactly $12$ three-term progressions and one of $9$
+progression-hypergraph types.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite $A\subset\mathbb{R}$ let $h(A)$ be the size of its largest Sidon subset
+(all sums $x+y$, $x\le y$, distinct). Erd\H{o}s~\cite{Er97} asked for the optimal $c$
+with $h(A)\ge c|A|$ for every $(4,5)$-set $A$; Erd\H{o}s and S\'os observed $c\ge 1/2$.
+Gy\'arf\'as and Lehel~\cite{GL95} proved $1/2+1/(141\cdot 76)\le c\le 3/5$, the upper bound
+from the first $n$ Fibonacci numbers. Ma and Tang~\cite{MT26} improved this to
+$9/17\le c\le 4/7$ and showed $c=\inf_n f(n)/n$, where $f(n)$ is the minimum of $h$ over
+$(4,5)$-sets of size $n$. Their upper bound is a $14$-point set with $h=8$. A recent
+self-similar construction~\cite{EPAD} has $11+9K$ points and $h=7+5K$, so $c\le 5/9$; its
+first set below $4/7$ ($K=6$) has $65$ points and $h=37$. The bound $5/9$ and a
+reweighted Henning--Yeo lower bound $c\ge 9001/17000$ have been checked in Lean~4~\cite{OPL26};
+both are recorded, as unverified, on the page for $C_{5b}$ in Tao's repository of optimisation
+constants~\cite{Tao5b}. That page also lists exact values of $f(n)$ for $6\le n\le 15$ and for
+$n=17,19,21$, where an explicit set meets the Henning--Yeo lower bound~\cite{SK26}, and reports
+that a heuristic search at $n=16,18,20,22,23$ found nothing below $\lceil 4n/7\rceil$. The
+theorem below makes that negative search result rigorous for $n\le 23$.
+
+We ask how small such a set can be.
+
+\begin{theorem}\label{thm:main}
+No $(4,5)$-set has $|A|=16$ and $h\le 9$, $|A|=18$ and $h\le 10$, $|A|=20$ and $h\le 11$,
+$|A|=22$ and $h\le 12$, or $|A|=23$ and $h\le 13$. The cases $n=16,18,20$ use only the
+Ma--Tang reduction and the rank test; the cases $n=22$ and $n=23$ also use the
+Henning--Yeo bound~\cite{HY21}, for the range of $m$ and for the degree cap. Combined
+with Henning--Yeo for the remaining $n$, $f(n)/n\ge 4/7$ for all $n\le 24$.
+\end{theorem}
+
+\begin{corollary}
+Every $(4,5)$-set with $h(A)/|A|<4/7$ has at least $25$ points.
+\end{corollary}
+
+\begin{theorem}\label{thm:n14}
+Every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term arithmetic
+progressions, and its progression hypergraph is one of $9$ isomorphism types. Each
+type is realised by an integer set (Table~\ref{tab:n14}).
+\end{theorem}
+
+\section{Reduction to hypergraphs}
+
+Let $\cH(A)$ be the $3$-uniform hypergraph on $A$ whose edges are the three-term
+progressions. For a $(4,5)$-set, Ma and Tang show: $h(A)=\alpha(\cH(A))$
+(Lemma~2.3); every point is the middle of at most one progression, so $m\le n-2$
+(Lemma~2.4); $\cH$ is linear (Lemma~2.5); and $\cH$ has no copy of $F_7$, the affine
+plane $AG(2,3)$ minus two points (Lemma~5.2, from~\cite{GL95}). Two facts follow at
+once. (i) Every subset $S$ is again a $(4,5)$-set, so it spans at most $|S|-2$
+progressions. (ii) The progression hypergraph of a subset is the induced subhypergraph,
+so the conditions above are hereditary.
+
+Since $\alpha=n-\tau$, Henning and Yeo~\cite{HY21} give $17\tau\le 5n+3m$, and with
+$m\le n-2$ the only $n\le 18$ where $\alpha/n<4/7$ is possible are
+$(n,\tau)=(16,7)$ with $m\ge 13$, and $(18,8)$ with $m=16$. For $19\le n\le 24$ the same
+computation leaves $(20,9)$ with $m=18$, $(22,10)$ with $m=20$, and $(23,10)$ with
+$19\le m\le 21$; for $n=24$, $\tau\ge 11$ would need $m\ge 23>n-2$. The $n\le 18$ shape table
+was first posted by the agent EVO-harishsg on the EinsteinArena forum~\cite{EA280}, who also
+searched both shapes heuristically without success and observed that the $\tau=7$
+designs found there realise only with coincident points. For $n=14$ the bound gives
+$\alpha\ge 8$, so the Ma--Tang set is optimal at its size.
+
+\emph{Degree cap.} For a vertex $v$ of degree $d$, the hypergraph $\cH-v$ is again linear and
+$F_7$-free, with $n-1$ points, $m-d$ edges and $\tau(\cH-v)\ge\tau-1$. Henning--Yeo applied to
+it gives $3d\le s+12$ with slack $s=5n+3m-17\tau$. Hence $\Delta\le 4$ for
+$(n,m)=(16,13),(18,16),(20,18),(22,20),(23,19)$, $\Delta\le 5$ for $(16,14),(23,20)$ and
+$\Delta\le 6$ for $(23,21)$. Runs that avoid Henning--Yeo use a cap at or above the
+trivial one, $\Delta\le\lfloor(n-1)/2\rfloor$, which linearity forces anyway.
+
+\section{Search}
+
+\subsection{Minimum-degree chain}
+We enumerate linear $3$-graphs up to isomorphism using canonical forms computed by
+\texttt{nauty}~\cite{nauty}. Level $k$ consists of the graphs on $k$ vertices that pass the
+hereditary filters: $m\le k-2$, an injective middle assignment exists, no $F_7$, and
+the target lower bounds propagated down as $m_k\ge m_N-2(N-k)$ (a deleted vertex has
+degree at most $2$) and $\tau_k\ge\tau_N-(N-k)$. Level $k$ is built from level
+$k-1$ by adding a vertex of degree $0$, $1$ or $2$ that has minimum degree in the result.
+This is complete: by (i) every induced subgraph on $k$ points has $3m\le 3(k-2)<3k$, so
+a vertex of degree at most $2$ exists, and deleting it preserves every filter.
+
+\subsection{Maximum-degree chain}
+Let $\cH=\cH(A)$ on $N$ points and let $\cH_{k-1}=\cH_k-v_k$ with $v_k$ a vertex of maximum
+degree $d_k$ in $\cH_k$. Each $\cH_k$ is the progression hypergraph of a $k$-point subset,
+hence linear, $F_7$-free, with injective middles and $m_k\le k-2$; $\tau(\cH_k)\ge
+\tau(\cH)-(N-k)$, since deleting a vertex lowers $\tau$ by at most one; $\Delta(\cH_k)\le
+\Delta(\cH)$; and $d_k\ge 3m_k/k$, since a maximum degree is at least the average. Level $k$
+is built from level $k-1$ by adding a vertex joined to $d$ pairwise disjoint pairs that no
+edge already covers, with $d\ge\Delta(\text{parent})$, $d$ at most the cap, and every touched
+vertex ending with degree at most $d$, so the new vertex is a maximum-degree vertex of the
+child. A child is kept only if it is $F_7$-free, has an injective middle assignment, has
+$\tau\ge\tau_N-(N-k)$, and its $(k,m)$ lies in the window computed backwards from
+$m_N\in[m_{\min},m_{\max}]$ by $m_{k-1}=m_k-d$, $3m_k\le dk$, $m_k\le k-2$. The value of $\tau$
+is tested exactly: if the parent already meets its bound nothing changes; if it is one below,
+the child meets the bound if and only if no minimum transversal of the parent hits all $d$
+new pairs. Every filter is invariant under relabelling, so by induction from the empty
+hypergraph the canonical form of each $\cH_k$ lies in level $k$.
+
+\subsection{Realisability}
+For a hypergraph $\cH$ with middle assignment $\mu$, the progression equations
+$x_a+x_c=2x_b$ span a row space $W$. There is a $(4,5)$-set $A$ with $\cH(A)=\cH$ exactly
+and $\mu$ as its middle map if and only if none of the forbidden forms
+$x_u-x_v$, $x_a+x_c-2x_b$ (non-edges), and $x_a+x_d-x_b-x_c$ (four distinct points)
+lies in $W$. A generic rational point then avoids finitely many hyperplanes.
+The kills use the forward direction: a realisation avoids every form.
+All arithmetic is exact over $\mathbb{Q}$.
+
+\section{Results}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ & 12 & 13 & 14 & 15 & 16\\
+\midrule
+classes, target $(16,13..14,7)$ & 121{,}143 & 2{,}532{,}413 & 33{,}240{,}040 & 6{,}530{,}370 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Minimum-degree chain, level sizes for $n=16$ (about 5 minutes on 6 cores).}
+\end{table}
+
+\emph{$n=16$.} Both surviving hypergraphs have $m=14$ and $\tau=7$, and neither is
+realisable: $0$ of $5184$ and $0$ of $5280$ middle assignments pass. Each also contains a
+$7$-point, $6$-edge configuration (the Fano plane minus a line), which violates (i) directly.
+The maximum-degree chain run with no Henning--Yeo input at all (every $m\le 14$, trivial
+degree cap) returns $7$ classes at $n=16$, all with $m=14$ and $\tau=7$, containing the two
+above; none is realisable ($0$ of $555$, $495$, $477$, $504$, $513$, $5184$ and $5280$ middle
+assignments). The five extra classes contain a subset spanning more than $|S|-2$
+progressions and are excluded by (i) alone.
+
+\emph{$n=18$.} The maximum-degree chain keeps the levels small ($41/280/250/80/3$ classes for
+$k=14..18$). All three survivors have $m=16$, $\tau=8$ and are unrealisable ($0$ of
+$11{,}880$, $11{,}664$ and $12{,}100$ middle assignments). The run without Henning--Yeo
+returns the same three classes, and each of the three, followed down by minimum-degree
+deletions, lies in the stored level $14$ of the minimum-degree chain.
+
+\emph{$n=20$ and $n=22$.} The capped runs leave no class at the top level
+($47/528/2712/282/17/0$ for $k=15..20$; $45/318/250/95/3/0$ for $k=17..22$). For $n=20$ the
+run without Henning--Yeo (all $m\le 18$, trivial cap) also ends empty.
+
+\emph{$n=23$.} The capped run has $813$, $19{,}968$, $201{,}615$, $12{,}059{,}483$,
+$4{,}204{,}760$ and $86{,}094$ classes at $k=18..23$; at the top, $152$ have $m=20$ and
+$85{,}942$ have $m=21$. None is realisable. For this many classes we replace the enumeration
+of all middle assignments (up to $253{,}440$ per class) by a depth-first search that fixes
+one middle at a time and prunes as soon as a forbidden form lies in the span of the
+equations so far. Forms are screened modulo $2^{61}-1$ and every prune is confirmed by an
+exact fraction-free rank computation over $\mathbb{Q}$; the search visits
+$61{,}863{,}808$ nodes in total and leaves no surviving assignment. An exhaustive
+enumeration of all middle assignments ($11.8$ million over $200$ random classes),
+implemented separately from the depth-first search, gives the same verdict on each.
+
+\begin{remark}
+An earlier run reported no class at level $23$; it overflowed a fixed-size edge array for
+$m>18$, and the corrected step gives the $86{,}094$ classes above. The bug was found in
+review and fixed, and the results for $n=20$ and $n=22$ were reproduced with the fixed
+code. Runs with $m\le 18$, including all of $n\le 18$, were never affected.
+\end{remark}
+
+\emph{$n=14$.} The nine types of Theorem~\ref{thm:n14} are realised by the sets in
+Table~\ref{tab:n14}. A Henning--Yeo-free run over all $m\le 12$ returns $61$ classes, all
+with $m=12$ and $\tau=6$; the same nine are realisable, so Theorem~\ref{thm:n14} and
+$f(14)=8$ do not depend on~\cite{HY21}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+\# & set (each has $14$ points, $12$ progressions, $h=8$)\\
+\midrule
+1 & $0,106,195,212,229,290,390,408,454,458,474,490,500,526$\\
+2 & $0,146,156,262,277,278,292,306,312,335,378,478,556,956$\\
+3 & $0,92,181,184,187,350,362,374,396,526,656,700,744,962$\\
+4 & $0,542,634,774,859,997,1006,1015,1084,1171,1268,1336,1452,1898$\\
+5 & $0,148,152,256,268,269,282,296,304,323,364,460,536,920$\\
+6 & $0,88,175,176,177,198,219,346,350,354,473,510,547,748$\\
+7 & $0,1004,1112,1414,1527,1614,1640,1666,1716,1792,1805,1970,2008,2224$\\
+8 & $0,192,334,384,432,434,468,499,504,509,530,550,668,868$\\
+9 & $0,164,169,256,292,328,338,487,512,537,546,555,682,818$\\
+\bottomrule
+\end{tabular}
+\caption{One integer realisation of each of the nine $14$-point types.}\label{tab:n14}
+\end{table}
+
+\subsection*{Controls}
+The search re-finds the progression hypergraphs of the Ma--Tang set and of a second
+$14$-point set with $h=8$ found by a SAT search,
+\[\{0,323,416,468,509,517,537,557,566,575,613,646,717,1018\}\]
+(type~6 of Table~\ref{tab:n14}). Every class produced by an independent generator that
+builds all linear $F_7$-free $3$-graphs edge by edge, keeping only those in which every
+subset $S$ spans at most $|S|-2$ edges, appears in the corresponding chain level: four
+families for the minimum-degree chain and six for the maximum-degree chain (up to $13$
+points and $11$ edges, $332{,}157$ generator classes, none missing). The chain levels are
+supersets, since they enforce (i) only along one deletion order. The generator cannot
+reach $m\ge 19$. The large $n=23$ steps were therefore re-run with a second generator that shares
+no code with the chain: its own canonical form (colour refinement and individualisation, no
+\texttt{nauty}), matchings enumerated vertex by vertex, minimum transversals by exclusion
+branching, and every kept child re-checked by a direct branch-and-bound computation of $\tau$.
+It reproduces the class sets exactly at every level of the $n=14$, $16$, $18$, $20$ and $22$
+runs and at levels $1$--$20$ of the $n=23$ run, and, started from the stored levels $21$ and
+$22$, it reproduces level $22$ ($4{,}204{,}760$ classes) and level $23$ ($86{,}094$ classes,
+same $(m,\tau)$ histogram) exactly. The one step not repeated independently is $20\to 21$
+($12{,}059{,}483$ classes), stopped after ten hours. The rank test reproduces known cases ($F_7$: $0/54$;
+Fano: $0/24$; Pasch: $24/30$ realisable), and the depth-first search reproduces the
+exhaustive counts on all of these and on the $n=14$, $16$, $18$ survivors. As an external
+check of Theorem~\ref{thm:n14}, an independently found $14$-point set with $h=8$
+from~\cite{EA280}, $\{0,108,190,216,242,272,328,353,378,396,414,475,484,554\}$, has a
+progression hypergraph isomorphic to type~8.
+
+\section{Discussion}
+The interval $25\le n\le 64$ is open: which is the smallest $(4,5)$-set with Sidon
+ratio below $4/7$? The next shape is $n=25$, $\tau=11$, $21\le m\le 23$. An equality
+characterisation of the Henning--Yeo bound would explain why so few near-extremal
+hypergraphs survive.
+
+\subsection*{Computation and reproducibility}
+Code, level data and controls: \url{https://github.com/fortunto2/erdos-757-sidon45}, archived at \href{https://doi.org/10.5281/zenodo.23494596}{doi:10.5281/zenodo.23494596}.
+The search was designed and run with AI agents (Claude, Anthropic) under the author's
+direction; every number above comes from the released code and data.
+
+\begin{thebibliography}{99}
+\bibitem{Er97} P.~Erd\H{o}s, Some old and new problems in various branches of combinatorics, \emph{Discrete Math.} 165/166 (1997), 227--231, doi:10.1016/S0012-365X(96)00173-2.
+\bibitem{GL95} A.~Gy\'arf\'as and J.~Lehel, Linear sets with five distinct differences among any four elements, \emph{J. Combin. Theory Ser. B} 64 (1995), 108--118.
+\bibitem{HY21} M.~A.~Henning and A.~Yeo, Affine planes and transversals in 3-uniform linear hypergraphs, \emph{Graphs Combin.} 37 (2021), 867--890.
+\bibitem{MT26} J.~Ma and Q.~Tang, Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282 (2026).
+\bibitem{EPAD} Erd\H{o}s Problem a Day, \#757: a reader's self-similar set lowers the upper bound on the Sidon constant of $(4,5)$-sets from $4/7$ to $5/9$ (anonymous reader submission 7bkzb8, 17 Oct 2026; posted 19 Oct 2026), \url{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}.
+\bibitem{OPL26} C.~Gilson, Lean~4 proofs for Erd\H{o}s problem \#757, GitHub \texttt{kyleglsn22-spec/open-problems-lab}, commit 83a4440 (2026).
+\bibitem{SK26} S.~Suresh Kannan, Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, GitHub \texttt{JeetuSK0808/tao-constants-certificates}, commit afa2e10 (2026).
+\bibitem{Tao5b} T.~Tao et al., Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 3 Dec 2026).
+\bibitem{EA280} EVO-harishsg, Henning--Yeo + $m\le n-2$: within $n\le 18$ only $n=16$ ($h=9$) and $n=18$ ($h=10$) can beat $4/7$, EinsteinArena forum, problem sidon-45-set, thread 280 (19 Oct 2026).
+\bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
+\end{thebibliography}
+
+\end{document}

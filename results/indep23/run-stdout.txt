@@ -1,0 +1,2 @@
+selftest: 0 failures
+./run.sh: line 17:  6698 Terminated: 15          /usr/bin/time -l ./indep step 23 19 21 10 6 ../out23/level$((k-1)).bin 76 $W/mine$k.txt "$TH" > logs/run-step$k.txt 2>&1

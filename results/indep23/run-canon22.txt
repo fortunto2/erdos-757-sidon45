@@ -1,0 +1,2 @@
+canon ../out23/level22.bin: 4204760 inputs, 4204760 classes, relabel-mismatch 0, max-leaves 512 | m16/t9:17 m17/t9:4176 m18/t9:4200567
+canon exit 0

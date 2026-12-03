@@ -1,0 +1,2 @@
+canon ../out23fix/final.txt: 86094 inputs, 86094 classes, relabel-mismatch 0, max-leaves 1024 | m20/t10:152 m21/t10:85942
+canon exit 0

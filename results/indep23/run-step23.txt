@@ -1,0 +1,23 @@
+  1800000/4204760 parents
+  4000000/4204760 parents
+window k=23: m in { 19 20 21 }
+step k=23: 86094 classes | parents 4204760 leaves 42436707520 tau-pass 2705490 kept 871313 | lemma-audit 42561726 bad 0 | recheck-bad 0 assert-bad 0 | max-leaves 1024 | m20/t10:152 m21/t10:85942
+      498.38 real      3827.32 user         8.26 sys
+          1638203392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              129820  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  33  voluntary context switches
+             1759544  involuntary context switches
+      32807735286168  instructions retired
+       9605149357721  cycles elapsed
+          1638581784  peak memory footprint
+step exit 0

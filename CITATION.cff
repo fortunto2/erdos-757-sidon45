@@ -27,8 +27,8 @@ keywords:
 license: MIT
 doi: "10.5281/zenodo.23494596"
 repository-code: "https://github.com/fortunto2/erdos-757-sidon45"
-date-released: 2026-10-21
-version: 1.1.2
+date-released: 2026-12-03
+version: 1.2.0
 references:
   - type: article
     title: "Largest Sidon subsets in weak Sidon sets"

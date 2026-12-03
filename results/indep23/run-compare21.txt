@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "indep23/compare.py", line 43, in <module>
+    main()
+  File "indep23/compare.py", line 23, in main
+    mine, theirs = load(sys.argv[1]), load(sys.argv[2])
+                   ^^^^^^^^^^^^^^^^^
+  File "indep23/compare.py", line 13, in load
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/out23/mine21.txt'

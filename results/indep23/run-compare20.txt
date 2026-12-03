@@ -1,0 +1,3 @@
+mine 201615 (201615 distinct), theirs 201615 (201615 distinct), common 201615, only-mine 0, only-theirs 0
+  (m,tau) mine: {(9, 7): 2, (10, 7): 61, (11, 7): 2790, (12, 7): 198762}
+EQUAL

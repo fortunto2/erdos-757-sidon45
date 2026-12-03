@@ -1,0 +1,15 @@
+mx14 k=1: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=2: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=3: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=4: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=5: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=6: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=7: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=8: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 1 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=9: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 29 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=10: mine 1 (1 distinct), theirs 1 (1 distinct), common 1, only-mine 0, only-theirs 0 |  leaves 15 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=11: mine 5 (5 distinct), theirs 5 (5 distinct), common 5, only-mine 0, only-theirs 0 |  leaves 477 lemma-audit 0 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=12: mine 17 (17 distinct), theirs 17 (17 distinct), common 17, only-mine 0, only-theirs 0 |  leaves 5803 lemma-audit 4 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=13: mine 214 (214 distinct), theirs 214 (214 distinct), common 214, only-mine 0, only-theirs 0 |  leaves 170228 lemma-audit 134 bad 0 recheck-bad 0 assert-bad 0 
+mx14 k=14: mine 61 (61 distinct), theirs 61 (61 distinct), common 61, only-mine 0, only-theirs 0 |  leaves 371337 lemma-audit 371 bad 0 recheck-bad 0 assert-bad 0 
+mx14 RESULT: ALL-EQUAL

@@ -1,0 +1,2 @@
+window k=19: m in { 0 1 2 3 4 5 6 7 8 9 10 }
+step k=19: 19968 classes | parents 813 leaves 50426842 tau-pass 22356640 kept 22255031 | lemma-audit 28214 bad 0 | recheck-bad 0 assert-bad 0 | max-leaves 168 | m6/t6:1 m7/t6:3 m8/t6:31 m9/t6:559 m10/t6:19368 m10/t7:6

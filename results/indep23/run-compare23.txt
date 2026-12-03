@@ -1,0 +1,4 @@
+mine 86094 (86094 distinct), theirs 86094 (86094 distinct), common 86094, only-mine 0, only-theirs 0
+  (m,tau) mine: {(20, 10): 152, (21, 10): 85942}
+  original 86094 lines, (m,tau): {(20, 10): 152, (21, 10): 85942}
+EQUAL

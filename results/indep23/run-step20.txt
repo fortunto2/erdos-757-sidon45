@@ -1,0 +1,21 @@
+window k=20: m in { 1 2 3 4 5 6 7 8 9 10 11 12 }
+step k=20: 201615 classes | parents 19968 leaves 711607218 tau-pass 117017289 kept 114607571 | lemma-audit 596222 bad 0 | recheck-bad 0 assert-bad 0 | max-leaves 168 | m9/t7:2 m10/t7:61 m11/t7:2790 m12/t7:198762
+     1317.39 real      1780.79 user         4.59 sys
+          2514485248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              249565  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  12  voluntary context switches
+              464093  involuntary context switches
+      22301001564360  instructions retired
+       4065202269922  cycles elapsed
+          2515569040  peak memory footprint
+step exit 0

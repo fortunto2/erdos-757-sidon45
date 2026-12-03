@@ -33,7 +33,7 @@ n = 20 and 22 reproduced. Reviews: `docs/reviews/`.
 For a (4,5)-set, h equals the independence number of its 3-AP hypergraph H (Ma–Tang,
 Lemma 2.3). H is linear and F7-free (F7 = AG(2,3) minus two points), and every point is
 the middle of at most one progression, so m ≤ n − 2. Henning and Yeo (Graphs and
-Combinatorics 37, 2021) show 17τ ≤ 5n + 3m, which leaves the two shapes above. We
+Combinatorics 37, 2021) show 17τ ≤ 5n + 3m, which leaves the five shapes above. We
 enumerate linear 3-graphs up to isomorphism with nauty, adding one vertex of degree ≤ 2
 per level. This is complete because 3m ≤ 3(n − 2) < 3n. Hereditary filters prune the
 search. Each surviving (hypergraph, middle assignment) is tested for realisability by a
@@ -51,6 +51,11 @@ details: `results/RESULTS.md`, `docs/method-notes.md`.
   (13 points, 11 edges). n = 23 realisability: `code/n23/rt.cpp` (DFS over middle
   assignments, mod-p screening, every prune confirmed exactly), cross-checked against an
   exhaustive enumeration on 200 random classes (`code/n23/realise_fast.py`).
+- Independent generator (`code/indep23/`, v1.2): no shared code with the chain (own
+  canonical form, no nauty). Reproduces every level of the n = 14..22 runs, levels 1..20
+  of n = 23, and from the stored levels 21 and 22 it reproduces level 22 (4,204,760
+  classes) and level 23 (86,094 classes) exactly. Step 20 → 21 was not repeated.
+  Logs: `results/indep23/`.
 
 ## Reproduce
 
@@ -74,6 +79,12 @@ gunzip -k results/n18-23/n23-level23-classes.txt.gz
 ./rt results/n18-23/n23-level23-classes.txt > rt-n23.txt   # ~5 min on 4 cores
 ```
 
+
+## Paper and links
+
+- Write-up: `paper/main.pdf` (source `paper/main.tex`).
+- Tao's page for the constant: https://teorth.github.io/optimizationproblems/constants/5b.html
+- How this was found (agents on open math problems): https://rustman.org/wiki/math-autoresearch-competitions/
 
 ## How this was made
 
