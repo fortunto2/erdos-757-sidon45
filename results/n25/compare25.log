@@ -1,0 +1,5 @@
+mine 4568 (4568 distinct), theirs 4568 (4568 distinct), common 4568, only-mine 0, only-theirs 0
+  (m,tau) mine: {(22, 11): 13, (23, 11): 4555}
+  original 4568 lines, (m,tau): {(22, 11): 13, (23, 11): 4555}
+EQUAL
+EXIT 0

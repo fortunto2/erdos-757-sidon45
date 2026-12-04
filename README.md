@@ -1,4 +1,4 @@
-# Erdős Problem #757: independent verification that no (4,5)-set below 4/7 has fewer than 25 points
+# Erdős Problem #757: f(25) = 15, and an independent verification for n ≤ 24
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -9,7 +9,13 @@ points determine at least 5 distinct differences. Ma–Tang (arXiv 2602.23282, 2
 9/17 ≤ c ≤ 4/7; a self-similar family (erdosproblemaday.com, 2026-10-17) gives c ≤ 5/9,
 with 65 points in its first set below 4/7. The smallest known set below 4/7 has 30 points
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
-doi:10.5281/zenodo.24651310), so the open range is 25 ≤ n ≤ 29.
+doi:10.5281/zenodo.24651310).
+
+**New (v1.3, 2026-12-04): f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
+below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
+goes below 4/7. If Turcotte's f(27) = 16 (certificate L016, not independently reproduced) holds,
+every set below 4/7 has at least 29 points, and only n = 29 is open below the 30-point sets.
+Data and checks: `results/n25/`.
 
 **Priority.** The values f(16) = 10, f(18) = 11, f(20) = 12, f(22) = 13 and f(23) = 14 (hence
 "no set below 4/7 on fewer than 25 points"), and the fact that every extremal 14-point set has
@@ -18,7 +24,9 @@ doi:10.5281/zenodo.24651310), so the open range is 25 ≤ n ≤ 29.
 20 Oct 2026). We found that work after our own runs. This repository is an independent
 verification by a different method (degree-ordered deletion chains + exact rank test, versus
 Turcotte's 11τ ≤ 3n + 2m window-cell induction). J. Clark gives a short human-checkable proof
-of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: the 9 hypergraph types at n = 14.
+of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: f(25) = 15 (v1.3), and the 9
+hypergraph types at n = 14. As of 4 Dec 2026 we found no earlier statement of f(25) on GitHub,
+Zenodo, arXiv, erdosproblems.com or Tao's table.
 
 ## Results
 
@@ -28,10 +36,19 @@ of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: the 9 hypergraph
    (4,5)-set with h/n < 4/7 has at least 25 points.** n = 16, 18, 20 are Henning–Yeo-free;
    n = 22, 23 use it (m range and degree cap). n = 23 leaves 86,094 hypergraph classes, none
    realisable (`results/n18-23/`).
-2. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
+2. **New: f(25) = 15.** The max-degree chain `maxchain 25 21 23 11 6` (τ = 11, Henning–Yeo
+   m ∈ [21, 23], cap Δ ≤ 6) leaves 4,568 classes at n = 25 (13 with m = 22, 4,555 with m = 23).
+   None is realisable: the rank test (`code/n23/rt.cpp`, 1,440,012 exact checks, 0 modular false
+   alarms); 4,562 of them also contain a set S spanning ≥ |S| − 1 edges. Cross-checks: the whole
+   chain was run twice on different machines with different work splits, levels 21–24 and the
+   final list byte-identical (`r25.sha`); an independent generator (`code/indep23`) reproduces the
+   last step 24 → 25 exactly; the exhaustive FLINT test agrees on 19 special and 300 random classes.
+   Upper bound: an explicit 25-point (4,5)-set with h = 15 (`results/n25/witness25.json`,
+   `python3 results/n25/witness_check.py`). About 8 hours on rented 64- and 78-thread machines.
+3. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
    three-term progressions (also proved by Turcotte). Its progression hypergraph is one of 9 isomorphism types,
    and each type is realised by an integer set (listed in `results/RESULTS.md`).
-3. A 14-point set with h = 8 that differs from Ma–Tang's set:
+4. A 14-point set with h = 8 that differs from Ma–Tang's set:
    `0 323 416 468 509 517 537 557 566 575 613 646 717 1018`.
 
 **Erratum (v1.1).** `chain.cpp`/`maxchain.cpp` before v1.1 stored at most 18 edges per

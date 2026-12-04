@@ -15,6 +15,20 @@
 #define main chain_main
 #include "chain.cpp"
 #undef main
+#include <atomic>
+#include <queue>
+#include <thread>
+#include <sys/mman.h>
+
+// Work split (2026-12-04, n=25 straggler): a task is (parent, part); part p of NP takes only
+// first pairs with index % NP == p, so one heavy parent spreads over NP workers. Tasks are
+// handed out through a shared atomic counter (dynamic, not round-robin). Env: NP (default 1),
+// START_K (resume from OUTDIR/level<START_K>.bin), DEDUP_AT (worker dedups when its buffer
+// exceeds this many graphs, default 20M).
+static int g_part = 0, g_np = 1;
+static size_t g_raw = 0;  // raw count before the k-way merge dedup
+static size_t g_dedup_at = (size_t)-1;  // next in-pick dedup point: max(DEDUP_AT, 2 * unique size)
+static size_t g_dedup_base = (size_t)-1;
 
 static int DCAP;
 static bool feas[40][64];
@@ -49,9 +63,14 @@ static void pick(const G &g, int k, const std::vector<uint32_t> &pairs, const st
     for (int i = 0; i < d; i++) h.e[h.m++] = chosen[i] | nv;
     if (!has_sdr(h) || has_f7(h)) return;
     out.push_back(canon(h));
+    if (out.size() > g_dedup_at) {  // one heavy (parent, part) task must not grow without bound
+      dedup(out);
+      g_dedup_at = std::max(g_dedup_base, 2 * out.size());  // no re-sort on every push when many are unique
+    }
     return;
   }
   for (size_t i = from; i < pairs.size(); i++) {
+    if (c == 0 && g_np > 1 && (int)(i % g_np) != g_part) continue;
     uint32_t p = pairs[i];
     if (p & (used | forbid)) continue;
     std::vector<uint64_t> a2(acc);
@@ -124,40 +143,103 @@ int main(int argc, char **argv) {
     printf(" }\n");
   }
   std::vector<G> cur(1);
+  int k0 = 1;
+  if (getenv("START_K")) {
+    int sk = atoi(getenv("START_K"));
+    cur = read_level(dir + "/level" + std::to_string(sk) + ".bin");
+    k0 = sk + 1;
+    printf("resume from level %d: %zu classes\n", sk, cur.size());
+  }
+  size_t FORK_AT = getenv("FORK_AT") ? strtoull(getenv("FORK_AT"), nullptr, 10) : 1000;  // fork workers at this many parents
+  int NP = getenv("NP") ? std::max(1, atoi(getenv("NP"))) : 1;
+  size_t DEDUP_AT = getenv("DEDUP_AT") ? strtoull(getenv("DEDUP_AT"), nullptr, 10) : 20000000;
+  g_dedup_at = g_dedup_base = DEDUP_AT;
+  auto *next = (std::atomic<size_t> *)mmap(nullptr, sizeof(std::atomic<size_t>), PROT_READ | PROT_WRITE,
+                                           MAP_SHARED | MAP_ANONYMOUS, -1, 0);
   auto t0 = std::chrono::steady_clock::now();
-  for (int k = 1; k <= N; k++) {
+  for (int k = k0; k <= N; k++) {
     std::vector<G> nxt;
-    if (P <= 1 || cur.size() < 1000) {
+    if (P <= 1 || cur.size() < FORK_AT) {
       for (auto &g : cur) extend_max(g, nxt);
     } else {
       std::vector<pid_t> kids;
+      new (next) std::atomic<size_t>(0);
+      size_t ntask = cur.size() * NP;
       for (int w = 0; w < P; w++) {
         pid_t pid = fork();
         if (pid == 0) {
           std::vector<G> o;
-          for (size_t i = w; i < cur.size(); i += P) extend_max(cur[i], o);
+          g_np = NP;
+          for (size_t t; (t = next->fetch_add(1)) < ntask;) {
+            g_part = (int)(t % NP);
+            extend_max(cur[t / NP], o);
+            if (o.size() > g_dedup_at) {
+              dedup(o);
+              g_dedup_at = std::max(g_dedup_base, 2 * o.size());
+            }
+          }
           dedup(o);
           write_level(dir + "/shard" + std::to_string(w) + ".bin", o);
           _exit(0);
         }
         kids.push_back(pid);
       }
-      for (pid_t p : kids) waitpid(p, nullptr, 0);
+      for (pid_t p : kids) {  // a dead worker would silently drop its tasks: abort instead
+        int st = 0;
+        if (waitpid(p, &st, 0) != p || !WIFEXITED(st) || WEXITSTATUS(st) != 0) {
+          fprintf(stderr, "worker %d failed (status %d) at level %d\n", (int)p, st, k);
+          exit(4);
+        }
+      }
+      // shards are sorted and deduped: k-way merge (O(N log P)) instead of concat + sort
+      std::vector<std::vector<G>> sh(P);
+      size_t tot = 0;
       for (int w = 0; w < P; w++) {
         std::string s = dir + "/shard" + std::to_string(w) + ".bin";
-        auto o = read_level(s);
-        nxt.insert(nxt.end(), o.begin(), o.end());
+        if (access(s.c_str(), R_OK) != 0) { fprintf(stderr, "missing shard %s\n", s.c_str()); exit(5); }
+        sh[w] = read_level(s);
+        tot += sh[w].size();
         unlink(s.c_str());
       }
+      g_raw = tot;
+      nxt.reserve(tot);
+      typedef std::pair<size_t, int> HI;  // (pos, shard)
+      auto cmp = [&](const HI &a, const HI &b) { return sh[b.second][b.first] < sh[a.second][a.first]; };
+      std::priority_queue<HI, std::vector<HI>, decltype(cmp)> pq(cmp);
+      for (int w = 0; w < P; w++)
+        if (!sh[w].empty()) pq.push({0, w});
+      while (!pq.empty()) {
+        HI t = pq.top();
+        pq.pop();
+        const G &g = sh[t.second][t.first];
+        if (nxt.empty() || !(nxt.back() == g)) nxt.push_back(g);
+        if (t.first + 1 < sh[t.second].size()) pq.push({t.first + 1, t.second});
+      }
     }
-    size_t raw = nxt.size();
+    size_t raw = g_raw ? g_raw : nxt.size();
+    g_raw = 0;
     dedup(nxt);
     std::map<std::pair<int, int>, long> by;
     long hy_bad = 0;
-    for (auto &g : nxt) {
-      int t = tau_of(g);
-      by[{g.m, t}]++;
-      if (17 * t > 5 * g.k + 3 * g.m) hy_bad++;
+    {
+      int T = std::max(1, P);
+      std::vector<std::map<std::pair<int, int>, long>> bys(T);
+      std::vector<long> bad(T, 0);
+      std::vector<std::thread> th;
+      for (int w = 0; w < T; w++)
+        th.emplace_back([&, w] {
+          for (size_t i = w; i < nxt.size(); i += T) {
+            const G &g = nxt[i];
+            int t = tau_of(g);
+            bys[w][{g.m, t}]++;
+            if (17 * t > 5 * g.k + 3 * g.m) bad[w]++;
+          }
+        });
+      for (auto &t : th) t.join();
+      for (int w = 0; w < T; w++) {
+        for (auto &[key, c] : bys[w]) by[key] += c;
+        hy_bad += bad[w];
+      }
     }
     double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     printf("level k=%d: %zu classes (raw %zu) tau>=%d HY-violations=%ld t=%.1fs |", k, nxt.size(),

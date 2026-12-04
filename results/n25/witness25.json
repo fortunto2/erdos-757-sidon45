@@ -1,0 +1,4 @@
+{"n": 25, "h": 15,
+ "set": [0, 106, 195, 212, 229, 290, 390, 408, 454, 458, 474, 490, 500, 526, 1000000000, 1000839414, 1001544205, 1001678828, 1001813451, 1002296510, 1003088410, 1003230952, 1003626902, 1003753606, 1003880310],
+ "construction": "A14 (type 1 of the 14-point table, h=8) union 10^9 + 7919*B, B = A14 minus {454, 500, 526} (11 points, h=7)",
+ "checked_by": "witness_check.py: all 4-subsets have 5 distinct differences; largest Sidon subset by exact branch and bound = 15"}

@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use these results or code, please cite them as below."
-title: "Erdős Problem #757: independent verification that no (4,5)-set with Sidon ratio below 4/7 has fewer than 25 points, and the 14-point classification"
+title: "Erdős Problem #757: f(25) = 15, and an independent verification that no (4,5)-set with Sidon ratio below 4/7 has fewer than 25 points"
 abstract: >-
-  Independent computer-assisted verification of results first proved by H. Turcotte
-  (github.com/hturcotte1/Erdos-757, October 2026) on Erdős Problem #757 (Tao's constant
-  C_5b), by a different method. Using the
-  3-AP hypergraph reduction of Ma and Tang (arXiv 2602.23282), exhaustive isomorph-free
-  enumerations of linear 3-graphs and an exact rank test for realisability, no
-  (4,5)-set has n = 16, h <= 9; n = 18, h <= 10; n = 20, h <= 11; n = 22, h <= 12; or
-  n = 23, h <= 13. By the Henning–Yeo transversal bound these are the only shapes with
-  n <= 24 below 4/7, so every (4,5)-set with Sidon ratio below 4/7 has at least 25
-  points (n = 16, 18, 20 are Henning–Yeo-free). Every 14-point (4,5)-set with h = 8 has
-  exactly 12 three-term progressions and one of 9 progression-hypergraph types (the
-  classification into types is new here).
+  New: no 25-point (4,5)-set has a largest Sidon subset of only 14 points, so f(25) = 15
+  (4,568 hypergraph classes at the top of a max-degree deletion chain, none realisable;
+  chain run twice byte-identically, last step reproduced by an independent generator).
+  Hence no (4,5)-set with at most 26 points, or with 28, has Sidon ratio below 4/7.
+  Also an independent computer-assisted verification of results first proved by
+  H. Turcotte (github.com/hturcotte1/Erdos-757, October 2026) on Erdős Problem #757
+  (Tao's constant C_5b): using the 3-AP hypergraph reduction of Ma and Tang
+  (arXiv 2602.23282), isomorph-free enumeration of linear 3-graphs and an exact rank
+  test, no (4,5)-set has n = 16, h <= 9; n = 18, h <= 10; n = 20, h <= 11;
+  n = 22, h <= 12; or n = 23, h <= 13. Every 14-point (4,5)-set with h = 8 has one of
+  9 progression-hypergraph types (new here).
 type: software
 authors:
   - family-names: "Salavatov"
@@ -31,8 +31,8 @@ keywords:
 license: MIT
 doi: "10.5281/zenodo.23494596"
 repository-code: "https://github.com/fortunto2/erdos-757-sidon45"
-date-released: 2026-12-03
-version: 1.2.2
+date-released: 2026-12-04
+version: 1.3.0
 references:
   - type: article
     title: "Largest Sidon subsets in weak Sidon sets"

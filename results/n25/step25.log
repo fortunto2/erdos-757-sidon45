@@ -1,0 +1,6 @@
+window k=25: m in { 21 22 23 }
+step k=25: 4568 classes | parents 623172 leaves 25763751038 tau-pass 462419 kept 61188 | lemma-audit 25840803 bad 0 | recheck-bad 0 assert-bad 0 | max-leaves 1024 | m22/t11:13 m23/t11:4555
+
+real	6m38.543s
+user	204m45.826s
+sys	0m4.354s
