@@ -110,7 +110,7 @@ gunzip -k results/n18-23/n23-level23-classes.txt.gz
 
 ## Paper and links
 
-- Write-up: `paper/main.pdf` (source `paper/main.tex`).
+- Write-up: `paper/main.pdf` (source `paper/main.tex`), archived as a preprint: [doi:10.5281/zenodo.24822088](https://doi.org/10.5281/zenodo.24822088).
 - Tao's page for the constant: https://teorth.github.io/optimizationproblems/constants/5b.html
 - How this was found (agents on open math problems): https://rustman.org/wiki/math-autoresearch-competitions/
 
