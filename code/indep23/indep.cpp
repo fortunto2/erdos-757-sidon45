@@ -51,7 +51,7 @@ struct Hg {  // 3-uniform hypergraph, edges as vertex bitmasks
 };
 
 struct Form {  // canonical form: n, m, sorted edge masks
-  static constexpr int CAP = 24;
+  static constexpr int CAP = 28;  // m <= 27 for n = 29 (was 24 up to n = 25)
   uint8_t n, m;
   uint32_t e[CAP];
   bool operator<(const Form &o) const {

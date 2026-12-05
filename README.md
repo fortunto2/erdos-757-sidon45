@@ -1,4 +1,4 @@
-# Erdős Problem #757: f(25) = 15, and an independent verification for n ≤ 24
+# Erdős Problem #757: f(25) = 15, f(29) = 17, and an independent verification for n ≤ 24
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -11,7 +11,14 @@ with 65 points in its first set below 4/7. The smallest known set below 4/7 has 
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
 doi:10.5281/zenodo.24651310).
 
-**New (v1.3, 2026-12-04): f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
+**New (v1.4, 2026-12-05): f(29) = 17.** No 29-point (4,5)-set has h = 16 (172 hypergraph classes
+at the top of the chain, none realisable; the last step and the realisability test each reproduced
+by independent code). So no (4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon
+ratio below 4/7, and **if Turcotte's f(27) = 16 holds, the smallest (4,5)-set below 4/7 has exactly
+30 points** (the size of Gill's and Choi's sets). Data and checks: `results/n29/`. Our own run of
+n = 27 is in progress.
+
+**v1.3, 2026-12-04: f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
 below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
 goes below 4/7. If Turcotte's f(27) = 16 (certificate L016, not independently reproduced) holds,
 every set below 4/7 has at least 29 points, and only n = 29 is open below the 30-point sets.
@@ -48,7 +55,13 @@ Zenodo, arXiv, erdosproblems.com or Tao's table.
 3. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
    three-term progressions (also proved by Turcotte). Its progression hypergraph is one of 9 isomorphism types,
    and each type is realised by an integer set (listed in `results/RESULTS.md`).
-4. A 14-point set with h = 8 that differs from Ma–Tang's set:
+4. **New: f(29) = 17.** `maxchain 29 26 27 13 5` (τ = 13, Henning–Yeo m ∈ [26, 27], cap Δ ≤ 5)
+   leaves 172 classes at n = 29, all with m = 27. None is realisable: `rt.cpp` (27,492 exact
+   checks, 0 false alarms) and, independently, the exhaustive FLINT test on all 172 classes
+   (0 of 140,090,802 middle assignments). The independent generator reproduces the last step
+   28 → 29 exactly. f(29) ≤ f(30) = 17 by deleting a point. About 32 hours on a rented 80-thread
+   machine (`results/n29/RESULTS.md`).
+5. A 14-point set with h = 8 that differs from Ma–Tang's set:
    `0 323 416 468 509 517 537 557 566 575 613 646 717 1018`.
 
 **Erratum (v1.1).** `chain.cpp`/`maxchain.cpp` before v1.1 stored at most 18 edges per

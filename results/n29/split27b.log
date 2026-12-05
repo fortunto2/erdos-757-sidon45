@@ -1,0 +1,52 @@
+13:30:44 split b start
+window k=0: m in { 0 }
+window k=1: m in { 0 }
+window k=2: m in { 0 }
+window k=3: m in { 0 }
+window k=4: m in { 0 }
+window k=5: m in { 0 }
+window k=6: m in { 0 }
+window k=7: m in { 0 }
+window k=8: m in { 0 }
+window k=9: m in { 0 }
+window k=10: m in { 0 }
+window k=11: m in { 0 }
+window k=12: m in { 0 }
+window k=13: m in { 0 }
+window k=14: m in { 0 }
+window k=15: m in { 0 1 }
+window k=16: m in { 0 1 2 }
+window k=17: m in { 0 1 2 3 }
+window k=18: m in { 0 1 2 3 4 }
+window k=19: m in { 0 1 2 3 4 5 }
+window k=20: m in { 0 1 2 3 4 5 6 }
+window k=21: m in { 0 1 2 3 4 5 6 7 }
+window k=22: m in { 0 1 2 3 4 5 6 7 8 9 }
+window k=23: m in { 0 1 2 3 4 5 6 7 8 9 10 11 }
+window k=24: m in { 1 2 3 4 5 6 7 8 9 10 11 12 13 }
+window k=25: m in { 6 7 8 9 10 11 12 13 14 15 }
+window k=26: m in { 11 12 13 14 15 16 17 18 }
+window k=27: m in { 16 17 18 19 20 21 }
+window k=28: m in { 21 22 23 24 }
+window k=29: m in { 26 27 }
+resume from level 26: 17597849 classes
+blocks 0..1500 of level 27 written to out29/ck27_np16_c1
+merged 100 files -> out29/ck27_np16_c100/blk0.bin: 751 classes
+merged 100 files -> out29/ck27_np16_c100/blk1.bin: 787 classes
+merged 100 files -> out29/ck27_np16_c100/blk2.bin: 236 classes
+merged 100 files -> out29/ck27_np16_c100/blk3.bin: 359 classes
+merged 100 files -> out29/ck27_np16_c100/blk4.bin: 419 classes
+merged 100 files -> out29/ck27_np16_c100/blk5.bin: 348 classes
+merged 100 files -> out29/ck27_np16_c100/blk6.bin: 324 classes
+merged 100 files -> out29/ck27_np16_c100/blk7.bin: 307 classes
+merged 100 files -> out29/ck27_np16_c100/blk8.bin: 400 classes
+merged 100 files -> out29/ck27_np16_c100/blk9.bin: 4045 classes
+merged 100 files -> out29/ck27_np16_c100/blk10.bin: 4307 classes
+merged 100 files -> out29/ck27_np16_c100/blk11.bin: 12922 classes
+merged 100 files -> out29/ck27_np16_c100/blk12.bin: 7640 classes
+merged 100 files -> out29/ck27_np16_c100/blk13.bin: 6842 classes
+merged 100 files -> out29/ck27_np16_c100/blk14.bin: 12342 classes
+merged 1000 files -> out29/ck27_np16_c100000/blk0.bin: 151403 classes
+13:55:58 blk0 ready
+13:56:00 old run stopped (worker 206)
+13:56:00 restarted as tmux n29d

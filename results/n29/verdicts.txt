@@ -1,0 +1,5 @@
+      1 /root/rt/rt.cpp
+    172 U
+      1 out29/final.txt
+exact_checks=27492 false_alarms=0
+DONE

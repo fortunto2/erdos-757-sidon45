@@ -1,0 +1,29 @@
+level k=1: 1 classes (raw 1) tau>=-15 HY-violations=0 | m0/t0:1
+level k=2: 1 classes (raw 1) tau>=-14 HY-violations=0 | m0/t0:1
+level k=3: 1 classes (raw 1) tau>=-13 HY-violations=0 | m0/t0:1
+level k=4: 1 classes (raw 1) tau>=-12 HY-violations=0 | m0/t0:1
+level k=5: 1 classes (raw 1) tau>=-11 HY-violations=0 | m0/t0:1
+level k=6: 1 classes (raw 1) tau>=-10 HY-violations=0 | m0/t0:1
+level k=7: 1 classes (raw 1) tau>=-9 HY-violations=0 | m0/t0:1
+level k=8: 1 classes (raw 1) tau>=-8 HY-violations=0 | m0/t0:1
+level k=9: 1 classes (raw 1) tau>=-7 HY-violations=0 | m0/t0:1
+level k=10: 1 classes (raw 1) tau>=-6 HY-violations=0 | m0/t0:1
+level k=11: 1 classes (raw 1) tau>=-5 HY-violations=0 | m0/t0:1
+level k=12: 1 classes (raw 1) tau>=-4 HY-violations=0 | m0/t0:1
+level k=13: 1 classes (raw 1) tau>=-3 HY-violations=0 | m0/t0:1
+level k=14: 1 classes (raw 1) tau>=-2 HY-violations=0 | m0/t0:1
+level k=15: 2 classes (raw 92) tau>=-1 HY-violations=0 | m0/t0:1 m1/t1:1
+level k=16: 4 classes (raw 4267) tau>=0 HY-violations=0 | m0/t0:1 m1/t1:1 m2/t1:1 m2/t2:1
+level k=17: 8 classes (raw 131010) tau>=1 HY-violations=0 | m1/t1:1 m2/t1:1 m2/t2:1 m3/t1:1 m3/t2:3 m3/t3:1
+level k=18: 20 classes (raw 192152) tau>=2 HY-violations=0 | m2/t2:1 m3/t2:3 m3/t3:1 m4/t2:10 m4/t3:4 m4/t4:1
+level k=19: 41 classes (raw 277584) tau>=3 HY-violations=0 | m3/t3:1 m4/t3:4 m4/t4:1 m5/t3:30 m5/t4:4 m5/t5:1
+level k=20: 52 classes (raw 321533) tau>=4 HY-violations=0 | m4/t4:1 m5/t4:4 m5/t5:1 m6/t4:41 m6/t5:4 m6/t6:1
+level k=21: 56 classes (raw 303693) tau>=5 HY-violations=0 | m5/t5:1 m6/t5:4 m6/t6:1 m7/t5:45 m7/t6:4 m7/t7:1
+level k=22: 938 classes (raw 9917955) tau>=6 HY-violations=0 | m6/t6:1 m7/t6:4 m7/t7:1 m8/t6:46 m8/t7:3 m9/t6:852 m9/t7:31
+level k=23: 28725 classes (raw 122714) tau>=7 HY-violations=0 | m7/t7:1 m8/t7:4 m9/t7:41 m10/t7:764 m10/t8:2 m11/t7:27852 m11/t8:61
+level k=24: 758859 classes (raw 6335077) tau>=8 HY-violations=0 | m8/t8:1 m9/t8:2 m10/t8:18 m11/t8:313 m12/t8:11635 m13/t8:746888 m13/t9:2
+level k=25: 2458801 classes (raw 17894200) tau>=9 HY-violations=0 | m12/t9:6 m13/t9:249 m14/t9:20527 m15/t9:2438019
+level k=26: 17597849 classes (raw 94964292) tau>=10 HY-violations=0 | m16/t10:95 m17/t10:41710 m18/t10:17556044
+level k=27: 727200 classes (raw 1749567) tau>=11 HY-violations=0 | m19/t11:3 m20/t11:1090 m21/t11:726107
+level k=28: 10258 classes (raw 27838) tau>=12 HY-violations=0 | m23/t12:28 m24/t12:10230
+level k=29: 172 classes (raw 327) tau>=13 HY-violations=0 | m27/t13:172

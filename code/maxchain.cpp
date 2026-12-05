@@ -19,6 +19,7 @@
 #include <queue>
 #include <thread>
 #include <sys/mman.h>
+#include <sys/stat.h>
 
 // Work split (2026-12-04, n=25 straggler): a task is (parent, part); part p of NP takes only
 // first pairs with index % NP == p, so one heavy parent spreads over NP workers. Tasks are
@@ -122,6 +123,20 @@ static void extend_max(const G &g, std::vector<G> &out) {
 }
 
 int main(int argc, char **argv) {
+  if (getenv("MERGE_OUT")) {  // MERGE_OUT=f maxchain merge a.bin b.bin ...: f = dedup(union of the blocks)
+    std::vector<G> all;
+    for (int i = 2; i < argc; i++) {
+      if (access(argv[i], R_OK) != 0) { fprintf(stderr, "missing %s\n", argv[i]); return 5; }
+      auto v = read_level(argv[i]);
+      all.insert(all.end(), v.begin(), v.end());
+    }
+    dedup(all);
+    std::string f = getenv("MERGE_OUT");
+    write_level(f + ".tmp", all);
+    if (rename((f + ".tmp").c_str(), f.c_str()) != 0) return 6;
+    printf("merged %d files -> %s: %zu classes\n", argc - 2, f.c_str(), all.size());
+    return 0;
+  }
   if (argc < 7) {
     fprintf(stderr, "usage: maxchain N MMIN MMAX TAU DCAP OUTDIR [P] [control]\n");
     return 1;
@@ -154,6 +169,7 @@ int main(int argc, char **argv) {
   int NP = getenv("NP") ? std::max(1, atoi(getenv("NP"))) : 1;
   size_t DEDUP_AT = getenv("DEDUP_AT") ? strtoull(getenv("DEDUP_AT"), nullptr, 10) : 20000000;
   g_dedup_at = g_dedup_base = DEDUP_AT;
+  size_t CHUNK = getenv("CHUNK") ? strtoull(getenv("CHUNK"), nullptr, 10) : 0;  // 0: no checkpoints
   auto *next = (std::atomic<size_t> *)mmap(nullptr, sizeof(std::atomic<size_t>), PROT_READ | PROT_WRITE,
                                            MAP_SHARED | MAP_ANONYMOUS, -1, 0);
   auto t0 = std::chrono::steady_clock::now();
@@ -165,7 +181,48 @@ int main(int argc, char **argv) {
       std::vector<pid_t> kids;
       new (next) std::atomic<size_t>(0);
       size_t ntask = cur.size() * NP;
-      for (int w = 0; w < P; w++) {
+      // CHUNK mode (checkpoint): tasks go out in blocks of CHUNK; each finished block is written
+      // to CKDIR/blk<b>.bin (tmp + rename) and skipped on a rerun, so a stopped box loses at most
+      // the blocks in flight. CKDIR encodes k, NP and CHUNK: a rerun must use the same split.
+      std::string ckdir;
+      size_t nblk = 0;
+      if (CHUNK) {
+        ckdir = dir + "/ck" + std::to_string(k) + "_np" + std::to_string(NP) + "_c" + std::to_string(CHUNK);
+        mkdir(ckdir.c_str(), 0755);
+        nblk = (ntask + CHUNK - 1) / CHUNK;
+      }
+      // BLK_LO/BLK_HI: only blocks [lo, hi) of this level, then exit without the merge (a helper run
+      // that splits a slow block of a coarser CHUNK; its blocks are joined with MERGE_OUT).
+      size_t blk_lo = getenv("BLK_LO") ? strtoull(getenv("BLK_LO"), nullptr, 10) : 0;
+      size_t blk_hi = getenv("BLK_HI") ? std::min(nblk, (size_t)strtoull(getenv("BLK_HI"), nullptr, 10)) : nblk;
+      bool only_blocks = CHUNK && (getenv("BLK_LO") || getenv("BLK_HI"));
+      new (next) std::atomic<size_t>(blk_lo);
+      for (int w = 0; w < P && CHUNK; w++) {
+        pid_t pid = fork();
+        if (pid == 0) {
+          g_np = NP;
+          for (size_t b; (b = next->fetch_add(1)) < blk_hi;) {
+            std::string f = ckdir + "/blk" + std::to_string(b) + ".bin";
+            if (access(f.c_str(), R_OK) == 0) continue;
+            std::vector<G> o;
+            g_dedup_at = g_dedup_base;
+            for (size_t t = b * CHUNK; t < std::min(ntask, (b + 1) * CHUNK); t++) {
+              g_part = (int)(t % NP);
+              extend_max(cur[t / NP], o);
+              if (o.size() > g_dedup_at) {
+                dedup(o);
+                g_dedup_at = std::max(g_dedup_base, 2 * o.size());
+              }
+            }
+            dedup(o);
+            write_level(f + ".tmp", o);
+            if (rename((f + ".tmp").c_str(), f.c_str()) != 0) _exit(6);
+          }
+          _exit(0);
+        }
+        kids.push_back(pid);
+      }
+      for (int w = 0; w < P && !CHUNK; w++) {
         pid_t pid = fork();
         if (pid == 0) {
           std::vector<G> o;
@@ -191,22 +248,27 @@ int main(int argc, char **argv) {
           exit(4);
         }
       }
+      if (only_blocks) {
+        printf("blocks %zu..%zu of level %d written to %s\n", blk_lo, blk_hi, k, ckdir.c_str());
+        exit(0);
+      }
       // shards are sorted and deduped: k-way merge (O(N log P)) instead of concat + sort
-      std::vector<std::vector<G>> sh(P);
+      int NS = CHUNK ? (int)nblk : P;
+      std::vector<std::vector<G>> sh(NS);
       size_t tot = 0;
-      for (int w = 0; w < P; w++) {
-        std::string s = dir + "/shard" + std::to_string(w) + ".bin";
+      for (int w = 0; w < NS; w++) {
+        std::string s = CHUNK ? ckdir + "/blk" + std::to_string(w) + ".bin" : dir + "/shard" + std::to_string(w) + ".bin";
         if (access(s.c_str(), R_OK) != 0) { fprintf(stderr, "missing shard %s\n", s.c_str()); exit(5); }
         sh[w] = read_level(s);
         tot += sh[w].size();
-        unlink(s.c_str());
+        if (!CHUNK) unlink(s.c_str());  // blocks stay until the level file is written
       }
       g_raw = tot;
       nxt.reserve(tot);
       typedef std::pair<size_t, int> HI;  // (pos, shard)
       auto cmp = [&](const HI &a, const HI &b) { return sh[b.second][b.first] < sh[a.second][a.first]; };
       std::priority_queue<HI, std::vector<HI>, decltype(cmp)> pq(cmp);
-      for (int w = 0; w < P; w++)
+      for (int w = 0; w < NS; w++)
         if (!sh[w].empty()) pq.push({0, w});
       while (!pq.empty()) {
         HI t = pq.top();
@@ -249,6 +311,7 @@ int main(int argc, char **argv) {
     fflush(stdout);
     write_level(dir + "/level" + std::to_string(k) + ".bin", nxt);
     cur.swap(nxt);
+    if (getenv("CHUNK2")) CHUNK = strtoull(getenv("CHUNK2"), nullptr, 10);  // finer blocks after the first level
   }
   FILE *f = fopen((dir + "/final.txt").c_str(), "w");
   for (auto &g : cur) {
