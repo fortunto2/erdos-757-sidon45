@@ -3,9 +3,16 @@
 **Verdict: f(27) = 16, independently verified.** First obtained by H. Turcotte (certificate L016,
 [hturcotte1/Erdos-757](https://github.com/hturcotte1/Erdos-757)); this is an independent check by a
 different method. Henning–Yeo alone allows h = 15 at n = 27; the upper bound f(27) ≤ 16 is
-Turcotte's 27-point witness. With f(25) = 15 (`../n25/`), f(29) = 17 (`../n29/`) and Henning–Yeo
-for n = 26, 28, **the smallest (4,5)-set with h(A)/|A| < 4/7 has exactly 30 points** (the size of
-Gill's and Choi's sets).
+Turcotte's 27-point witness. With f(25) = 15 (`../n25/`), f(29) = 17 (H. Turcotte, 27 Oct 2026,
+unrefereed computation [Tu2026c]; Open Problems Lab claim 757-14 [OPL26b]; our `../n29/` run is only
+a partial check) and Henning–Yeo for n = 26, 28, **the smallest (4,5)-set with h(A)/|A| < 4/7 has
+exactly 30 points, assuming f(29) = 17** (the size of Gill's and Choi's sets).
+
+**Limits of this check.** Levels 1–23 were computed once; their log stayed on the rented machine and
+only a prefix of the unfiltered level-23 hash (d6967326…) was kept. Both runs below share levels 1–23
+and the extension code. The independent generator was never run on the unfiltered run: it reproduced
+in number only the 10 pre-filter classes of the filtered run's step 26 → 27, so step 26 → 27 of the
+unfiltered run is checked by no second code, and levels 24–26 of that run were not hashed.
 
 ## Shape
 

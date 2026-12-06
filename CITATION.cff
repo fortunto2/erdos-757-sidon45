@@ -1,20 +1,23 @@
 cff-version: 1.2.0
 message: "If you use these results or code, please cite them as below."
-title: "Erdős Problem #757: f(25) = 15, f(29) = 17, and independent verifications of f(27) = 16 and that no (4,5)-set with Sidon ratio below 4/7 has fewer than 25 points"
+title: "Erdős Problem #757: independent computer-assisted verification of f(n) for n ≤ 27 (f(25) = 15, f(27) = 16; first by Turcotte) and a partial check at n = 29"
 abstract: >-
-  New: no 29-point (4,5)-set has a largest Sidon subset of only 16 points, so f(29) = 17
-  (172 hypergraph classes at the top of a max-degree deletion chain, none realisable; the
-  last step and the realisability test reproduced by independent code), and no 25-point
-  (4,5)-set has one of only 14 points, so f(25) = 15. Hence no (4,5)-set with at most 26
-  points, or with 28 or 29 points, has Sidon ratio below 4/7. An independent run for n = 27
-  (562 hypergraph classes at the top of the chain, none realisable by two independent checkers)
-  confirms H. Turcotte's f(27) = 16, so the smallest such set has exactly 30 points. Also an independent computer-assisted
-  verification of results first proved by H. Turcotte (github.com/hturcotte1/Erdos-757,
-  October 2026) on Erdős Problem #757 (Tao's constant C_5b): using the 3-AP hypergraph
-  reduction of Ma and Tang (arXiv 2602.23282), isomorph-free enumeration of linear
-  3-graphs and an exact rank test, no (4,5)-set has n = 16, h <= 9; n = 18, h <= 10;
-  n = 20, h <= 11; n = 22, h <= 12; or n = 23, h <= 13. Every 14-point (4,5)-set with
-  h = 8 has one of 9 progression-hypergraph types (the same 9 types as H. Turcotte's 2,910 sets).
+  An independent computer-assisted verification, by a different search, of results on Erdős
+  Problem #757 (Tao's constant C_5b) first obtained by H. Turcotte (github.com/hturcotte1/Erdos-757,
+  October 2026): using the 3-AP hypergraph reduction of Ma and Tang (arXiv 2602.23282), isomorph-free
+  enumeration of linear 3-graphs along minimum- and maximum-degree deletion chains, and an exact
+  rank test for realisability, no (4,5)-set has n = 16, h <= 9; n = 18, h <= 10; n = 20, h <= 11;
+  n = 22, h <= 12; n = 23, h <= 13; n = 25, h <= 14; or n = 27, h <= 15. f(25) = 15 was computed
+  first by Turcotte (certificate L023, 27 Oct 2026) and by the Open Problems Lab (claim 757-12,
+  29 Nov 2026); ours is a third, independent computation. f(27) = 16 is Turcotte's (certificate
+  L016); ours is an independent check (562 top classes without the max-flow filter, none
+  realisable by two checkers). At n = 29 this is only a partial independent check, not a proof:
+  our run finds no 29-point (4,5)-set with h = 16, but its lower levels came from a build whose
+  source was not kept, and a clean rerun is pending. f(29) = 17 rests on Turcotte's unrefereed
+  27 Oct 2026 computation and on claim 757-14 of the Open Problems Lab (30 Nov 2026). Assuming
+  f(29) = 17, the smallest (4,5)-set with Sidon ratio below 4/7 has exactly 30 points (Gill's
+  and Choi's sets). Every 14-point (4,5)-set with h = 8 has 12 progressions and one of 9
+  progression-hypergraph types (the same 9 types as Turcotte's 2,910 sets).
 type: software
 authors:
   - family-names: "Salavatov"
@@ -34,7 +37,8 @@ license: MIT
 doi: "10.5281/zenodo.23494596"
 repository-code: "https://github.com/fortunto2/erdos-757-sidon45"
 date-released: 2026-12-06
-version: 1.5.0
+# Metadata corrected after v1.5.0 (priority, n = 29 status); a new archive version must carry it.
+version: 1.5.1
 references:
   - type: article
     title: "Largest Sidon subsets in weak Sidon sets"

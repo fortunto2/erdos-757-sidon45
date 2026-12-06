@@ -217,3 +217,16 @@ All read through the GitHub API on 6 Dec 2026.
 Added to the paper's exception list: the n = 25 machines and work splits (not in `n25.log`,
 `n25b.log`, `r25.log`), and the four min-degree-chain control families (87,093; table in
 `results/RESULTS.md` only). Removed from it by new logs: the HY-free n = 16 and n = 20 parameters.
+
+## Round 5 additions (6 Dec 2026)
+
+| Number / claim | Source |
+|---|---|
+| SAT set ≅ type 6, EA2026 set ≅ type 8; both (4,5), h = 8, 12 progressions; the 9 table types pairwise non-isomorphic | `results/n14-controls-types.txt` (`code/controls14_types.py`) |
+| n = 20 / n = 22 capped runs reproduced with code at 4951476 (`maxchain 20 18 18 9 4`, `maxchain 22 20 20 10 4`) | headers of `results/n18-23/n20-maxchain-log.txt`, `n22-maxchain-log.txt`; originals are discovery-lab c6e79c9 (20 Oct, before the MAXE fix b4679d2) |
+| n = 25 builds b4679d2 (run 1, levels 1–21), 53baa39/5ad108c (run 1, 22–25), 1f61ada (run 2); extension step identical up to the first-pair split | `code/history/` (sources + sha256 + diff notes) |
+| n = 29 timings: k = 27 31.0 s, k = 28 1.8 s, k = 29 908.0 s (resumed steps only) | `results/n29/n29d.log` line 32, `n29e.log` lines 32–33 |
+| `maxchain.cpp` existence-only skip: line 206 at d148fd8, line 255 at 4951476 | `git show d148fd8:code/maxchain.cpp` |
+| OPL engine reproduces all 144 of Turcotte's cell lists, incl. (23,21,10,3) empty and (23,21,10,4) 699 | OPL `explorer/erdos757/cell25/results/crosscheck_outside.log` (commit a9633e34), `SUMMARY equal=144 different=0` |
+| PR #570 credits OPL | teorth/optimizationproblems PR #570, commit f7ec7f67 (6 Dec 2026, per round-5 review) |
+| Turcotte K66 f(21) = 12, K70 f(19) = 11 | hturcotte1/Erdos-757 commits 5667c453 (27 Oct 06:27 UTC), 86811744 (27 Oct 09:02 UTC) |

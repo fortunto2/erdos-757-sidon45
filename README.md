@@ -1,4 +1,4 @@
-# Erdős Problem #757: an independent computer-assisted verification of f(n) for all n ≤ 29
+# Erdős Problem #757: an independent computer-assisted verification of f(n) for n ≤ 27 and a partial check at n = 29
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -16,18 +16,19 @@ doi:10.5281/zenodo.24651310).
 chain `maxchain 27 23 25 12 6`, run without the max-flow sparse-subset filter on levels 23–27, leaves 562
 hypergraph classes at n = 27; none is realisable, by two independent checkers (`rt.cpp`: 122,801
 exact checks, 0 false alarms; FLINT nullspace over every middle assignment: 0 realisable). The run
-with the filter ends empty. So, with f(25) = 15 and f(29) = 17, **the smallest (4,5)-set with Sidon
-ratio below 4/7 has exactly 30 points**, now with every size below 30 checked here. Both runs use Ma–Tang Lemma 2.4 (m_k ≤ k − 2
+with the filter ends empty. So, with f(25) = 15 and assuming f(29) = 17 (Turcotte, 27 Oct 2026; OPL claim 757-14; our n = 29
+run is only a partial check, see the correction below), **the smallest (4,5)-set with Sidon
+ratio below 4/7 has exactly 30 points**. Both runs use Ma–Tang Lemma 2.4 (m_k ≤ k − 2
 along the deletion chain); the run without the filter cross-checks the filter's implementation,
 which applies the lemma to all subsets, not independence from the lemma. The 0.23% of level 23 that the filter removed were also run up without it; 137 reach level 27, all unrealisable by rt.cpp (12,937 exact checks, 0 false alarms) and realise_fast, and all 137 are isomorphic to classes among the 562. Data and checks: `results/n27/`.
 
-**v1.4, 2026-12-05: f(29) = 17.** No 29-point (4,5)-set has h = 16 (172 hypergraph classes
+*Superseded, see the priority correction below:* **v1.4, 2026-12-05: f(29) = 17.** No 29-point (4,5)-set has h = 16 (172 hypergraph classes
 at the top of the chain, none realisable; the last step and the realisability test each reproduced
 by independent code). So no (4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon
 ratio below 4/7, and **if Turcotte's f(27) = 16 holds, the smallest (4,5)-set below 4/7 has exactly
-30 points** (the size of Gill's and Choi's sets). Data and checks: `results/n29/`.
+30 points** (the size of Gill's and Choi's sets). Data and checks: `results/n29/`. (Not a proof: levels 1–26 came from a build whose source was not kept; a clean rerun is pending.)
 
-**v1.3, 2026-12-04: f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
+*Historical (v1.3 text; superseded by the correction below and by Turcotte's L016 for n = 27):* **v1.3, 2026-12-04: f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
 below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
 goes below 4/7. If Turcotte's f(27) = 16 (certificate L016, not independently reproduced) holds,
 every set below 4/7 has at least 29 points, and only n = 29 is open below the 30-point sets.
@@ -76,7 +77,7 @@ also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turco
    m ∈ [21, 23], cap Δ ≤ 6) leaves 4,568 classes at n = 25 (13 with m = 22, 4,555 with m = 23).
    None is realisable: the rank test (`code/n23/rt.cpp`, 1,440,012 exact checks, 0 modular false
    alarms); 4,562 of them also contain a set S spanning ≥ |S| − 1 edges. Cross-checks: the whole
-   chain was run twice with the same code on different machines with different work splits, with
+   chain was run twice with the same extension step (builds b4679d2/53baa39/5ad108c and 1f61ada of the working repository, sources in `code/history/`) on different machines with different work splits, with
    the same class count and (m,τ) histogram at every level (second run's hashes in `r25.sha`); an independent generator (`code/indep23`) reproduces the
    last step 24 → 25 exactly; the exhaustive FLINT test agrees on 19 special and 300 random classes.
    Upper bound: an explicit 25-point (4,5)-set with h = 15 (`results/n25/witness25.json`,
@@ -97,7 +98,8 @@ also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turco
    `rt.cpp` (562/562, 122,801 exact checks, 0 false alarms) and by the FLINT test (0 realisable,
    0 disagreements). With the filter the run ends with 0 classes (10 before the filter, all
    non-sparse and non-realisable; the independent generator reproduces the count 10). About 6 h
-   for levels 24–27 on a rented 80-thread machine (`results/n27/RESULTS.md`).
+   for levels 24–27 on a rented 80-thread machine (`results/n27/RESULTS.md`). Levels 1–23 were computed once (no log or
+   level hash kept beyond a prefix of level 23), and no second code checked any level of the unfiltered run.
 6. A 14-point set with h = 8 that differs from Ma–Tang's set:
    `0 323 416 468 509 517 537 557 566 575 613 646 717 1018`.
 
@@ -124,6 +126,9 @@ details: `results/RESULTS.md`, `docs/method-notes.md`.
 - An independent edge-by-edge generator (`code/brute.cpp`) agrees with the chain on
   four smaller families.
 - The rank test reproduces known cases (F7 0/54, Fano 0/24, Pasch 24/30 realisable).
+- The SAT set (result 6) and the EinsteinArena thread-280 set are of types 6 and 8 of the n = 14
+  table (`code/controls14_types.py`, output `results/n14-controls-types.txt`).
+- The builds of both n = 25 runs are in `code/history/` (with a note on what differs between them).
 - n = 18..23 use the max-degree chain (`code/maxchain.cpp`, `code/maxresume.cpp` for the
   last n = 23 step); `brute.cpp` contains every max-chain class on six families up to
   (13 points, 11 edges). n = 23 realisability: `code/n23/rt.cpp` (DFS over middle

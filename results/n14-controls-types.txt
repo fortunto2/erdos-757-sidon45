@@ -1,0 +1,5 @@
+# Controls of paper/main.tex (Controls subsection): the SAT set and the EA2026 set vs the 9 types of Table 5 (tab:n14)
+# run: cd code && uv run --with networkx python controls14_types.py ../paper/main.tex   (2026-12-06, commit 2dd0907 + this script)
+table types 9, pairwise non-isomorphic
+SAT: 14 points, (4,5) True, h 8, 12 progressions, isomorphic to type [6]
+EA2026: 14 points, (4,5) True, h 8, 12 progressions, isomorphic to type [8]

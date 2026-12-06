@@ -1,10 +1,15 @@
-# n = 29: no (4,5)-set on 29 points has a Sidon subset of only 16 points
+# n = 29: partial independent check that no 29-point (4,5)-set has a Sidon subset of only 16 points
 
-**Verdict: f(29) = 17.** No 29-point (4,5)-set has h = 16 (Sidon ratio 16/29 < 4/7); Henning–Yeo
-gives h ≥ 16, and f(29) ≤ f(30) = 17 (Gill; Choi) by deleting a point. With f(25) = 15 (`../n25/`)
-and Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 or 29 points, has
-Sidon ratio below 4/7. If Turcotte's f(27) = 16 (certificate L016, not yet reproduced here) holds,
-the smallest (4,5)-set below 4/7 has exactly 30 points.
+**Verdict: partial independent check, no class survives; not a proof until a clean rerun.** Our
+chain leaves 172 classes at n = 29 and none is realisable, but levels 1–26 and the level-27 blocks
+other than block 0 were written by a build (`maxchain7`) whose source was not kept, and the
+committed build took those blocks over unread on resume (`code/maxchain.cpp` at d148fd8, line 206).
+f(29) = 17 was computed first by H. Turcotte (27 Oct 2026, unrefereed experiment folder on branch
+`claude/intelligent-pasteur-22z06m`, commits 616de8aa, 9db8f29b) and is implied by claim 757-14 of
+the Open Problems Lab (30 Nov 2026); it rests on those, see paper/main.tex (Computational result 4,
+Corollary 6, conditional). Henning–Yeo gives h ≥ 16, and f(29) ≤ f(30) = 17 (Gill; Choi) by
+deleting a point. *(Historical: v1.4 of this file read "Verdict: f(29) = 17" and called f(27) = 16
+"not yet reproduced here"; both superseded, see `../n27/` and the README's priority correction.)*
 
 ## Shape
 

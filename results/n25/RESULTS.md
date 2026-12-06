@@ -2,6 +2,8 @@
 
 > Paths in this file are from the working repo (discovery-lab). Here: `../maxchain.cpp` is `code/maxchain.cpp`, `rt.cpp` is `code/n23/rt.cpp`, `realise_fast.py` is `code/n23/realise_fast.py`, `../indep23/indep.cpp` is `code/indep23/indep.cpp`.
 
+*Historical header (4 Dec 2026), kept as written; the f(26) = 15 claim and "open: n = 29 only" are superseded: the paper uses at n = 26 only h ≥ 15 from Henning–Yeo, and f(25) = 15 needs no value of f(26) (see "Upper bound witness" below); f(25) = 15 was computed first by Turcotte (L023, 27 Oct) and by the Open Problems Lab (757-12), and f(29) = 17 by Turcotte (27 Oct) and OPL 757-14 (see the README's priority correction).*
+
 **Verdict: f(25) = 15.** No 25-point (4,5)-set has h = 14 (Sidon ratio 14/25 < 4/7).
 With f(24) = 14 and f(26) = 15 (Henning–Yeo + separated unions; Erdős Problem a Day, Turcotte)
 and f non-decreasing, f(25) = 15. With n = 26, 28 excluded by Henning–Yeo arithmetic and
@@ -78,7 +80,7 @@ and finds h = 15 by exact branch and bound. So f(25) = 15 needs no outside value
 
 The first run ignored worker exit status, so a worker killed by OOM would have dropped its tasks
 silently. Evidence it did not: container cgroup `memory.events` oom_kill 0, disk 11%. Then a full
-rerun from level 1 on a second machine (EPYC 7551P, 64 threads) with maxchain commit 1f61ada
+rerun from level 1 on a second machine (EPYC 7551P, 64 threads) with maxchain commit 1f61ada (source: `code/history/maxchain-1f61ada.cpp`)
 (aborts on a failed worker or missing shard; fault-injection tested) and a different split
 (NP = 7, DEDUP_AT = 1e7, P = 62): **levels 21, 22, 23, 24 and final.txt are byte-identical**
 (sha256 0ca67c4c, 6489b4ac, 4152e513, a87a5eae; final 03e64fc6). Log `r25.log`, hashes `r25.sha`.

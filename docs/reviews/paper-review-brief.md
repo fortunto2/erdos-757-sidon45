@@ -2,11 +2,17 @@ You are a hostile referee for a computer-assisted combinatorics preprint. You ha
 it before and nobody will tell you what the answer should be. Do not edit any file except
 the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md`,
 `docs/reviews/paper-review-round2.md`, `docs/reviews/paper-review-round3.md`,
-`docs/reviews/paper-review-round4.md` or `docs/paper-polish-report.md` until your own pass is
-written down. This is round 5; rounds 1-4 each missed something the next round found (round 3: a
+`docs/reviews/paper-review-round4.md`, `docs/reviews/paper-review-round5.md` or
+`docs/paper-polish-report.md` until your own pass is
+written down. This is round 6; rounds 1-5 each missed something the next round found (round 3: a
 third, earlier computation of f(25) and of the n = 29 case in a repository the paper already
 cited; round 4: that computation's data folder, behind a commit message saying "journal", and an
-unread block takeover in the n = 29 run). For every claim credited to someone, open the files the
+unread block takeover in the n = 29 run; round 5: the release metadata (`CITATION.cff`, which feeds
+the Zenodo archive the paper cites) and the README still claimed what the paper had retracted).
+Grep every file the paper or the archive ships (README.md, CITATION.cff, every
+`results/*/RESULTS.md`, `code/history/README.md`) for each retracted claim, not only `main.tex`.
+Corollary 6 is now stated as conditional on f(29) = 17: check that every sentence that concludes
+"exactly 30 points" carries that condition. For every claim credited to someone, open the files the
 commit touched, not only its message. The n = 29 result is now stated as a computational result,
 not a theorem: check that no sentence anywhere (title, abstract, corollary, discussion, README)
 still relies on it as a proof.
@@ -51,13 +57,18 @@ Check, in this order:
    `code/dense_check.py` on any `final.txt`.
    The HY-free n = 16 and n = 20 runs take seconds: build `code/maxchain.cpp` against nauty and
    run `maxchain 16 0 14 7 7 OUT 4`, `maxchain 20 0 18 9 9 OUT 4`; compare with
-   `results/n18-23/n16-hyfree-rerun.txt` and `n20-hyfree-rerun.txt`.
+   `results/n18-23/n16-hyfree-rerun.txt` and `n20-hyfree-rerun.txt`; and the capped
+   `maxchain 20 18 18 9 4`, `maxchain 22 20 20 10 4` against the headers of
+   `results/n18-23/n20-maxchain-log.txt`, `n22-maxchain-log.txt`.
+   `cd code && uv run --with networkx python controls14_types.py ../paper/main.tex` (n = 14 type
+   matches, seconds) against `results/n14-controls-types.txt`. `code/history/` holds the n = 25
+   builds: check its claim that the extension step differs only by the first-pair split.
 
-Output: write `docs/reviews/paper-review-round5.md`. One line per finding:
+Output: write `docs/reviews/paper-review-round6.md`. One line per finding:
 `SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
 or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
 caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
 separately, the single strongest argument that f(25)=15 (Theorem 3) or f(27)=16 (Theorem 5) is
-false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-4 and the polish
-report, a section "Do the round-4 fixes hold?" (held / partly held / failed, each with the line
+false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-5 and the polish
+report, a section "Do the round-5 fixes hold?" (held / partly held / failed, each with the line
 you checked).

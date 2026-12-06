@@ -200,7 +200,7 @@ through the GitHub API today (commits 9ea13d70, b923512e, e4954171 on Turcotte's
 | NIT, 32 hours | Kept, attributed to `results/n29/RESULTS.md` (run notes); the level log has no timings. |
 | NIT, bibliography names | Names and commits taken from teorth's 5b references and marked "as listed in [Tao]": S. Suresh Kannan, C. Gilson, Ouahchi preprint commit c820c67 and Lean commit c7e4f67. Not verified against the repositories' own author files. |
 
-README: title and the "New: f(25)", "New: f(29)", "no earlier statement" lines corrected the same way (priority-correction paragraph; "byte-identical" n = 25 runs replaced by "same class count and (m,τ) histogram").
+README *(retracted in round 5: the title still read "for all n ≤ 29" and the v1.4/v1.5 paragraphs still used our n = 29 run as a proof; fixed in round 5)*: title and the "New: f(25)", "New: f(29)", "no earlier statement" lines corrected the same way (priority-correction paragraph; "byte-identical" n = 25 runs replaced by "same class count and (m,τ) histogram").
 
 Build: tectonic, zero warnings (two overfull lines from long paths fixed with `\nolinkurl`).
 Not done: n = 29 levels 1–28 rerun with d148fd8 (the review's preferred fix; prepare as a rental job),
@@ -281,3 +281,37 @@ rerun (≈ 32 h, 80 threads), the block-file record-count header, OPL's six (25,
 ours, PR #570; no release, Zenodo, arXiv, PR, post or email.
 
 Round 5: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round5.md`.
+
+
+## Round 5 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round5.md` (2 BLOCKER, 7 SHOULD, 5 NIT, FAIL; both BLOCKERs outside
+`main.tex`). Both BLOCKERs fixed in the repository; the archived Zenodo metadata of v1.5.0 still carries
+the old title and abstract until a new version is cut (not done: no release in this round). All seven
+SHOULDs and all five NITs done, two of them partly (see the table). Sources checked today: discovery-lab
+history (n = 25 builds, original n = 20/22 logs), OPL `cell25/README.md` and `crosscheck_outside.log`
+(GitHub API), PR #570 commits, Turcotte commits 5667c453 and 86811744.
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, CITATION.cff title/abstract | Title: "independent computer-assisted verification of f(n) for n ≤ 27 (f(25) = 15, f(27) = 16; first by Turcotte) and a partial check at n = 29". Abstract rewritten from the paper: f(25) third independent computation, f(27) Turcotte's L016 with our check, n = 29 partial check, f(29) = 17 rests on [Tu2026c, OPL26b], "exactly 30 points" conditional. Version 1.5.1 with a comment that a new archive version must carry it. The paper's Computation section now says the v1.5.0 archive metadata predates the correction and is superseded. |
+| BLOCKER, README / results RESULTS.md | README title "… for n ≤ 27 and a partial check at n = 29"; v1.5 paragraph: "assuming f(29) = 17 (Turcotte; OPL 757-14; ours a partial check)", "every size below 30 checked here" removed; v1.4 paragraph prefixed "Superseded" plus "not a proof" note; v1.3 paragraph marked historical. `results/n29/RESULTS.md`: "Verdict: partial independent check, no class survives; not a proof until a clean rerun", credit to Turcotte/OPL. `results/n27/RESULTS.md`: f(29) cited to [Tu2026c, OPL26b], conclusion conditional. Grep of README, CITATION.cff, every `results/*/RESULTS.md` for "f(29) = 17", "all n ≤ 29", "below 30 checked", "New:": every remaining hit is credited, conditional or marked historical. |
+| SHOULD, Cor. 6 unconditional | Header "[conditional on f(29) = 17 [Tu26c, OPL26b]; Turcotte; with Gill]", statement "If f(29) = 17, then …", a sentence before it naming both unrefereed computations; proof "assumes f(29) = 17". Abstract and Discussion: "assuming f(29) = 17 …". |
+| SHOULD, Thm 5 evidence | New paragraph after Thm 5: levels 1–23 computed once, log on the rented machine, only the level-23 hash prefix d6967326… kept; the two runs share levels 1–23 and the extension code; the second generator never ran on the unfiltered run, so 26 → 27 of that run is unchecked by independent code; levels 24–26 not hashed. Same in README result 5 and `results/n27/RESULTS.md`. Partly: no n = 27 level hashes exist to release (the rented box is gone), and the 26 → 27 `indep.cpp` rerun needs the unfiltered level 26, which was not kept, so the step is stated as unchecked. |
+| SHOULD, PR #570 "does not yet credit OPL" | "(pull request #570, opened 6 December 2026, which also credits the Open Problems Lab; not merged at the time of writing)"; bib adds commit f7ec7f67. Checked: PR open, commits 15f92871, f7ec7f67, cd803686. |
+| SHOULD, n = 23 count | OPL `crosscheck_outside.log` (a9633e34): `SUMMARY equal=144 different=0`, incl. `(23, 21, 10, 3) outside 0 ours 0 EQUAL` and `(23, 21, 10, 4) 699 EQUAL`. Discussion: "three at n = 23 (L014; the OPL engine, which reproduces all 144 … cell lists …; ours)". |
+| SHOULD, n = 25 "same code" | 1f61ada and the run-1 builds are in discovery-lab: run 1 levels 1–21 b4679d2 (n25.log), 22–25 53baa39 or 5ad108c (n25b.log, "resume from level 21"), run 2 1f61ada. Sources committed to `code/history/` with sha256 and a diff note: `build_windows`/`pick`/`extend_max` identical except the NP first-pair split (53baa39); `chain.cpp` differs only in `write_level` error checks. Paper §4 and Discussion: "same extension step", builds named. |
+| SHOULD, n = 29 timings | §2: "`results/n29/n29d.log` shows level 27 merged 31.0 s after the resume"; §4: "`levels-n29.txt` has no timings, and `n29d.log`/`n29e.log` time only the resumed steps (31.0 s; 1.8 s; 908.0 s)". |
+| SHOULD, exceptions list | (a) `code/controls14_types.py` + `results/n14-controls-types.txt`: SAT → type 6, EA2026 → type 8, both (4,5), h = 8, 12 APs; 9 table types pairwise non-isomorphic; cited in Controls. (b) builds in `code/history/`. (c) n = 20 and n = 22 capped runs rerun today with code at 4951476: class counts and histograms identical (n = 22 raw counts too; n = 20 raw at k = 18 442 vs 541); command, commit and result prepended to both logs; the header also records that the originals (discovery-lab c6e79c9, 20 Oct) predate the MAXE fix. Remark 8 cites them. Exceptions list adds the n = 27 level hashes. |
+| NIT, line 255 | "(`code/maxchain.cpp` at d148fd8, line 206; line 255 at 4951476)"; checked with `git show`. |
+| NIT, "three computations" at n = 16–22 | "At least three … (four at n = 16, 18, 20, 22 with Choi's code; also a Lean proof of f(20), f(22) in 757-5 and Clark's human proof of f(18), f(20), f(22))". |
+| NIT, Tao f(17), f(19), f(21) | "(also recorded later in Turcotte's ledger, entries K66 and K70, 27 October)"; commits 5667c453 and 86811744 checked. |
+| NIT, Theorem7.lean | "(`Lab/HenningYeo/Theorem6.lean`, `theorem6`, and `Theorem7.lean`; the Lean bound counts only non-isolated vertices, which is stronger)". |
+| NIT, stale README v1.3 / n25 RESULTS | README v1.3 paragraph marked historical; `results/n25/RESULTS.md` gets a historical-header note (f(26) = 15 claim and "open: n = 29 only" superseded) and the 1f61ada source path. |
+
+Build: tectonic, zero warnings, 12 pages. Theorem numbering unchanged. Not done: the clean n = 29
+rerun (≈ 32 h, 80 threads), the block-file record-count header, a new Zenodo version carrying the
+corrected CITATION.cff, comparison of OPL's six (25,23,11) classes with ours; no release, Zenodo,
+arXiv, PR, post or email.
+
+Round 6: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round6.md`.
