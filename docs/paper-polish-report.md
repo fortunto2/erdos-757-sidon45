@@ -174,3 +174,36 @@ Still open (not from this review): the Henning–Yeo full text was not read here
 from Ma–Tang Thm 5.3, as the paper now says); levels 1–28 at n = 29 have one implementation.
 
 Round 2: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round2.md`.
+
+## Round 2 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round2.md` (2 BLOCKER, 6 SHOULD, 6 NIT, FAIL). All BLOCKERs and
+SHOULDs fixed or turned into a stated exception; five of six NITs fixed. Priority facts re-read
+through the GitHub API today (commits 9ea13d70, b923512e, e4954171 on Turcotte's unmerged branch
+`claude/intelligent-pasteur-22z06m`, all 27 Oct 2026).
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, "settles the two sizes still open", "new results" | Every "new", "still open", "settles" about f(25), f(29) removed. Title no longer names the values: "an independent computer-assisted verification for all n ≤ 29". Abstract says Turcotte's repository records both (27 Oct). Prior-work paragraph has the review's sentence (branch, three commits, L023 unrefereed with one gap, n = 29 journal entry without certificate) plus "we learned of them only after our own runs (4–5 December)". Theorems 3 and 4 headed "(computed first by Turcotte [Tu2026c])"; Corollary 6 credits [Tu26, Tu27, Tu26c]; the contribution paragraph says all values of f(n) in Theorems 1–5 were obtained first by Turcotte. [Tu2026c] added to the bibliography. teorth credit: PR #570 (open) — not touched here. |
+| BLOCKER, "no second method has been run" at n = 25, 29 | Replaced by the review's text, and the agreement was checked here: `code/l023_vs_n25.py` (networkx VF2, no nauty) → `results/n25/l023-vs-ours.txt`: X_0..X_5 are isomorphic one by one to our six classes with max e(S) − \|S\| = −2, bijection identical to the referee's. Turcotte's six classes copied with provenance to `results/n25/turcotte-L023-X.txt`. New paragraph "Comparison with L023" in §4; Discussion rewritten ("agree in outcome on every n ≤ 29 where HY allows a ratio below 4/7", n = 29 his result is a journal entry). |
+| SHOULD, "every number comes from the released code and data" | (c) fixed: n = 18 capped and HY-free runs redone with `code/maxchain.cpp` at HEAD (`results/n18-23/n18-rerun-capped-vs-hyfree.txt`, both finals = committed `n18-final.txt`, same level counts); the push-down sentence was dropped. (a) and (b) not fixable today: the n = 29 rerun of levels 1–28 is ≈ 32 h on a rented 80-thread box, the n = 27 logs stayed on a destroyed rental. The sentence now reads "every number comes from logs and data in `results/`, except: …" with both listed and the wall times. |
+| SHOULD, "full enumeration data released" | "top-level class lists, logs and level hashes released (the intermediate levels are not deposited)". |
+| SHOULD, "whole risk for Theorem 4" | "the computational risk … computed once, mostly by a build whose source was not kept". |
+| SHOULD, Tao page circular | The page sentence now says the f(25), f(29) entry was added by our own PR #557 (5 Dec) and credits only this work, and that the correction crediting Turcotte is proposed as PR #570 ([S2026c] retitled to the PR's title). |
+| SHOULD, "run twice from scratch" | "run twice with the same code (the first run resumed once from its own stored level 21)" + "guards against lost workers and nondeterminism, not against a logic error shared by both runs" (`n25b.log` line 27). Discussion: one implementation below the top for both n = 25 and n = 29. |
+| SHOULD, no explicit 29-point set | `results/n29/witness29.json`: Gill's 30-point set (from his ancillary verifier, rerun here: "All checks passed") minus 38,930,218; (4,5) on all 4-subsets and h = 17 by exact search (`witness29-check.txt`). Paper's upper bound now uses it. |
+| NIT, f(30) = 17 needs HY | "so, with the Henning–Yeo bound, f(30) = 17". |
+| NIT, [HY21, Thm 7] | Theorem number dropped: "Henning and Yeo [HY21], as stated in [MT26, Thm 5.3]". |
+| NIT, τ = 11 / τ = 13 | "(τ ≥ 12 would need m ≥ 27 > 23)", "(τ ≥ 14 would need m ≥ 31 > 27)". |
+| NIT, 3m_k ≤ dk | $3m_k\le d_k\,k$, and $m_{k-1}=m_k-d_k$. |
+| NIT, non-edge middles | "for every triple {a,b,c} that is not an edge and each choice of middle b". |
+| NIT, 32 hours | Kept, attributed to `results/n29/RESULTS.md` (run notes); the level log has no timings. |
+| NIT, bibliography names | Names and commits taken from teorth's 5b references and marked "as listed in [Tao]": S. Suresh Kannan, C. Gilson, Ouahchi preprint commit c820c67 and Lean commit c7e4f67. Not verified against the repositories' own author files. |
+
+README: title and the "New: f(25)", "New: f(29)", "no earlier statement" lines corrected the same way (priority-correction paragraph; "byte-identical" n = 25 runs replaced by "same class count and (m,τ) histogram").
+
+Build: tectonic, zero warnings (two overfull lines from long paths fixed with `\nolinkurl`).
+Not done: n = 29 levels 1–28 rerun with d148fd8 (the review's preferred fix; prepare as a rental job),
+deposit of parent levels on Zenodo, any external posting (no release, Zenodo, arXiv, PR, post or email).
+
+Round 3: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round3.md`.

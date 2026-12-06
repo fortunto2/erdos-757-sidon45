@@ -1,4 +1,4 @@
-# Erdős Problem #757: f(25) = 15, f(29) = 17, and independent verifications of f(27) = 16 and of n ≤ 24
+# Erdős Problem #757: an independent computer-assisted verification of f(n) for all n ≤ 29
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -33,6 +33,15 @@ goes below 4/7. If Turcotte's f(27) = 16 (certificate L016, not independently re
 every set below 4/7 has at least 29 points, and only n = 29 is open below the 30-point sets.
 Data and checks: `results/n25/`.
 
+**Priority correction (6 Dec 2026).** f(25) = 15 and f(29) = 17 were computed first by
+H. Turcotte, on 27 Oct 2026, on an unmerged branch of his repository
+(`claude/intelligent-pasteur-22z06m`: commit 9ea13d70, f(25) = 15 by computation; b923512e,
+certificate L023, submitted, unrefereed, one declared gap; e4954171, f(29) = 17, journal entry, no
+certificate). Our earlier priority search looked only at his default branch, so v1.3–v1.5 called
+these values new; they are not. What this repository adds for n = 25 and n = 29 is a complete proof
+with released data by a different search; at n = 25 his six top classes are, up to isomorphism,
+exactly our six classes that respect e(S) ≤ |S| − 2 (`results/n25/l023-vs-ours.txt`).
+
 **Priority.** The values f(16) = 10, f(18) = 11, f(20) = 12, f(22) = 13 and f(23) = 14 (hence
 "no set below 4/7 on fewer than 25 points"), and the fact that every extremal 14-point set has
 12 progressions, were first proved by H. Turcotte in
@@ -40,9 +49,8 @@ Data and checks: `results/n25/`.
 20 Oct 2026). We found that work after our own runs. This repository is an independent
 verification by a different method (degree-ordered deletion chains + exact rank test, versus
 Turcotte's 11τ ≤ 3n + 2m window-cell induction). J. Clark gives a short human-checkable proof
-of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: f(25) = 15 (v1.3) and f(29) = 17 (v1.4). The 9 hypergraph types at n = 14 can
-also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turcotte.txt`). As of 4 Dec 2026 we found no earlier statement of f(25) on GitHub,
-Zenodo, arXiv, erdosproblems.com or Tao's table.
+of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). f(25) = 15 and f(29) = 17: see the correction above. The 9 hypergraph types at n = 14 can
+also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turcotte.txt`). (The 4 Dec 2026 search that found "no earlier statement of f(25)" missed Turcotte's unmerged branch.)
 
 ## Results
 
@@ -52,23 +60,23 @@ Zenodo, arXiv, erdosproblems.com or Tao's table.
    (4,5)-set with h/n < 4/7 has at least 25 points.** n = 16, 18, 20 are Henning–Yeo-free;
    n = 22, 23 use it (m range and degree cap). n = 23 leaves 86,094 hypergraph classes, none
    realisable (`results/n18-23/`).
-2. **New: f(25) = 15.** The max-degree chain `maxchain 25 21 23 11 6` (τ = 11, Henning–Yeo
+2. **f(25) = 15 (computed first by Turcotte, L023; our proof with data).** The max-degree chain `maxchain 25 21 23 11 6` (τ = 11, Henning–Yeo
    m ∈ [21, 23], cap Δ ≤ 6) leaves 4,568 classes at n = 25 (13 with m = 22, 4,555 with m = 23).
    None is realisable: the rank test (`code/n23/rt.cpp`, 1,440,012 exact checks, 0 modular false
    alarms); 4,562 of them also contain a set S spanning ≥ |S| − 1 edges. Cross-checks: the whole
-   chain was run twice on different machines with different work splits, levels 21–24 and the
-   final list byte-identical (`r25.sha`); an independent generator (`code/indep23`) reproduces the
+   chain was run twice with the same code on different machines with different work splits, with
+   the same class count and (m,τ) histogram at every level (second run's hashes in `r25.sha`); an independent generator (`code/indep23`) reproduces the
    last step 24 → 25 exactly; the exhaustive FLINT test agrees on 19 special and 300 random classes.
    Upper bound: an explicit 25-point (4,5)-set with h = 15 (`results/n25/witness25.json`,
    `python3 results/n25/witness_check.py`). About 8 hours on rented 64- and 78-thread machines.
 3. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
    three-term progressions (also proved by Turcotte). Its progression hypergraph is one of 9 isomorphism types,
    and each type is realised by an integer set (listed in `results/RESULTS.md`).
-4. **New: f(29) = 17.** `maxchain 29 26 27 13 5` (τ = 13, Henning–Yeo m ∈ [26, 27], cap Δ ≤ 5)
+4. **f(29) = 17 (computed first by Turcotte, journal entry; our proof with data).** `maxchain 29 26 27 13 5` (τ = 13, Henning–Yeo m ∈ [26, 27], cap Δ ≤ 5)
    leaves 172 classes at n = 29, all with m = 27. None is realisable: `rt.cpp` (27,492 exact
    checks, 0 false alarms) and, independently, the exhaustive FLINT test on all 172 classes
    (0 of 140,090,802 middle assignments). The independent generator reproduces the last step
-   28 → 29 exactly. f(29) ≤ f(30) = 17 by deleting a point. About 32 hours on a rented 80-thread
+   28 → 29 exactly. Upper bound: Gill's 30-point set minus one point, h = 17 (`results/n29/witness29.json`). About 32 hours on a rented 80-thread
    machine (`results/n29/RESULTS.md`).
 5. **(Independent check of Turcotte's f(27) = 16.)** `maxchain 27 23 25 12 6` (τ = 12,
    Henning–Yeo m ∈ [23, 25], cap Δ ≤ 6). Without the max-flow sparse filter from level 24 on: 12,242,193 /

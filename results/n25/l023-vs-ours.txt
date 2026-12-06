@@ -1,0 +1,10 @@
+Turcotte classes: 6; our top classes: 4568
+our classes with max e(S)-|S| = -2 (file line numbers, 1-based): [3772, 3773, 4145, 4146, 4147, 4252]
+X_0: isomorphic to our line(s) [4146], degree sequence {1: 2, 2: 6, 3: 13, 4: 4}
+X_1: isomorphic to our line(s) [4147], degree sequence {1: 2, 2: 6, 3: 13, 4: 4}
+X_2: isomorphic to our line(s) [4145], degree sequence {1: 2, 2: 6, 3: 13, 4: 4}
+X_3: isomorphic to our line(s) [4252], degree sequence {1: 2, 2: 6, 3: 13, 4: 4}
+X_4: isomorphic to our line(s) [3773], degree sequence {1: 2, 2: 6, 3: 13, 4: 4}
+X_5: isomorphic to our line(s) [3772], degree sequence {1: 2, 2: 6, 3: 13, 4: 4}
+bijection (X_i -> position among our six, file order): {'X0': 3, 'X1': 4, 'X2': 2, 'X3': 5, 'X4': 1, 'X5': 0}
+RESULT EQUAL: the six X_i are exactly our six (i)-respecting classes

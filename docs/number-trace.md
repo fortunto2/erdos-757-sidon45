@@ -1,4 +1,4 @@
-# Number trace for `paper/main.tex` (v1.5.1 + review round 1 fixes, 6 Dec 2026)
+# Number trace for `paper/main.tex` (v1.5.1 + review rounds 1 and 2 fixes, 6 Dec 2026)
 
 Every number in the paper, with the file it comes from. "Recomputed" means re-derived on
 6 Dec 2026 from the file (script or arithmetic shown), not copied from a summary.
@@ -51,8 +51,8 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 |---|---|
 | 41, 280, 250, 80, 3 at k = 14..18 (HY-free run: m ≤ 16, cap 9) | `results/n18-23/n18-maxchain-log.txt` (window 0..16 at k = 18: the HY-free run, as the paper now says) |
 | three survivors m = 16, τ = 8; 0 of 11,880, 11,664, 12,100 | `results/n18-23/n18-realise.json`; `results/n18-23/n18-final.txt` (3 lines) |
-| HY-free run returns the same three | `docs/reviews/maxchain-review.md` N1, N4 (finals diffed) |
-| three survivors lie in min-chain level 14 | `docs/reviews/maxchain-review.md` N2 ("IN, IN, IN") |
+| capped run (m = 16, Δ ≤ 4): same level counts, same three classes | `results/n18-23/n18-rerun-capped-vs-hyfree.txt` (round 2: both runs redone 6 Dec 2026 with `code/maxchain.cpp` at HEAD; both finals sha256 f6d9d03d… = committed `n18-final.txt`) |
+| three survivors lie in min-chain level 14 | removed from the paper in round 2 (only in `docs/reviews/maxchain-review.md` N2; a soundness check, carries nothing) |
 | 47/528/2712/282/17/0 at k = 15..20 | `results/n18-23/n20-maxchain-log.txt` |
 | n = 20 HY-free ends empty | `results/n18-23/n20-hyfree-log.txt` (k = 20: 0) |
 | 45/318/250/95/3/0 at k = 17..22 | `results/n18-23/n22-maxchain-log.txt` |
@@ -83,10 +83,14 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | 19 special classes, 2.6 million assignments | `results/n25/rf-special.jsonl` (19 rows, sum 2,590,904, recomputed) |
 | 300 random classes, 25.4 million assignments | `results/n25/rf-sample300.jsonl` (300 rows, sum 25,399,141, recomputed) |
 | independent generator reproduces level 25 (4,568, same (m,τ)) | `results/n25/step25.log`, `compare25.log` (EQUAL) |
+| first run resumed once from its own level 21 | `results/n25/n25b.log` line 27 ("resume from level 21: 714576 classes") |
 | two runs: same class count and (m,τ) histogram at every level | `results/n25/n25.log` + `n25b.log` vs `r25.log` (level lines diffed 6 Dec 2026, raw counts and times excluded: identical, 25 levels). Second-run level hashes: `r25.sha`. First-run level hashes: not in the repo, so the paper no longer says "byte-identical" |
 | about 8 hours on 64- and 78-thread machines | `n25.log` (3,516 s to level 21) + `RESULTS.md` (≈ 4.3 h for 22–25) + `r25.log` (10,228 s full rerun) ≈ 8.1 h |
 | witness 10⁹ + 7919 (pdftotext renders it "109 + 7919"), B = A14 \ {454, 500, 526}, h(B) = 7, h = 15 | `results/n25/witness25.json`, `witness_check.py` |
 | f(26) = 15 | removed from the paper (round 1: not one of the certificates cited) |
+| τ ≥ 12 would need m ≥ 27 > 23 | recomputed: 17·12 = 204 ≤ 125 + 3m ⇒ m ≥ 26.3, so m ≥ 27 |
+| Turcotte's X_0..X_5 = our six (i)-respecting classes, one by one | `results/n25/l023-vs-ours.txt` from `code/l023_vs_n25.py` (networkx VF2 on incidence graphs; input `results/n25/turcotte-L023-X.txt`, copied from L023 at commit b923512e, sha256 of the certificate in the header). Our six = lines 3772, 3773, 4145, 4146, 4147, 4252 of `final.txt` (max e(S) − \|S\| = −2); bijection X0↔3, X1↔4, X2↔2, X3↔5, X4↔1, X5↔0, as found independently by the round-2 referee |
+| the other 4,562 violate (i) | 4,568 − 6; `results/n25/dense-check.txt` |
 
 ## n = 27 (Table 4 and text)
 
@@ -121,7 +125,9 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | maxchain8 source = `code/maxchain.cpp` at d148fd8, sha256 a0f62188… | `git show d148fd8:code/maxchain.cpp \| shasum -a 256` = a0f6218886222665c477101c1d0dc70601d8ea79da093ff8957ba4e5d164bdf0. That the binary was built from it is from the commit, not from a binary hash (none recorded) |
 | extension step, filters, window unchanged 747b0db → d148fd8 | `git diff 747b0db d148fd8 -- code/maxchain.cpp`: hunks only in `main()` (merge mode, CHUNK, BLK_LO/HI, CHUNK2) |
 | all 172 contain S with e(S) = \|S\| | `results/n29/dense-check.txt` (histogram 0: 172) |
-| about 32 hours on an 80-thread machine | `results/n29/RESULTS.md` "Box" |
+| τ ≥ 14 would need m ≥ 31 > 27 | recomputed: 17·14 = 238 ≤ 145 + 3m ⇒ m ≥ 31 |
+| about 32 hours on an 80-thread machine | `results/n29/RESULTS.md` "Box" (paper now says the figure is from run notes; `levels-n29.txt` has no timings) |
+| witness: Gill's 30-point set minus 38,930,218, 29 points, (4,5), h = 17 | `results/n29/witness29.json`, `results/n29/witness29-check.txt` (`../n25/witness_check.py`: all 4-subsets, exact branch and bound, 5 s). The 30-point list is the "30-point certificate" printed by Gill's ancillary `verify_erdos757.py` (Zenodo 24521014, sha256 27dceb21…, "All checks passed" rerun 6 Dec 2026) |
 
 ## n = 14 (Theorem 7, Table 5, Controls)
 
@@ -142,6 +148,17 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | F7 0/54, Fano 0/24, Pasch 24/30 | `results/RESULTS.md` controls; `results/n18-23/REALISE-n23.md` |
 | erratum: edge array for m > 18 | `results/n18-23/n23-maxchain-log-BUGGY-step23.txt` (k = 23: 0), README "Erratum" |
 
+## Priority dates (round 2)
+
+| Claim | Source |
+|---|---|
+| Turcotte: f(25) = 15 by computation, 27 Oct 2026 06:35 UTC | *external*, hturcotte1/Erdos-757, branch `claude/intelligent-pasteur-22z06m`, commit 9ea13d70 (GitHub API, 6 Dec 2026) |
+| L023 certificate, submitted, unrefereed, one declared GAP, 08:48 UTC | commit b923512e (2026-10-27T08:48:21Z; commit message and certificate header read 6 Dec 2026) |
+| "I11 at n=29 by computation, f(29)=17", journal, no certificate, 10:55 UTC | commit e4954171 (GitHub API, 6 Dec 2026) |
+| our runs 4–5 Dec 2026 | commit dates of 747b0db (n = 25) and d148fd8 (n = 29) |
+| PR #557 merged 5 Dec; PR #570 opened 6 Dec, open, title "5b: credit Turcotte for f(25), f(29); …" | `gh pr view 570 -R teorth/optimizationproblems` (6 Dec 2026) |
+| names Suresh Kannan, Gilson; Ouahchi commits c820c67, c7e4f67 | *external*, teorth `constants/5b.md` references (read 6 Dec 2026) |
+
 ## Numbers without a data file in `results/` or `code/`
 
 After round 1 (6 Dec 2026): the 332,157 control and the n = 16 "five extra classes" now have data
@@ -150,3 +167,9 @@ files (`results/maxchain-vs-brute.txt`, `results/n18-23/n16-dense-check.txt`); "
 check ("IN, IN, IN", `docs/reviews/maxchain-review.md` N2), the HY-free n = 18 run returning the
 same three classes (N1, N4), and the filtered n = 27 run's raw log (counts in
 `results/n27/RESULTS.md`). None of them carries a theorem.
+
+After round 2: the n = 18 capped-vs-HY-free claim has a log (`n18-rerun-capped-vs-hyfree.txt`) and
+the push-down sentence is gone. The paper now lists its exceptions in the reproducibility paragraph:
+n = 29 levels 1–26 and level-27 blocks ≠ 0 (build maxchain7, source lost; rerun with the committed
+code not done, ≈ 32 h), the n = 27 levels 1–23 and filtered-run logs (left on the rented machine),
+and wall times (run notes).

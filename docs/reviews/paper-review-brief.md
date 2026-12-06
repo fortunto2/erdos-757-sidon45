@@ -1,7 +1,8 @@
 You are a hostile referee for a computer-assisted combinatorics preprint. You have not seen
 it before and nobody will tell you what the answer should be. Do not edit any file except
-the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md` or
-`docs/paper-polish-report.md` until your own pass is written down.
+the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md`,
+`docs/reviews/paper-review-round2.md` or `docs/paper-polish-report.md` until your own pass is
+written down. This is round 3; rounds 1 and 2 each missed something the next round found.
 
 Material (repo root = the directory you are started in):
 - The paper: `paper/main.pdf` (read it as a reader would: `pdftotext -layout paper/main.pdf -`),
@@ -10,7 +11,7 @@ Material (repo root = the directory you are started in):
   `RESULTS.md`), `code/`. Review notes from earlier rounds: `docs/reviews/` (read them only after
   your own pass, to see what was already raised and whether the round-1 fixes hold).
 - Public sources it relies on: github.com/hturcotte1/Erdos-757 (Turcotte; certificates L007-L016,
-  `results/LEDGER.md`), arXiv:2602.23282 (Ma-Tang), https://www.erdosproblems.com/757,
+  L023 and the journal on branch `claude/intelligent-pasteur-22z06m`, `results/LEDGER.md`), arXiv:2602.23282 (Ma-Tang), https://www.erdosproblems.com/757,
   https://teorth.github.io/optimizationproblems/constants/5b.html.
 
 Check, in this order:
@@ -26,14 +27,24 @@ Check, in this order:
    do not trust it.
 3. Priority and credit. Who proved what first (dates), and does every sentence match the
    sources? Flag any claim of novelty ("new", "first", "to our knowledge") that the sources do
-   not support, and any result of someone else that is presented without credit.
+   not support, and any result of someone else that is presented without credit. Search every
+   branch of every competing repository (`gh api repos/<owner>/<repo>/branches`, then the
+   commits of each), not only the default branch, and Zenodo/arXiv/GitHub for f(25), f(29),
+   f(27) and "Erdos 757" dated before 4 Dec 2026. Check that the title and abstract do not imply
+   that any value of f(n) is new.
 4. Overclaims and scope: claims stronger than the evidence, missing caveats, independence of
    cross-checks overstated.
 5. References: does each cited work say what the citing sentence says?
+6. Reproducibility claims: the paper now lists the numbers that have no log in `results/`.
+   Is that list complete? Rerun what is cheap: `code/l023_vs_n25.py` (L023 comparison, ~80 s),
+   `results/n25/witness_check.py results/n29/witness29.json` (29-point witness, ~5 s),
+   `code/dense_check.py` on any `final.txt`.
 
-Output: write `docs/reviews/paper-review-round2.md`. One line per finding:
+Output: write `docs/reviews/paper-review-round3.md`. One line per finding:
 `SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
 or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
 caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
 separately, the single strongest argument that one of the main theorems (f(25)=15, f(29)=17) is
-false or unproven, in at most 150 words.
+false or unproven, in at most 150 words. Finally, after reading rounds 1 and 2 and the polish
+report, a section "Do the round-2 fixes hold?" (held / partly held / failed, each with the line
+you checked).
