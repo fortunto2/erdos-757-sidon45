@@ -5,10 +5,13 @@
 *Historical header (4 Dec 2026), kept as written; the f(26) = 15 claim and "open: n = 29 only" are superseded: the paper uses at n = 26 only h ≥ 15 from Henning–Yeo, and f(25) = 15 needs no value of f(26) (see "Upper bound witness" below); f(25) = 15 was computed first by Turcotte (L023, 27 Oct) and by the Open Problems Lab (757-12), and f(29) = 17 by Turcotte (27 Oct) and OPL 757-14 (see the README's priority correction).*
 
 **Verdict: f(25) = 15.** No 25-point (4,5)-set has h = 14 (Sidon ratio 14/25 < 4/7).
-With f(24) = 14 and f(26) = 15 (Henning–Yeo + separated unions; Erdős Problem a Day, Turcotte)
-and f non-decreasing, f(25) = 15. With n = 26, 28 excluded by Henning–Yeo arithmetic and
-n = 27 by Turcotte (f(27) = 16, PR #7), every (4,5)-set with Sidon ratio below 4/7 has
-**at least 29 points**. Open: n = 29 only (30-point sets exist: Gill, Choi).
+~~With f(24) = 14 and f(26) = 15 (Henning–Yeo + separated unions; Erdős Problem a Day, Turcotte)
+and f non-decreasing, f(25) = 15.~~ *[Superseded: f(25) ≤ 15 is the explicit witness below
+(`witness25.json`); no value of f(26) and no monotonicity is used.]* With n = 26, 28 excluded by
+Henning–Yeo arithmetic and n = 27 by Turcotte (f(27) = 16, PR #7), every (4,5)-set with Sidon ratio
+below 4/7 has ~~**at least 29 points**. Open: n = 29 only~~ *[superseded: at least 29 points as of
+4 Dec; with f(29) = 17 (Turcotte, 27 Oct; OPL 757-14; both unrefereed) at least 30, Turcotte's
+conclusion]* (30-point sets exist: Gill, Choi).
 
 ## Shape
 

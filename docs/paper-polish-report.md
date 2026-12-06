@@ -387,3 +387,38 @@ superduperai.co (6220355), editing the rustman.org wiki page, Zenodo v1.5.1 / pr
 retitling the [S2026b] entry, the targeted 26 → 27 check and the clean n = 29 rerun.
 
 Round 8: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round8.md`.
+
+## Round 8 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round8.md` (2 BLOCKER, 5 SHOULD, 5 NIT). Sources read with `gh api` before
+writing: Turcotte `journal/LOG.md` at e4954171 (commit 27 Oct 10:55:53 UTC, entry "2026-10-27T10:55Z" quoted),
+`results/proofs/L017-i11-minimal-counterexample-structure.md` and `kb/known_results.md` (K64) at e4954171,
+L016 (`results/proofs/L016-i11-n27-f27-equals-16.md`, `experiments/prover/L016/c27_construction.py` and its
+output) at a1f28cc8 (merge of PR #7).
+
+One correction to the review: it calls L017 "a proof Turcotte himself marks unrefereed". That was its status at
+submission (04:05 UTC); by 05:34 UTC, before the 10:55 entry, L017 was accepted by two AI referee runs in round 2
+(05:25, 05:30 UTC) and recorded as K64 (Theorems 1–6; its computational corollaries excluded). The paper says
+exactly that: a structural proof, accepted by two AI-agent referee runs, no other referee.
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, Cor. 6 attribution | After the f(29) sentence: his journal (e4954171, 27 Oct, 10:55 UTC) quoted, "no 29-point (4,5)-set beats 4/7" and "the first size at which a record is not excluded becomes n = 30"; "Corollary 6 is therefore his". Cor. 6 header: "Turcotte [Tu2026c], 27 Oct. 2026, unrefereed; conditional on f(29) = 17; with Gill for n = 30". Abstract, Discussion, README "New (v1.5)", CITATION.cff, `results/n27/RESULTS.md` credit him. [Tu2026c] adds the journal entry. |
+| BLOCKER, "only cell with h ≤ 16" | Rewritten: h ≤ 16 at n = 29 means cells (29,26,13) and (29,27,13); the second (Δ = 3) empty by computation, the first void by L017 Thm 1(e) (slack −4 vs −1/−2), given I11 at 28; also rests on (29,15,11,2), (29,16,11,3), (29,22,12,3) and all n = 28 cells. L017 added to [Tu2026c], to the proof of Cor. 6 and to the Discussion ("empty cells (28,24,12,3) and (29,27,13,3), with (29,26,13) closed by his L017"). |
+| SHOULD, Theorem 5 | Statement reduced to "No (4,5)-set has |A| = 27 and h ≤ 15. Hence f(27) = 16" under the Turcotte header; new paragraph: L016 rests on I11 and uses no realisability test (L016 "Not used: … any realizability test"); our independent check uses Ma–Tang, HY and the rank test and "is a check, not a second proof". Lead-in "We verify it … with the same method" → "We check it … with the method of Theorem 4". Discussion: n = 27 counts "two (L016; 757-13) plus our check, whose build and levels 1–23 are not recorded". |
+| SHOULD, f(27) ≤ 16 not shipped | `results/n27/witness27.json` (C27 = A_base ∪ (10^9 + 7919·B13), B13 = A_base \ {1056}, identical to L016's printed C27) and `witness27-check.txt` (`(4,5) True h 16`). Paper l. ~585 and README cite them. |
+| SHOULD, README "Every claimed number" | "Every number comes from logs and data in `results/`, except those listed in the paper's 'Computation and reproducibility' paragraph". |
+| SHOULD, results/RESULTS.md | Historical header (superseded by `n18-23/` and the paper); "n = 18 is not settled (as of 20 Oct; superseded)"; `n18-log-partial.txt` was never committed (`git log --all` empty), the reference is replaced. |
+| SHOULD, results/n25/RESULTS.md verdict | The f(26)/monotonicity argument and "at least 29 points … open: n = 29 only" struck through with inline notes (witness instead of f(26); at least 30 given f(29) = 17, Turcotte's conclusion). |
+| NIT, val_output | "stopped while rerunning the cell (27,20,11,3)". |
+| NIT, kill lines | "`split27b.sh`, line 25, executed at 13:56:00 per `split27b.log`; `split27.sh` never reached its kill". |
+| NIT, Table 1 caption | "(`n16-log.txt`: 777 s to level 15, then a 142 s resume from level 14)"; the core count from the run notes dropped. |
+| NIT, dates | "4–6 December 2026". |
+| NIT, level hashes | "for n = 25 (second run) and for levels 23–29 of n = 29, level hashes". |
+
+`docs/number-trace.md`: rows for C27, the 10:55Z journal entry, L017/K64, the n = 16 timings and the split27b kill.
+Build: tectonic, zero warnings (one overfull box from the new Cor. 6 header fixed by "27 Oct."). Theorem numbering
+unchanged. Not done (outside this repo or excluded): superduperai.co, Zenodo v1.5.1 / preprint v4, PR #570, the
+targeted 26 → 27 check and the clean n = 29 rerun.
+
+Round 9: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round9.md`.

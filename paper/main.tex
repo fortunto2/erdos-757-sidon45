@@ -46,7 +46,8 @@ $29$-point $(4,5)$-set with $h=16$, but its levels $1$--$26$ and most of level $
 build whose source was not kept, and a clean rerun with the committed code is pending; $f(29)=17$
 rests on the computations of Turcotte and of the Open Problems Lab. With $f(27)=16$, and
 assuming $f(29)=17$ as computed by Turcotte and by the Open Problems Lab (neither refereed), the
-smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, the size of Gill's example.
+smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, the size of Gill's example;
+Turcotte's journal drew this conclusion first, on 27 October 2026.
 We also confirm, by our own enumeration, two facts Turcotte recorded first: every $14$-point
 $(4,5)$-set with $h=8$ has exactly $12$ three-term progressions, and its progression hypergraph is
 one of $9$ isomorphism types.
@@ -113,13 +114,21 @@ needs-work, one accept-with-fixes; not in his ledger; declared gap: five cell li
 $\Delta=3$ subtree computed once; $m=21,22$ excluded through his L013). The second is an
 unrefereed computation released with its data and provenance (folder
 \nolinkurl{experiments/20261027-0340-induction-n28-n29-f25}, 03:10--11:10 UTC): $11\tau\le 3n+2m$ on
-his class of hypergraphs at $n=28$ and at $n=29$, where the only cell with $h\le 16$,
-$(n,m,\tau,\Delta)=(29,27,13,3)$, is empty (closure of $192$ cells with counts and sources,
-a non-pruned validation rerun of some final steps, which stopped before the cell $(27,20,11,3)$,
+his class of hypergraphs at $n=28$ and at $n=29$. At $n=29$, $h\le 16$ means one of the cells
+$(n,m,\tau)=(29,26,13)$ and $(29,27,13)$: the second, with $\Delta=3$, is empty by computation, and
+the first is void by his L017, Theorem~1(e) (a minimal counterexample to the inequality has slack
+$-1$ or $-2$, this cell has slack $-4$), given the inequality at $n=28$. L017 is a structural proof,
+not a computation; it was accepted by two AI-agent referee runs on 27 October (ledger entry K64)
+and has no other referee. The inequality at $n=29$ also rests on the cells $(29,15,11,2)$,
+$(29,16,11,3)$, $(29,22,12,3)$ and on every $n=28$ cell, all recorded empty (closure of $192$ cells with counts and sources,
+a non-pruned validation rerun of some final steps, which stopped while rerunning the cell $(27,20,11,3)$,
 so the cell $(28,24,12,3)$ was not rerun, with the twelve large chain cells computed once, and a count file and sha256 for the exported
 empty list; the certificate planned for $n=29$ was not written). L023 already concludes that no
 $(4,5)$-set with at most $28$ points has ratio below $4/7$, and the inequality at $n=29$ gives
-$\tau\le 12$, hence $f(29)=17$ by that (unrefereed) computation.
+$\tau\le 12$, hence $f(29)=17$ by that (unrefereed) computation. His journal (commit
+\texttt{e4954171}, 27 October, 10:55 UTC) draws the consequence itself: ``no 29-point
+(4,5)-set beats 4/7'', and with $f(25)=15$ (L023, then under referee) ``the first size at which a
+record is not excluded becomes $n=30$''; Corollary~\ref{cor:29} is therefore his.
 The Open Problems Lab~\cite{OPL26b}, in the repository cited below for $9001/17000$, then
 reported with its own window-cell engine (which reproduces Turcotte's $144$ published cell lists)
 that the cell $(n,m,\tau)=(25,23,11)$ has six classes with $\Delta\le 4$, none realisable, so
@@ -131,7 +140,7 @@ reads ``pending''), and that $11\tau\le 3n+2m$ holds on its class of hypergraphs
 audit passed (for 757-14 the auditor reran $13$ of the $15$ cells and accepted the two top cells,
 among them $(29,27,13,3)$, which decides $n=29$, from the committed trace). Claim 757-14 implies $f(29)=17$ ($11\tau\le 141$, so $\tau\le 12$); the ledger does
 not state $f(29)$ explicitly. The same repository has a Lean proof of $f(20)=12$ and $f(22)=13$
-(claim 757-5, 29 November). We learned of all of this only after our own runs (4--5 December 2026).
+(claim 757-5, 29 November). We learned of all of this only after our own runs (4--6 December 2026).
 Theorem~\ref{thm:n25} is a third, independent computation, by a different search;
 Computational result~\ref{thm:n29} is a partial independent check of $f(29)=17$, for the reasons
 stated there and in Section~\ref{sec:results}.
@@ -143,7 +152,7 @@ $f(16)$, $f(18)$, $f(20)$ and $f(22)$.
 
 This paper gives an independent verification of the small cases by a different method, with
 the top-level class lists and logs released, as Turcotte's experiment folders also do, and, for
-$n=25$ and for levels $23$--$29$ of $n=29$, level hashes. The intermediate levels are not
+$n=25$ (second run) and for levels $23$--$29$ of $n=29$, level hashes. The intermediate levels are not
 deposited, so these hashes serve only to compare a future rerun. Agreement between independent searches is the main
 safeguard for computer-assisted results of this kind.
 
@@ -194,7 +203,8 @@ without reading it (\texttt{code/maxchain.cpp} at \texttt{d148fd8}, line $206$; 
 (\texttt{code/chain.cpp}, \texttt{read\_level}) reads records up to the end of the file, with no
 count, header or checksum, so a truncated block would merge silently. This is not hypothetical:
 \texttt{maxchain7} was killed while at least one of its level-$27$ workers was running
-(\texttt{results/n29/split27.sh}, line $15$; \texttt{split27b.sh}, line $24$), so a block it was
+(\texttt{results/n29/split27b.sh}, line $25$, executed at 13:56:00 per \texttt{split27b.log};
+\texttt{split27.sh} never reached its kill), so a block it was
 writing at that moment is exactly such a file. Nothing records that
 \texttt{maxchain7} used the same map from tasks to blocks, the same split of a parent's pairs or
 the same write to a temporary name followed by a rename; level $27$ has $\lceil 17{,}597{,}849\cdot 16/100{,}000\rceil=2{,}816$
@@ -213,15 +223,17 @@ this check has not been done. A
 clean rerun of all levels with \texttt{code/maxchain.cpp} at a fixed commit (about $32$ hours on
 $80$ threads), compared against \texttt{levels-n29.txt} and \texttt{level-sha-n29.txt}, is planned.
 
-Turcotte's computer-assisted certificate L016~\cite{Tu27} proves $f(27)=16$. We verify it
-independently, with the same method.
+Turcotte's computer-assisted certificate L016~\cite{Tu27} proves $f(27)=16$. We check it
+independently, with the method of Theorem~\ref{thm:n25}; the limits of this check are stated below.
 
 \begin{theorem}[Turcotte~\cite{Tu27}]\label{thm:n27}
-No $(4,5)$-set has $|A|=27$ and $h\le 15$. Hence $f(27)=16$. The proof uses the Ma--Tang
-reduction, the Henning--Yeo bound (for the range of $m$ and for the degree cap) and the rank
-test.
+No $(4,5)$-set has $|A|=27$ and $h\le 15$. Hence $f(27)=16$.
 \end{theorem}
 
+Turcotte's proof (L016) rests on $11\tau\le 3n+2m$ on his class of hypergraphs and uses no
+realisability test. Our independent check (Section~\ref{sec:results}) uses the Ma--Tang reduction,
+the Henning--Yeo bound (for the range of $m$ and for the degree cap) and the rank test; it is a
+check, not a second proof, for the reasons that follow.
 Our evidence for Theorem~\ref{thm:n27} is weaker than for Theorem~\ref{thm:n25}. Levels $1$--$23$
 of $n=27$ ($21{,}103{,}847$ classes at $k=23$ before the filter) were computed once; their log stayed
 on the rented machine, and no level hash was kept except a prefix of the unfiltered level~$23$
@@ -239,7 +251,7 @@ unchanged since, so that is presumably the source, but this is not documented.
 The next corollary is conditional: at $n=29$ it rests on $f(29)=17$, computed by the unrefereed
 computations of Turcotte~\cite{Tu26c} and claim 757-14 of the Open Problems Lab~\cite{OPL26b}.
 
-\begin{corollary}[conditional on $f(29)=17$~\cite{Tu26c,OPL26b}; Turcotte~\cite{Tu26,Tu27}; with Gill~\cite{Gi26}]\label{cor:29}
+\begin{corollary}[Turcotte~\cite{Tu26c}, 27 Oct.\ 2026, unrefereed; conditional on $f(29)=17$~\cite{Tu26c,OPL26b}; with Gill~\cite{Gi26} for $n=30$]\label{cor:29}
 If $f(29)=17$, then no $(4,5)$-set with $|A|\le 29$ has $h(A)/|A|<4/7$, so the smallest
 $(4,5)$-set with $h(A)/|A|<4/7$ has exactly $30$ points.
 \end{corollary}
@@ -247,8 +259,9 @@ $(4,5)$-set with $h(A)/|A|<4/7$ has exactly $30$ points.
 \begin{proof}
 Sizes $n\le 24$ are covered by Theorem~\ref{thm:main}, $n=25$ by Theorem~\ref{thm:n25} and
 $n=27$ by Theorem~\ref{thm:n27}. For $n=29$ the corollary assumes $f(29)=17$, which rests on Turcotte's computation of
-$11\tau\le 3n+2m$ at $n=29$~\cite{Tu26c} and on claim 757-14 of~\cite{OPL26b}, both unrefereed,
-which give $\tau\le 12$, so $h\ge 17>\frac47\cdot 29$; Computational result~\ref{thm:n29} is
+$11\tau\le 3n+2m$ at $n=29$~\cite{Tu26c} (its cell $(29,26,13)$ closed by his L017, Theorem~1(e),
+accepted only by two AI-agent referee runs; the other cells by computation) and on claim 757-14
+of~\cite{OPL26b}, both unrefereed computations, which give $\tau\le 12$, so $h\ge 17>\frac47\cdot 29$; Computational result~\ref{thm:n29} is
 supporting evidence only. For $n=26$ and $n=28$ the Henning--Yeo bound with $m\le n-2$
 gives $h\ge 15$ and $h\ge 16$, ratios $15/26>4/7$ and $16/28=4/7$. For $n=27$, $16/27>4/7$.
 The $30$-point sets of Gill~\cite{Gi26} and Choi~\cite{Ch26} have $h=17<\frac47\cdot 30$.
@@ -374,7 +387,7 @@ classes, target $(16,13..14,7)$ & 121{,}143 & 2{,}532{,}413 & 33{,}240{,}040 & 6
 \bottomrule
 \end{tabular}
 \caption{Minimum-degree chain, level sizes for $n=16$ with the Henning--Yeo range
-$13\le m\le 14$ (about 5 minutes on 6 cores); the Henning--Yeo-free proof is the
+$13\le m\le 14$ (\texttt{n16-log.txt}: $777$~s to level $15$, then a $142$~s resume from level $14$); the Henning--Yeo-free proof is the
 maximum-degree run below.}
 \end{table}
 
@@ -572,7 +585,9 @@ isomorphic to classes among the $562$ (their union is the same $562$ classes) an
 by both tests ($12{,}937$ exact checks, no false alarm). So without the filter on levels $23$--$27$
 level $27$ has $562$ classes, none realisable; fact (i) is still used through $m_k\le k-2$.
 Levels $24$--$27$ without the filter took $22{,}048$ seconds on a rented $80$-thread machine. The
-upper bound $f(27)\le 16$ is Turcotte's $27$-point set~\cite{Tu27}.
+upper bound $f(27)\le 16$ is Turcotte's $27$-point set $C_{27}$~\cite{Tu27}, rechecked here on all
+$4$-subsets and by an exact search for the largest Sidon subset
+(\texttt{results/n27/witness27.json}, \texttt{witness27-check.txt}: $h=16$).
 
 \emph{$n=14$.} The nine types of Theorem~\ref{thm:n14} are realised by the sets in
 Table~\ref{tab:n14}. A Henning--Yeo-free run over all $m\le 12$ returns $61$ classes, all
@@ -637,8 +652,9 @@ Two methods, Turcotte's and the Open Problems Lab's window-cell inductions~\cite
 and our deletion chains, agree in outcome on every size $n\le 29$ where Henning--Yeo allows a
 ratio below $4/7$. At least three computations are documented at $n=16$--$22$ (four at
 $n=16,18,20,22$ with Choi's code~\cite{Ch26}; there are also a Lean proof of $f(20)$, $f(22)$ in
-claim 757-5 and Clark's human proof of $f(18)$, $f(20)$, $f(22)$), three at $n=25$ and $27$
-(Turcotte's certificates; the Open Problems Lab's claims 757-12 and 757-13; ours), three at
+claim 757-5 and Clark's human proof of $f(18)$, $f(20)$, $f(22)$), three at $n=25$
+(Turcotte's L023; the Open Problems Lab's claim 757-12; ours), at $n=27$ two (Turcotte's L016;
+claim 757-13) plus our check, whose build and levels $1$--$23$ are not recorded, three at
 $n=23$ (Turcotte's L012 and L014; the Open Problems Lab, whose engine reproduces all $144$ of
 Turcotte's published cell lists, among them the empty $(23,21,10,3)$ and the $699$-class
 $(23,21,10,4)$, in \nolinkurl{explorer/erdos757/cell25/results/crosscheck_outside.log}, and whose
@@ -651,14 +667,16 @@ reproduced by a second generator, which implements the same chain and so checks 
 the completeness argument. Turcotte's window-cell induction, run on 27 October 2026~\cite{Tu26c},
 finds at $n=25$ the same six classes that respect (i), which we checked to be isomorphic one by
 one to ours (L023: two AI referee runs, one needs-work, one accept-with-fixes, with a declared
-gap), and at $n=29$ an empty top cell $(29,27,13,3)$. That is consistent with all
+gap), and at $n=29$ the empty cells $(28,24,12,3)$ and $(29,27,13,3)$, with $(29,26,13)$ closed
+by his L017. That is consistent with all
 $172$ of our $n=29$ classes violating (i). At $n=29$ our levels below the top were computed once,
 mostly by an uncommitted build, and the level-$27$ blocks of that build were taken over unread, so
 our run is a partial check; $f(29)=17$ rests on two unrefereed computations of the other method
 (Turcotte's, 27 October, with data and provenance; Open Problems Lab claim 757-14, 30 November),
 neither of which is a published certificate. A clean rerun with the committed code would make
 ours a third. Assuming $f(29)=17$~\cite{Tu26c,OPL26b}, together with Gill's set, the
-smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, and the $30$-point
+smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points (Turcotte's conclusion
+of 27 October~\cite{Tu26c}), and the $30$-point
 sets of Gill and Choi have the smallest possible size. An equality
 characterisation of the Henning--Yeo bound would explain why so few near-extremal
 hypergraphs survive.
@@ -724,7 +742,7 @@ the type mapping of the nine realisable classes of the Henning--Yeo-free $n=14$ 
 \bibitem[Tao]{Tao5b} T.~Tao and contributors, Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 6 Dec 2026).
 \bibitem[Tu2026]{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, census L004 and certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).
 \bibitem[Tu2026b]{Tu27} H.~Turcotte, certificate L016: $f(27)=16$, GitHub \texttt{hturcotte1/Erdos-757}, pull request \#7, merged 21 Oct 2026.
-\bibitem[Tu2026c]{Tu26c} H.~Turcotte, certificate L023: $f(25)=15$ (submitted 27 Oct 2026; two AI referee runs the same day, needs-work and accept-with-fixes; not in his ledger; one declared gap), and unrefereed computation ``Exact induction: I11 at $n=28$ and $n=29$, the record cell $(25,23,11)$'' (folder \nolinkurl{experiments/20261027-0340-induction-n28-n29-f25}: README, \texttt{PROVENANCE\_29.md}, \texttt{needed\_cells.json}, \texttt{results.json}, \texttt{validate/val\_output.txt}, \texttt{lists\_sha256.txt}; $n=28$ at commit \texttt{616de8aa}, 05:52 UTC; final commit \texttt{9db8f29b}, 10:59 UTC; journal commit \texttt{e4954171}), GitHub \texttt{hturcotte1/Erdos-757}, unmerged branch \nolinkurl{claude/intelligent-pasteur-22z06m}, also commits \texttt{9ea13d70}, \texttt{b923512e} (27 Oct 2026).
+\bibitem[Tu2026c]{Tu26c} H.~Turcotte, certificate L023: $f(25)=15$ (submitted 27 Oct 2026; two AI referee runs the same day, needs-work and accept-with-fixes; not in his ledger; one declared gap), and unrefereed computation ``Exact induction: I11 at $n=28$ and $n=29$, the record cell $(25,23,11)$'' (folder \nolinkurl{experiments/20261027-0340-induction-n28-n29-f25}: README, \texttt{PROVENANCE\_29.md}, \texttt{needed\_cells.json}, \texttt{results.json}, \texttt{validate/val\_output.txt}, \texttt{lists\_sha256.txt}; $n=28$ at commit \texttt{616de8aa}, 05:52 UTC; final commit \texttt{9db8f29b}, 10:59 UTC; journal commit \texttt{e4954171}, 10:55 UTC, \texttt{journal/LOG.md} entry ``2026-10-27T10:55Z'', which states $f(29)=17$ and that the first size not excluded is $30$), certificate L017 (structure of a minimal counterexample to $11\tau\le 3n+2m$, \texttt{results/proofs/L017-i11-minimal-counterexample-structure.md}; submitted 27 Oct 2026, 04:05 UTC; accepted by two AI referee runs, round~2, 05:25 and 05:30 UTC; ledger K64; Theorem~1(e) closes the cell $(29,26,13)$), GitHub \texttt{hturcotte1/Erdos-757}, unmerged branch \nolinkurl{claude/intelligent-pasteur-22z06m}, also commits \texttt{9ea13d70}, \texttt{b923512e} (27 Oct 2026).
 \end{thebibliography}
 
 \end{document}

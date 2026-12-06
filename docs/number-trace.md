@@ -234,3 +234,8 @@ Added to the paper's exception list: the n = 25 machines and work splits (not in
 | OPL engine reproduces all 144 of Turcotte's cell lists, incl. (23,21,10,3) empty and (23,21,10,4) 699 | OPL `explorer/erdos757/cell25/results/crosscheck_outside.log` (commit a9633e34), `SUMMARY equal=144 different=0` |
 | PR #570 credits OPL | teorth/optimizationproblems PR #570, commit f7ec7f67 (6 Dec 2026, per round-5 review) |
 | Turcotte K66 f(21) = 12, K70 f(19) = 11 | hturcotte1/Erdos-757 commits 5667c453 (27 Oct 06:27 UTC), 86811744 (27 Oct 09:02 UTC) |
+| f(27) ≤ 16: Turcotte's C27 (27 points, (4,5), h = 16) | `results/n27/witness27.json`, `witness27-check.txt` (`results/n25/witness_check.py`); source L016 `experiments/prover/L016/c27_construction.py` at a1f28cc8 |
+| Turcotte's 30-point conclusion and the n = 29 cells (29,26,13) by L017 Thm 1(e), (29,27,13,3) and (28,24,12,3) empty | hturcotte1/Erdos-757 `journal/LOG.md` at e4954171 (27 Oct 10:55:53 UTC), entry "2026-10-27T10:55Z" |
+| L017 accepted by two AI referee runs (05:25, 05:30 UTC), ledger K64 | L017 STATUS line and `kb/known_results.md` row K64 at e4954171 |
+| n = 16 min-degree run: 776.9 s to level 15, resume from 14 ending at 142.2 s | `results/n16-log.txt` lines 15–18 |
+| maxchain7 killed by `split27b.sh` line 25 at 13:56:00 | `results/n29/split27b.log` line 51; `split27.log` ends at "12:50:07 split start" |

@@ -3,10 +3,12 @@
 **Verdict: independent check of Turcotte's f(27) = 16; see Limits (levels 1–23 computed once, build not recorded; the unfiltered step 26 → 27 was checked by no second code).** First obtained by H. Turcotte (certificate L016,
 [hturcotte1/Erdos-757](https://github.com/hturcotte1/Erdos-757)); this is an independent check by a
 different method. Henning–Yeo alone allows h = 15 at n = 27; the upper bound f(27) ≤ 16 is
-Turcotte's 27-point witness. With f(25) = 15 (`../n25/`), f(29) = 17 (H. Turcotte, 27 Oct 2026,
+Turcotte's 27-point witness C27, rechecked here (`witness27.json`, `witness27-check.txt`: (4,5), h = 16). With f(25) = 15 (`../n25/`), f(29) = 17 (H. Turcotte, 27 Oct 2026,
 unrefereed computation [Tu2026c]; Open Problems Lab claim 757-14 [OPL26b]; our `../n29/` run is only
 a partial check) and Henning–Yeo for n = 26, 28, **the smallest (4,5)-set with h(A)/|A| < 4/7 has
-exactly 30 points, assuming f(29) = 17** (the size of Gill's and Choi's sets).
+exactly 30 points, assuming f(29) = 17** (the size of Gill's and Choi's sets). This conclusion is
+Turcotte's own (journal entry 2026-10-27T10:55Z, commit e4954171, unrefereed; his n = 29 cell
+(29,26,13) is closed by his L017, Theorem 1(e), accepted by two AI referee runs).
 
 **Limits of this check.** Levels 1–23 were computed once; their log stayed on the rented machine and
 only a prefix of the unfiltered level-23 hash (d6967326…) was kept. Both runs below share levels 1–23

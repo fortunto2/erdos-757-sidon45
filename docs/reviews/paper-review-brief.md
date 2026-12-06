@@ -3,8 +3,9 @@ it before and nobody will tell you what the answer should be. Do not edit any fi
 the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md`,
 `docs/reviews/paper-review-round2.md`, `docs/reviews/paper-review-round3.md`,
 `docs/reviews/paper-review-round4.md`, `docs/reviews/paper-review-round5.md`,
-`docs/reviews/paper-review-round6.md`, `docs/reviews/paper-review-round7.md` or
-`docs/paper-polish-report.md` until your own pass is written down. This is round 8; rounds 1-7 each missed something the next round found (round 3: a
+`docs/reviews/paper-review-round6.md`, `docs/reviews/paper-review-round7.md`,
+`docs/reviews/paper-review-round8.md` or `docs/paper-polish-report.md` until your own pass is written
+down. This is round 9; rounds 1-8 each missed something the next round found (round 3: a
 third, earlier computation of f(25) and of the n = 29 case in a repository the paper already
 cited; round 4: that computation's data folder, behind a commit message saying "journal", and an
 unread block takeover in the n = 29 run; round 5: the release metadata (`CITATION.cff`, which feeds
@@ -14,7 +15,14 @@ the Zenodo preprint DOI in the README, the affiliation's home page) still carrie
 n = 29 proof or an uncredited f(25); round 7: the body of a certificate the paper already cited
 (Turcotte's L014, control C5(c), 18 Oct) had stated the 9 n = 14 types before us, the paper
 misdescribed what L014 proves about the cell (23,21,10) (L012 handles its 699 degree-4 classes), and
-a list reproduction was counted as an exclusion at n = 23).
+a list reproduction was counted as an exclusion at n = 23; round 8: Turcotte's journal entry of
+27 Oct 10:55 UTC had already drawn the 30-point conclusion of Corollary 6 itself, and his n = 29
+computation closes one of its two h <= 16 cells by a structural lemma (L017), not by computation,
+which the paper had not named; the f(27) <= 16 witness was not shipped).
+For every journal or log entry the paper cites by commit, read the entry itself and check whether it
+already states a conclusion the paper presents as its own or uncredited. For every cell or case a
+cited computation "closes", check how (computation, lemma, arithmetic) and the referee status of
+each lemma used (read its STATUS line and the ledger, at the commit cited, not only the journal).
 For every certificate or note the paper cites, read its whole body (controls, remarks, appendices),
 not only its theorem statements, and check each sentence of the paper that says what it proves or
 that something here is not in it. For every count of "independent computations" at a given n, check
@@ -27,8 +35,8 @@ version of the concept DOI 23494596 the paper cites as its archive). Records the
 in this round (an archived Zenodo version, a merged page) must be disclosed in the paper as not
 matching it, not silently cited.
 Grep every file the paper or the archive ships (README.md, CITATION.cff, every
-`results/*/RESULTS.md`, `code/history/README.md`) for each retracted claim, not only `main.tex`.
-Corollary 6 is now stated as conditional on f(29) = 17: check that every sentence that concludes
+`results/*/RESULTS.md` including `results/RESULTS.md`, `code/history/README.md`) for each retracted claim, not only `main.tex`.
+Corollary 6 is now credited to Turcotte and stated as conditional on f(29) = 17: check that every sentence that concludes
 "exactly 30 points" carries that condition. For every claim credited to someone, open the files the
 commit touched, not only its message. The n = 29 result is now stated as a computational result,
 not a theorem: check that no sentence anywhere (title, abstract, corollary, discussion, README)
@@ -40,7 +48,7 @@ Material (repo root = the directory you are started in):
 - The data and code it cites: `results/` (logs, class lists, realisability outputs, per-n
   `RESULTS.md`), `code/`. Review notes from earlier rounds: `docs/reviews/` (read them only after
   your own pass, to see what was already raised and whether the round-1 fixes hold).
-- Public sources it relies on: github.com/hturcotte1/Erdos-757 (Turcotte; certificates L007-L016,
+- Public sources it relies on: github.com/hturcotte1/Erdos-757 (Turcotte; certificates L007-L017,
   L023 and the journal on branch `claude/intelligent-pasteur-22z06m`, `results/LEDGER.md`), arXiv:2602.23282 (Ma-Tang), https://www.erdosproblems.com/757,
   https://teorth.github.io/optimizationproblems/constants/5b.html, github.com/kyleglsn22-spec/open-problems-lab
   (Open Problems Lab: `ledger/erdos-757.md`, claims 757-5, 757-12, 757-13, 757-14; notes 757-15,
@@ -71,7 +79,8 @@ Check, in this order:
 6. Reproducibility claims: the paper now lists the numbers that have no log in `results/`.
    Is that list complete? Rerun what is cheap: `cd code && python3 l023_vs_n25.py ../results/n25/turcotte-L023-X.txt ../results/n25/final.txt`
    (L023 comparison, needs networkx, ~2 min),
-   `results/n25/witness_check.py results/n29/witness29.json` (29-point witness, ~5 s),
+   `results/n25/witness_check.py results/n29/witness29.json` and `results/n27/witness27.json`
+   (29- and 27-point witnesses, ~5 s each),
    `code/dense_check.py` on any `final.txt`.
    The HY-free n = 16 and n = 20 runs take seconds: build `code/maxchain.cpp` against nauty and
    run `maxchain 16 0 14 7 7 OUT 4`, `maxchain 20 0 18 9 9 OUT 4`; compare with
@@ -85,11 +94,11 @@ Check, in this order:
    `indep27-prefilter.txt` (under a second each) against `results/n27/rt-catchup.txt`, `rt-prefilter.txt`. `code/history/` holds the n = 25
    builds: check its claim that the extension step differs only by the first-pair split.
 
-Output: write `docs/reviews/paper-review-round8.md`. One line per finding:
+Output: write `docs/reviews/paper-review-round9.md`. One line per finding:
 `SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
 or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
 caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
 separately, the single strongest argument that f(25)=15 (Theorem 3) or f(27)=16 (Theorem 5) is
-false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-7 and the polish
-report, a section "Do the round-7 fixes hold?" (held / partly held / failed, each with the line
+false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-8 and the polish
+report, a section "Do the round-8 fixes hold?" (held / partly held / failed, each with the line
 you checked).

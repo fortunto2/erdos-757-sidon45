@@ -18,7 +18,12 @@ hypergraph classes at n = 27; none is realisable, by two independent checkers (`
 exact checks, 0 false alarms; FLINT nullspace over every middle assignment: 0 realisable). The run
 with the filter ends empty. So, with f(25) = 15 and assuming f(29) = 17 (Turcotte, 27 Oct 2026; OPL claim 757-14; our n = 29
 run is only a partial check, see the correction below), **the smallest (4,5)-set with Sidon
-ratio below 4/7 has exactly 30 points**. Both runs use Ma–Tang Lemma 2.4 (m_k ≤ k − 2
+ratio below 4/7 has exactly 30 points**. That conclusion is Turcotte's: his journal entry of
+27 Oct 2026, 10:55 UTC (commit e4954171, unmerged branch `claude/intelligent-pasteur-22z06m`) states
+that no 29-point set beats 4/7 and that, with f(25) = 15, the first size not excluded is n = 30. His
+n = 29 computation closes the cell (29,26,13) by his lemma L017, Theorem 1(e) (accepted by two AI
+referee runs, ledger K64), and (29,27,13,3) and the other cells by computation. The 27-point
+witness C27 from L016 is rechecked in `results/n27/witness27.json` (`witness27-check.txt`: h = 16). Both runs use Ma–Tang Lemma 2.4 (m_k ≤ k − 2
 along the deletion chain); the run without the filter cross-checks the filter's implementation,
 which applies the lemma to all subsets, not independence from the lemma. The 0.23% of level 23 that the filter removed were also run up without it; 137 reach level 27, all unrealisable by rt.cpp (12,937 exact checks, 0 false alarms) and realise_fast, and all 137 are isomorphic to classes among the 562. Data and checks: `results/n27/`.
 
@@ -180,8 +185,9 @@ Data and checks: `results/n25/`.
 ## How this was made
 
 The search was designed and run with AI agents (Claude, Anthropic) in an autoresearch
-setup, with human direction and review. Every claimed number comes from the code in
-this repository and the platform verifier, not from model output.
+setup, with human direction and review. Every number comes from logs and data in `results/`,
+except those listed in the paper's "Computation and reproducibility" paragraph (run-note numbers,
+n = 27 levels 1–23, the n = 20 split control, wall times).
 
 ## Citation
 

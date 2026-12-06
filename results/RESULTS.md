@@ -1,5 +1,10 @@
 # Erdős #757 chain enumeration: results (2026-10-20)
 
+*Historical file (20 Oct 2026), kept as written and superseded by `n18-23/` and the paper: n = 18
+(and n = 20, 22, 23) are settled there, and the priority for all these values is Turcotte's. The
+partial n = 18 log this file names (`n18-log-partial.txt`) was never committed; the n = 18 logs are
+`n18-23/n18-maxchain-log.txt` and `n18-23/n18-rerun-capped-vs-hyfree.txt`.*
+
 Spec: `docs/method-notes.md`. Code: `chain.cpp` (BFS chain, nauty canon), `dfs.cpp`
 (depth-first tail, no dedup), `brute.cpp` (independent check), `realise.py` (stage B rank
 test + integer sets + platform verifier), `controls.py`.
@@ -14,12 +19,12 @@ realisable: 0 of 5184 and 0 of 5280 middle assignments pass the rank test. Both 
 Since HY forces m ≥ 13 for τ = 7 at n = 16, this kills the (16,9) shape. It is a
 computer-assisted lemma, and it relies on Henning–Yeo only for the m ≥ 13 range.
 
-**n = 18 is not settled.** At this run's speed it would take about 300 core-hours (estimate below).
+**n = 18 is not settled** (as of 20 Oct; superseded, see header). At this run's speed it would take about 300 core-hours (estimate below).
 
 By-product: **every 14-point (4,5)-set with h = 8 has exactly 12 APs, and its AP hypergraph
 is one of 9 isomorphism types** (both first recorded by H. Turcotte: L007, and L014 C5(c), 18 Oct 2026, conditional on his census L004). The chain with m ∈ [11,12] finds 12 abstract classes, all
 with m = 12, and 9 of them are realisable. Each of the 9 gives a set with verifier score
-4/7 (`n14-realise.json`; the sets are listed below). Survivors at n=16: `n16-final.txt`, `n16-realise.json`; logs `n16-log.txt`, `n18-log-partial.txt`.
+4/7 (`n14-realise.json`; the sets are listed below). Survivors at n=16: `n16-final.txt`, `n16-realise.json`; log `n16-log.txt` (the n = 18 partial log was not committed).
 
 ## Method
 

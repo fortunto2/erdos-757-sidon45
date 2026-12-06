@@ -1,0 +1,4 @@
+{"n": 27, "h": 16,
+ "set": [0, 136, 200, 243, 246, 249, 272, 286, 298, 323, 400, 528, 596, 1056, 1000000000, 1001076984, 1001583800, 1001924317, 1001948074, 1001971831, 1002153968, 1002264834, 1002359862, 1002557837, 1003167600, 1004181232, 1004719724],
+ "construction": "Turcotte's C27 (certificate L016, experiments/prover/L016/c27_construction.py, hturcotte1/Erdos-757 at a1f28cc8, PR #7): A_base (Ma-Tang 14-point set, h=8) union 10^9 + 7919*B13, B13 = A_base minus {1056}",
+ "checked_by": "../n25/witness_check.py: all 4-subsets have 5 distinct differences; largest Sidon subset by exact branch and bound = 16"}
