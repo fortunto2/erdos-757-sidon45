@@ -1,6 +1,6 @@
 # n = 27: no (4,5)-set on 27 points has a Sidon subset of only 15 points
 
-**Verdict: f(27) = 16, independently verified.** First obtained by H. Turcotte (certificate L016,
+**Verdict: independent check of Turcotte's f(27) = 16; see Limits (levels 1–23 computed once, build not recorded; the unfiltered step 26 → 27 was checked by no second code).** First obtained by H. Turcotte (certificate L016,
 [hturcotte1/Erdos-757](https://github.com/hturcotte1/Erdos-757)); this is an independent check by a
 different method. Henning–Yeo alone allows h = 15 at n = 27; the upper bound f(27) ≤ 16 is
 Turcotte's 27-point witness. With f(25) = 15 (`../n25/`), f(29) = 17 (H. Turcotte, 27 Oct 2026,
@@ -54,8 +54,8 @@ filtered one, compared byte by byte: exactly 47,807. Run: same binary and env, `
 651 s; rt controls 3U + 1R first; realise_fast 0 realisable, 0 disagreements, 499 s. So without
 the max-flow filter on levels 23–27, level 27 has 562 classes and none is realisable; Lemma 2.4
 is still used through m_k ≤ k − 2. Fact (i) is a consequence of Ma–Tang
-Lemma 2.4, and the chain uses m_k ≤ k − 2 on every level in any case, so both runs are proofs
-given that lemma; the second run removes the filter code as a single point of failure for
+Lemma 2.4, and the chain uses m_k ≤ k − 2 on every level in any case, so both runs depend on that lemma
+(and on levels 1–23, computed once); the second run removes the filter code as a single point of failure for
 levels 23–27.
 
 ## Realisability (all 562 classes)

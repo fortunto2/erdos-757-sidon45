@@ -50,8 +50,11 @@ needs networkx, about 2 min).
 20 Oct 2026). We found that work after our own runs. This repository is an independent
 verification by a different method (degree-ordered deletion chains + exact rank test, versus
 Turcotte's 11τ ≤ 3n + 2m window-cell induction). J. Clark gives a short human-checkable proof
-of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). f(25) = 15 and f(29) = 17: see the correction above. The 9 hypergraph types at n = 14 can
-also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turcotte.txt`). (The 4 Dec 2026 search that found "no earlier statement of f(25)" missed Turcotte's unmerged branch.)
+of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). f(25) = 15 and f(29) = 17: see the correction above. The 9 hypergraph types at n = 14
+are also Turcotte's: his L014 (C5(c), submitted 18 Oct 2026) records that the 2,910 census sets
+occupy exactly 9 of the 11 classes of cell(14,12,6,4), conditional on the completeness of census
+L004; our enumeration gives the same 9 types without relying on the census
+(`results/n14-types-vs-turcotte.txt`). (The 4 Dec 2026 search that found "no earlier statement of f(25)" missed Turcotte's unmerged branch.)
 
 ## Results
 
@@ -71,7 +74,7 @@ also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turco
    Upper bound: an explicit 25-point (4,5)-set with h = 15 (`results/n25/witness25.json`,
    `python3 results/n25/witness_check.py`). About 8 hours on rented 64- and 78-thread machines.
 3. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
-   three-term progressions (also proved by Turcotte). Its progression hypergraph is one of 9 isomorphism types,
+   three-term progressions (also proved by Turcotte, L007). Its progression hypergraph is one of 9 isomorphism types (also recorded by Turcotte, L014 C5(c)),
    and each type is realised by an integer set (listed in `results/RESULTS.md`).
 4. **f(29) = 17 (computed by Turcotte's 27 Oct computation and OPL claim 757-14; ours is a partial check pending a clean rerun).** `maxchain 29 26 27 13 5` (τ = 13, Henning–Yeo m ∈ [26, 27], cap Δ ≤ 5)
    leaves 172 classes at n = 29, all with m = 27. None is realisable: `rt.cpp` (27,492 exact
@@ -153,11 +156,12 @@ gunzip -k results/n18-23/n23-level23-classes.txt.gz
 
 ## History (superseded release notes)
 
-*Superseded (v1.4 text, 2026-12-05; n = 29 is only a partial check, see the priority correction):* ~~v1.4: f(29) = 17.~~ No 29-point (4,5)-set has h = 16 (172 hypergraph classes
-at the top of the chain, none realisable; the last step and the realisability test each reproduced
-by independent code). So no (4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon
-ratio below 4/7, and ~~if Turcotte's f(27) = 16 holds, the smallest (4,5)-set below 4/7 has exactly
-30 points~~ (the size of Gill's and Choi's sets). Data and checks: `results/n29/`. (Not a proof: levels 1–26 came from a build whose source was not kept; a clean rerun is pending.)
+*Retracted (v1.4 text, 2026-12-05):* v1.4 claimed that f(29) = 17 was proved here: that no 29-point
+(4,5)-set has h = 16 (172 hypergraph classes at the top of the chain, none realisable), hence that no
+(4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon ratio below 4/7. **Retracted:**
+the n = 29 run is only a partial check (levels 1–26 came from a build whose source was not kept, and
+a clean rerun is pending); f(29) = 17 rests on Turcotte's 27 Oct 2026 computation and OPL claim
+757-14, both unrefereed. See the priority correction above. Data: `results/n29/`.
 
 *Historical (v1.3 text; superseded by the priority correction above and by Turcotte's L016 for n = 27):* ~~v1.3, 2026-12-04: f(25) = 15 (new).~~ No 25-point (4,5)-set has h = 14, so none has Sidon ratio
 below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
@@ -172,7 +176,6 @@ Data and checks: `results/n25/`.
   and f(29) = 17 as new, n = 29 as proved and the 30-point statement as unconditional. Those claims are superseded;
   a corrected version (v4) with the current text will be deposited there.
 - Tao's page for the constant: https://teorth.github.io/optimizationproblems/constants/5b.html
-- How this was found (agents on open math problems): https://rustman.org/wiki/math-autoresearch-competitions/
 
 ## How this was made
 

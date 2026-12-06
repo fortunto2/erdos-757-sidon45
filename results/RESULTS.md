@@ -17,7 +17,7 @@ computer-assisted lemma, and it relies on Henning–Yeo only for the m ≥ 13 ra
 **n = 18 is not settled.** At this run's speed it would take about 300 core-hours (estimate below).
 
 By-product: **every 14-point (4,5)-set with h = 8 has exactly 12 APs, and its AP hypergraph
-is one of 9 isomorphism types.** The chain with m ∈ [11,12] finds 12 abstract classes, all
+is one of 9 isomorphism types** (both first recorded by H. Turcotte: L007, and L014 C5(c), 18 Oct 2026, conditional on his census L004). The chain with m ∈ [11,12] finds 12 abstract classes, all
 with m = 12, and 9 of them are realisable. Each of the 9 gives a set with verifier score
 4/7 (`n14-realise.json`; the sets are listed below). Survivors at n=16: `n16-final.txt`, `n16-realise.json`; logs `n16-log.txt`, `n18-log-partial.txt`.
 

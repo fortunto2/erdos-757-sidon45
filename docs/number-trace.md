@@ -79,7 +79,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 |---|---|
 | 859 / 26,463 / 714,576 / 2,433,913 / 17,446,802 / 623,172 / 4,568 | `results/n25/n25.log`, `n25b.log`, `r25.log` |
 | 13 with m = 22, 4,555 with m = 23 | `results/n25/r25.log` (level 25 line), `step25.log` |
-| 1,440,012 exact checks, 0 false alarms | `results/n25/rt-n25.txt` (last lines) |
+| 1,440,012 exact checks, 0 false alarms | `results/n25/verdicts.txt` (total; `rt-n25.txt` holds only the per-class lines) |
 | 24 rows, norm √6, 6^12, 2·6^24 < 2^64, 128-bit | recomputed: 23 progression rows + 1 form; (√6)^24 = 6^12; 2·6^24 ≈ 9.5·10^18 < 2^64 ≈ 1.8·10^19 |
 | 4,562 classes with e(S) ≥ \|S\| − 1, incl. all 13 with m = 22; remaining 6 | `results/n25/RESULTS.md` "Structure of the survivors" (13 + 4,546 + 3 = 4,562); `results/n25/dense-check.txt` (4,562 / 6; histogram −2: 6, −1: 1,017, 0: 3,545) |
 | 19 special classes, 2.6 million assignments | `results/n25/rf-special.jsonl` (19 rows, sum 2,590,904, recomputed) |
@@ -117,7 +117,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 |---|---|
 | 28,725 / 758,859 / 2,458,801 / 17,597,849 / 727,200 / 10,258 / 172 | `results/n29/levels-n29.txt` |
 | all 172 have m = 27, τ = 13 | `results/n29/levels-n29.txt` (k = 29: m27/t13:172), `final.txt` |
-| 27,492 exact checks, 0 false alarms | `results/n29/rt-n29.txt` |
+| 27,492 exact checks, 0 false alarms | `results/n29/verdicts.txt` (total; `rt-n29.txt` holds only the per-class lines) |
 | 28 rows, 2·6^28 < 2^127 | recomputed: 27 rows + 1 form; 2·6^28 ≈ 1.2·10^22 |
 | 140,090,802 assignments, none realisable | `results/n29/rf29.txt` (172 rows, `sdrs` sum recomputed = 140,090,802, `flint` sum 0) |
 | independent generator reproduces level 29 | `results/n29/step29.log`, `compare29.log` (EQUAL) |
@@ -207,7 +207,11 @@ All read through the GitHub API on 6 Dec 2026.
 | Turcotte n = 28/29 computation: folder `experiments/20261027-0340-induction-n28-n29-f25`, 03:10–11:10 UTC, unrefereed | *external*, branch `claude/intelligent-pasteur-22z06m`: README ("I11 holds on C for n = 29: YES", "UNREFEREED computation"), `PROVENANCE_29.md`, `needed_cells.json`, `results.json` (key n29, closure 192 cells), `validate/val_output.txt` ((29,27,13,3) noprune hits_all = 0), `lists_sha256.txt` (cell_29_27_13_D3.txt sha256 37bbced6…; the .txt itself is not in the repository, only its `.json` count file, `{"classes": 0}`) |
 | n = 28 at 616de8aa (05:52 UTC), final 9db8f29b (10:59 UTC) | commits of that folder |
 | L023 concludes no (4,5)-set with ≤ 28 points beats 4/7 | as quoted in round-4 review; with I11 at n = 28 from the same folder |
-| L014: submitted 18 Oct 00:29 UTC, merged 20 Oct (PR #4, 19:14 UTC); cell (23,21,10) | commit 39b767e7 (2026-10-18T00:29:41Z), PR #4 merged 2026-10-20T19:14:38Z; `experiments/prover/L014/README.md` line 1: "the maximum-degree-3 case of the record cell (23,21,10) is empty" (Δ = 4 case by L012) |
+| L014: submitted 18 Oct 00:29 UTC, merged 20 Oct (PR #4, 19:14 UTC); cell (23,21,10) | commit 39b767e7 (2026-10-18T00:29:41Z), PR #4 merged 2026-10-20T19:14:38Z; `experiments/prover/L014/README.md` line 1: "the maximum-degree-3 case of the record cell (23,21,10) is empty"; the 699 Δ = 4 classes are L012 Theorem 3(a), non-realisable by 3(b), recomputed in L014 C5(a) |
+| L014 C5(c): the 2,910 census sets occupy 9 of the 11 classes of cell(14,12,6,4) (hence the 9 types, conditional on L004) | `results/proofs/L014-f23-equals-14.md` C5(c), identical at 39b767e7 (submitted 2026-10-18T00:29:41Z, on main via PR #3, 2026-10-20T16:09Z) and 979a093 (merge of PR #4) |
+| OPL notes 757-15: (23,21,10) 699 classes, 0 realisable | `explorer/erdos757/tight/TIGHT.md` table row; commit 25c9bc81 (2026-11-30T04:09Z, PR #1363); `ledger/audits.md` line 2374 (PASS) |
+| OPL 757-14 audit: 13 of 15 cells rerun, top cells (29,27,13,3), (30,26,13,3) accepted from committed trace | `ledger/audits.md` line 2326 |
+| Zenodo v1.5.0 (record 24888792) description: unconditional 30 points, "9 types (new here)" | Zenodo API `records/24888792`, read 6 Dec 2026 |
 | at (23,21) I11 allows τ = 10 | recomputed: 11·10 = 110 ≤ 69 + 42 = 111 |
 | OPL 757-12 audit: pass, conditional on outside I11 (PR #312, 5f6acf9); ledger entry still "pending" | `ledger/audits.md` line 1781; `ledger/erdos-757.md` line 148 |
 | OPL 757-13 audit pass (PR #351), 757-14 audit pass (PR #835); 757-14 states Conjecture A ≤ 30 points, not f(29) | `ledger/audits.md` lines 2151–2155 and 2326; `ledger/erdos-757.md` lines 161–164 |

@@ -16,7 +16,7 @@ an independent computer-assisted verification\\ for $n\le 27$ and a partial chec
 \author{Rustam Salavatov}
 \address{SuperDuperAI Corp. (a public benefit corporation), USA}
 \email{info@superduperai.co}
-\urladdr{ORCID: \url{https://orcid.org/0009-0002-1620-1897}}
+\urladdr{\url{https://orcid.org/0009-0002-1620-1897}}
 \date{6 December 2026}
 
 \begin{document}
@@ -47,8 +47,9 @@ build whose source was not kept, and a clean rerun with the committed code is pe
 rests on the computations of Turcotte and of the Open Problems Lab. With $f(27)=16$, and
 assuming $f(29)=17$ as computed by Turcotte and by the Open Problems Lab (neither refereed), the
 smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, the size of Gill's example.
-We also confirm that every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term
-progressions, and that its progression hypergraph is one of $9$ isomorphism types.
+We also confirm, by our own enumeration, two facts Turcotte recorded first: every $14$-point
+$(4,5)$-set with $h=8$ has exactly $12$ three-term progressions, and its progression hypergraph is
+one of $9$ isomorphism types.
 \end{abstract}
 
 \maketitle
@@ -82,9 +83,13 @@ pending'', and adds our check of $f(27)=16$. It keeps, right after our partial c
 condition, the sentence ``Hence no $(4,5)$-set with at most $26$ points, or with $28$ or $29$
 points, has $h(A)/|A|<4/7$, and with $f(27)=16$ [Tu2026b] the smallest such set has exactly $30$ points'';
 its input at $n=29$ can only be the $f(29)=17$ reported by~\cite{Tu26c,OPL26b}, both unrefereed,
-and this paper states the same conclusion only as conditional (Corollary~\ref{cor:29}). The pull request's description,
-written before its last commit, still calls our earlier release ``the proof with released data'';
-the proposed page text above supersedes it.
+and this paper states the same conclusion only as conditional (Corollary~\ref{cor:29}). Two further passages of the pull request do not match this paper. Its diff leaves unchanged the
+reference entry for our release v1.4.0, titled ``\emph{$f(25)=15$, $f(29)=17$ and an independent
+verification for $n\le 24$}'', which presents $f(29)=17$ as our result, and it describes the Open
+Problems Lab's claims as ``both under internal audit'', whereas the audits recorded in~\cite{OPL26b}
+passed (with the limits stated below). Its description, written before its last commit, credits the
+Open Problems Lab nowhere (only a later comment does) and still calls our earlier release ``the
+proof with released data''; on all these points this paper supersedes it.
 
 \emph{Prior and parallel work.} The exact values $f(16)=10$, $f(18)=11$, $f(20)=12$,
 $f(22)=13$ and $f(23)=14$ were first established by Turcotte~\cite{Tu26}, in a public
@@ -92,7 +97,8 @@ repository of computer-assisted certificates submitted 17 October 2026 ($n\le 22
 18 October 2026 ($n=23$, certificate L014, merged 20 October), each accepted by three AI-agent referee runs recorded in his ledger. His method is an
 induction over window cells for the inequality $11\tau\le 3n+2m$ on linear $F_7$-free
 $3$-graphs, with separate exclusions of the cells the inequality leaves open (at $n=23$ it allows
-$\tau=10$ with $m=21$, and L014 shows the cell $(23,21,10)$ empty); the same repository proves that every $14$-point $(4,5)$-set with $h=8$ has
+$\tau=10$ with $m=21$: his L012 shows that none of the $699$ classes of the cell $(23,21,10)$
+with a degree-$4$ vertex is realisable, and L014 that the part with $\Delta\le 3$ is empty); the same repository proves that every $14$-point $(4,5)$-set with $h=8$ has
 exactly $12$ progressions and lists all $2{,}910$ such sets up to affine equivalence (census
 L004, checked there by sampling and consistency checks, not by a second enumeration). We found
 that work only after our own runs and first preprint (20--21 October 2026). The overall approach
@@ -122,7 +128,8 @@ inequality, PR \#312, a condition removed by claim 757-13, PR \#351; the ledger 
 reads ``pending''), and that $11\tau\le 3n+2m$ holds on its class of hypergraphs for $n\le 28$
 (claim 757-13, 29 November) and for $n=29,30$ (claim 757-14, 30 November; ledger entry dated
 29 November), both with internal
-audit passed. Claim 757-14 implies $f(29)=17$ ($11\tau\le 141$, so $\tau\le 12$); the ledger does
+audit passed (for 757-14 the auditor reran $13$ of the $15$ cells and accepted the two top cells,
+among them $(29,27,13,3)$, which decides $n=29$, from the committed trace). Claim 757-14 implies $f(29)=17$ ($11\tau\le 141$, so $\tau\le 12$); the ledger does
 not state $f(29)$ explicitly. The same repository has a Lean proof of $f(20)=12$ and $f(22)=13$
 (claim 757-5, 29 November). We learned of all of this only after our own runs (4--5 December 2026).
 Theorem~\ref{thm:n25} is a third, independent computation, by a different search;
@@ -186,7 +193,7 @@ without reading it (\texttt{code/maxchain.cpp} at \texttt{d148fd8}, line $206$; 
 \texttt{4951476}), and the level reader
 (\texttt{code/chain.cpp}, \texttt{read\_level}) reads records up to the end of the file, with no
 count, header or checksum, so a truncated block would merge silently. This is not hypothetical:
-\texttt{maxchain7} was killed while its level-$27$ workers were running
+\texttt{maxchain7} was killed while at least one of its level-$27$ workers was running
 (\texttt{results/n29/split27.sh}, line $15$; \texttt{split27b.sh}, line $24$), so a block it was
 writing at that moment is exactly such a file. Nothing records that
 \texttt{maxchain7} used the same map from tasks to blocks, the same split of a parent's pairs or
@@ -258,13 +265,15 @@ Computational result~\ref{thm:n29} and Corollary~\ref{cor:29} were
 obtained first by Turcotte~\cite{Tu26,Tu27,Tu26c}; $f(25)$ and $f(29)$ were also obtained by the
 Open Problems Lab~\cite{OPL26b} before our runs. Our contribution is an independent computation of
 each by a different search (for $n=25$ the third; for $n=29$ a partial check, pending a clean
-rerun), with the top-level class lists and logs released. The count of
-progressions in Theorem~\ref{thm:n14} is also in~\cite{Tu26}, and the $9$ hypergraph types can
-be read off from Turcotte's list of $2{,}910$ sets: we checked that those sets fall into exactly
-the $9$ types of Table~\ref{tab:n14} (Section~\ref{sec:results}, Controls). Theorem~\ref{thm:n14}
-itself rests on our enumeration, not on that census.
+rerun), with the top-level class lists and logs released. Both parts of
+Theorem~\ref{thm:n14} are Turcotte's: the count of progressions is his L007, and his L014 (C5(c),
+submitted 18 October 2026) already records that the $2{,}910$ census sets, all saturated by L007,
+occupy exactly $9$ of the $11$ classes of his cell $(14,12,6,4)$, which gives the $9$ types
+conditional on the completeness of census L004. Our enumeration gives the same $9$ types without
+relying on the census; we also checked that the census sets fall into exactly the $9$ types of
+Table~\ref{tab:n14} (Section~\ref{sec:results}, Controls).
 
-\begin{theorem}[first part: Turcotte~\cite{Tu26}, L007]\label{thm:n14}
+\begin{theorem}[Turcotte~\cite{Tu26}: L007, and L014 C5(c) conditional on the completeness of census L004]\label{thm:n14}
 Every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term arithmetic
 progressions, and its progression hypergraph is one of $9$ isomorphism types. Each
 type is realised by an integer set (Table~\ref{tab:n14}).
@@ -453,8 +462,9 @@ $8$ hours on rented $64$- and $78$-thread machines.
 For the upper bound, $A_{14}\cup(1{,}000{,}000{,}000+7919\,B)$, with $A_{14}$ the type-$1$ set of
 Table~\ref{tab:n14} and $B=A_{14}\setminus\{454,500,526\}$ ($h(B)=7$), is a $25$-point
 $(4,5)$-set with $h=15$, checked directly on all $4$-subsets and by an exact search for the
-largest Sidon subset (the construction, with the same constants $10^9$ and $7919$, is that of
-Turcotte's L023, Theorem~4~\cite{Tu26c}, which also notes that $f(25)\le f(14)+f(11)=15$ follows from
+largest Sidon subset (the construction is of the same form $A\cup(10^9+7919\,B)$, with the same constants, as
+Turcotte's L023, Theorem~4~\cite{Tu26c}, which uses the Ma--Tang set and a different
+$11$-point set, and which also notes that $f(25)\le f(14)+f(11)=15$ follows from
 the subadditivity of $f$~\cite{MT26}). Hence $f(25)=15$.
 
 \emph{Comparison with L023.} Turcotte's certificate L023~\cite{Tu26c} lists the six classes
@@ -514,8 +524,9 @@ What is released for $n=29$ is the top level, the level log and the sha256 hashe
 $23$--$29$; the levels themselves are not deposited, so the hashes serve only to compare a future
 rerun, and no rerun with the committed code exists
 yet. A clean rerun of all levels with \texttt{code/maxchain.cpp} at a fixed commit is planned.
-The extension step, the filters and the window are unchanged between the $n=25$ code
-(\texttt{747b0db}) and \texttt{d148fd8}, which adds only checkpoint blocks, block ranges and
+The extension step, the filters and the window are unchanged between the $n=25$ release
+(\texttt{747b0db}, whose extension step adds only a deduplication inside \texttt{pick} to that of
+the builds that ran $n=25$) and \texttt{d148fd8}, which adds only checkpoint blocks, block ranges and
 merging; the current file adds the options used for $n=27$ and moves one buffer of the pair
 search to the stack. The wall time, about $32$ hours on a rented $80$-thread machine, is from the
 run notes (\texttt{results/n29/RESULTS.md}); \texttt{levels-n29.txt} has no timings, and
@@ -618,7 +629,8 @@ progression hypergraph isomorphic to type~8 (\texttt{code/controls14\_types.py},
 output in \texttt{results/n14-controls-types.txt}). Turcotte's $2{,}910$ extremal $14$-point
 sets~\cite{Tu26} each have $12$ progressions and fall into exactly $9$ hypergraph types, one for
 each row of Table~\ref{tab:n14} ($141$ to $569$ sets per type; checked with separate code using
-\texttt{networkx}).
+\texttt{networkx}), consistent with Turcotte's own record that they occupy $9$ of the $11$ classes of
+his cell $(14,12,6,4)$ (L014, C5(c)).
 
 \section{Discussion}
 Two methods, Turcotte's and the Open Problems Lab's window-cell inductions~\cite{Tu26,Tu27,Tu26c,OPL26b}
@@ -627,9 +639,11 @@ ratio below $4/7$. At least three computations are documented at $n=16$--$22$ (f
 $n=16,18,20,22$ with Choi's code~\cite{Ch26}; there are also a Lean proof of $f(20)$, $f(22)$ in
 claim 757-5 and Clark's human proof of $f(18)$, $f(20)$, $f(22)$), three at $n=25$ and $27$
 (Turcotte's certificates; the Open Problems Lab's claims 757-12 and 757-13; ours), three at
-$n=23$ (Turcotte's L014; the Open Problems Lab's engine, which reproduces all $144$ of Turcotte's
-published cell lists, among them the empty $(23,21,10,3)$ and the $699$-class $(23,21,10,4)$, in
-\nolinkurl{explorer/erdos757/cell25/results/crosscheck_outside.log}; ours), and at $n=29$ two (Turcotte's 27 October computation and claim
+$n=23$ (Turcotte's L012 and L014; the Open Problems Lab, whose engine reproduces all $144$ of
+Turcotte's published cell lists, among them the empty $(23,21,10,3)$ and the $699$-class
+$(23,21,10,4)$, in \nolinkurl{explorer/erdos757/cell25/results/crosscheck_outside.log}, and whose
+notes 757-15 show all $699$ classes non-realisable,
+\nolinkurl{explorer/erdos757/tight/TIGHT.md}, 30 November, audit pass, PR \#1363; ours), and at $n=29$ two (Turcotte's 27 October computation and claim
 757-14) plus our partial check. For $n=25$ and $n=29$ our levels below the top were
 computed by one implementation (at $n=25$ twice, with the same extension step, by the builds in
 \texttt{code/history/}); the last step was
@@ -656,10 +670,14 @@ earlier preprint record doi:10.5281/zenodo.24822088 (version~3, 5 December 2026,
 24867307) does not match this text: it presents $f(25)=15$ and $f(29)=17$ as new results, $n=29$
 as proved and the $30$-point statement as unconditional, all superseded here; a corrected version
 (version~4) with this text will be deposited there. The max-closure outputs and the generator-versus-chain control of this version are on the
-repository's main branch and not yet in the archive. The title and abstract in the metadata of the
-archived release v1.5.0 predate the priority correction and present $f(25)$ and $f(29)$ as new
-and $n=29$ as proved; they are superseded by this paper and by the repository's current
-\texttt{README.md} and \texttt{CITATION.cff}.
+repository's main branch and not yet in the archive. The concept DOI resolves to release v1.5.0 (record 24888792, 6 December 2026), whose title and
+description predate the priority correction: they present $f(25)$ and $f(29)$ as new and $n=29$ as
+proved, state the $30$-point corollary unconditionally (``confirms H.~Turcotte's $f(27)=16$, so the
+smallest such set has exactly $30$ points'') and call the $9$ types of Theorem~\ref{thm:n14} new;
+all of this is superseded by this paper and by the repository's current \texttt{README.md} and
+\texttt{CITATION.cff} (version 1.5.1, not yet archived). The home page of the author's affiliation
+(\url{https://superduperai.co}, read 6 December 2026) still presents $f(25)=15$ as the first value
+past Turcotte's result without crediting him; a corrected text is written but not yet published.
 The search was designed and run with AI agents (Claude, Anthropic) under the author's
 direction. Every number above comes from logs and data in \texttt{results/}, except: the
 $n=29$ levels $1$--$26$ and the level-$27$ blocks other than block~$0$, written by the build
@@ -699,9 +717,9 @@ the type mapping of the nine realisable classes of the Henning--Yeo-free $n=14$ 
 \bibitem[MP2014]{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112, doi:10.1016/j.jsc.2013.09.003.
 \bibitem[MT2026]{MT26} J.~Ma and Q.~Tang, Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282v2 (2026).
 \bibitem[OPL26]{OPL26} C.~Gilson (GitHub \texttt{kyleglsn22-spec}; name as listed in~\cite{Tao5b}), Lean~4 proofs for Erd\H{o}s problem \#757, repository \texttt{open-problems-lab}, commit 83a4440 (29 Nov 2026).
-\bibitem[OPL26b]{OPL26b} Open Problems Lab (GitHub \texttt{kyleglsn22-spec/open-problems-lab}), ledger \texttt{ledger/erdos-757.md}, claims 757-5 (Lean proof of $f(20)=12$ and $f(22)=13$; commit \texttt{8f8a0ff8}, 29 Nov 2026), 757-12 ($f(25)=15$, cell $(25,23,11)$ empty; commit \texttt{a9633e34}, 29 Nov 2026, 15:51 UTC; \texttt{ledger/audits.md}: pass, conditional on Turcotte's inequality, PR \#312, the ledger entry still reads ``pending''), 757-13 ($11\tau\le 3n+2m$ on its class for $n\le 28$; commit \texttt{7cd37ba9}, 29 Nov 2026, 21:11 UTC; audit pass, PR \#351) and 757-14 (the same for $n=29,30$, and Conjecture~A for every $(4,5)$-set with at most $30$ points; $f(29)$ not stated; commit \texttt{5a622e36}, 30 Nov 2026, 00:34 UTC; audit pass, PR \#835); not externally refereed.
+\bibitem[OPL26b]{OPL26b} Open Problems Lab (GitHub \texttt{kyleglsn22-spec/open-problems-lab}), ledger \texttt{ledger/erdos-757.md}, claims 757-5 (Lean proof of $f(20)=12$ and $f(22)=13$; commit \texttt{8f8a0ff8}, 29 Nov 2026), 757-12 ($f(25)=15$, cell $(25,23,11)$ empty; commit \texttt{a9633e34}, 29 Nov 2026, 15:51 UTC; \texttt{ledger/audits.md}: pass, conditional on Turcotte's inequality, PR \#312, the ledger entry still reads ``pending''), 757-13 ($11\tau\le 3n+2m$ on its class for $n\le 28$; commit \texttt{7cd37ba9}, 29 Nov 2026, 21:11 UTC; audit pass, PR \#351) and 757-14 (the same for $n=29,30$, and Conjecture~A for every $(4,5)$-set with at most $30$ points; $f(29)$ not stated; commit \texttt{5a622e36}, 30 Nov 2026, 00:34 UTC; audit pass, PR \#835: $13$ of $15$ cells rerun, top cells $(29,27,13,3)$ and $(30,26,13,3)$ accepted from the committed trace), and notes 757-15 (\nolinkurl{explorer/erdos757/tight/TIGHT.md}: the $699$ classes of $(23,21,10)$ all non-realisable; commit \texttt{25c9bc81}, 30 Nov 2026, 04:09 UTC; audit pass, PR \#1363); not externally refereed.
 \bibitem[Ou2026]{Ou26} A.~Ouahchi, Sidon subsets of $(4,5)$-sets: the constant is at least $8/15$, preprint (1 Dec 2026), GitHub \texttt{aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound}, commit c820c67; Lean~4 proof in \texttt{aminouahchiao-lab/erdos757-eight-fifteenths}, commit c7e4f67 (both as listed in~\cite{Tao5b}), registered with Palomar as PALOMAR-2026-12-05-000021.
-\bibitem[S2026c]{S2026c} R.~Salavatov, 5b: credit Turcotte for $f(25)$, $f(29)$; independent verification of $f(27)=16$, pull request \#570 to \texttt{teorth/optimizationproblems} (opened 6 Dec 2026, open, not merged; head commit \texttt{9e2cf08a}, 6 Dec 2026, 17:40 UTC, ``[S2026b] verifies f(25); n=29 only a partial check pending a clean rerun''; commit \texttt{f7ec7f67} adds the Open Problems Lab; read 6 Dec 2026), citing release v1.5.0 of \texttt{fortunto2/erdos-757-sidon45}.
+\bibitem[S2026c]{S2026c} R.~Salavatov, 5b: credit Turcotte for $f(25)$, $f(29)$; independent verification of $f(27)=16$ (comment only), pull request \#570 to \texttt{teorth/optimizationproblems} (opened 6 Dec 2026, open, not merged; head commit \texttt{9e2cf08a}, 6 Dec 2026, 17:40 UTC, ``[S2026b] verifies f(25); n=29 only a partial check pending a clean rerun''; commit \texttt{f7ec7f67} adds the Open Problems Lab; read 6 Dec 2026), citing release v1.5.0 of \texttt{fortunto2/erdos-757-sidon45}.
 \bibitem[SK2026]{SK26} S.~Suresh Kannan (GitHub \texttt{JeetuSK0808}; name as listed in~\cite{Tao5b}), Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, repository \texttt{tao-constants-certificates}, commit afa2e10 (23 Oct 2026).
 \bibitem[Tao]{Tao5b} T.~Tao and contributors, Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 6 Dec 2026).
 \bibitem[Tu2026]{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, census L004 and certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).

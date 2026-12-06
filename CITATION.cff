@@ -17,7 +17,8 @@ abstract: >-
   27 Oct 2026 computation and on claim 757-14 of the Open Problems Lab (30 Nov 2026). Assuming
   f(29) = 17, the smallest (4,5)-set with Sidon ratio below 4/7 has exactly 30 points (Gill's
   and Choi's sets). Every 14-point (4,5)-set with h = 8 has 12 progressions and one of 9
-  progression-hypergraph types (the same 9 types as Turcotte's 2,910 sets).
+  progression-hypergraph types, both recorded first by Turcotte (L007, and L014 C5(c), 18 Oct
+  2026, conditional on his census L004); our enumeration gives the same 9 types without the census.
 type: software
 authors:
   - family-names: "Salavatov"

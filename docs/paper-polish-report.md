@@ -350,3 +350,40 @@ clean n = 29 rerun (need the stopped box started), Zenodo v4, a new GitHub relea
 description, deploying the site; no release, Zenodo, arXiv, PR, post or email.
 
 Round 7: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round7.md`.
+
+## Round 7 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round7.md` (2 BLOCKER, 8 SHOULD, 6 NIT, FAIL; both BLOCKERs credit
+or description errors about Turcotte's certificates). Both BLOCKERs, all eight SHOULDs as far as the
+repository goes (two need a deploy or an outside edit, disclosed instead), all six NITs. Sources read
+today with `gh api` / the Zenodo API before writing: Turcotte's L014 at 39b767e7 and 979a093 (C5(a),
+C5(c), identical in both), PR #3 (merged 20 Oct 16:09 UTC, contains 39b767e7) and PR #4 (merge
+979a093), L012 Theorem 3 and Step 6, L023 Theorem 4 (branch `claude/intelligent-pasteur-22z06m`);
+OPL `explorer/erdos757/tight/TIGHT.md` (commit 25c9bc81, PR #1363 merged 30 Nov 04:09 UTC),
+`ledger/audits.md` lines 2326 and 2374; Zenodo record 24888792 (v1.5.0, concept 23494596); PR #570
+body and diff; superduperai.co and rustman.org live text.
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, Thm 7 credit | Header "Turcotte [Tu2026]: L007, and L014 C5(c) conditional on the completeness of census L004". The paragraph before it says both parts are Turcotte's; L014 C5(c) (submitted 18 Oct) already records that the 2,910 census sets, saturated by L007, occupy 9 of the 11 classes of cell(14,12,6,4); our enumeration gives the same 9 types without the census. Abstract: "two facts Turcotte recorded first". Controls paragraph, README "Priority" and result 3, CITATION.cff abstract, `results/RESULTS.md` by-product line: same credit. |
+| BLOCKER, l.95 "(23,21,10) empty" | "his L012 shows that none of the 699 classes of the cell (23,21,10) with a degree-4 vertex is realisable, and L014 that the part with Δ ≤ 3 is empty" (checked: L012 Thm 3(a)/(b), L014 Thm 1 and C5(a)). |
+| SHOULD, OPL at n = 23 | Discussion now counts OPL at n = 23 through the crosscheck log (lists) plus notes 757-15 (`TIGHT.md` row "(23,21,10) \| 699 \| 0 \| 699 \| Q8", 30 Nov, audit pass PR #1363); Turcotte's entry is "L012 and L014". Bib [OPL26b] adds notes 757-15 with commit and audit. |
+| SHOULD, Zenodo v1.5.0 | Computation section: concept DOI resolves to v1.5.0 (record 24888792), whose description also states the 30-point corollary unconditionally (quoted) and calls the 9 types new; superseded by the paper and CITATION.cff 1.5.1 (not archived). No deposit. |
+| SHOULD, PR #570 residue | Intro: the diff keeps the [S2026b] entry titled "f(25)=15, f(29)=17 and an independent verification for n ≤ 24" (context line, unchanged), and calls OPL's claims "both under internal audit" although the audits passed; the body credits OPL nowhere. Disclosed; PR not touched. |
+| SHOULD, 757-14 audit scope | "(for 757-14 the auditor reran 13 of the 15 cells and accepted the two top cells, among them (29,27,13,3), which decides n = 29, from the committed trace)"; same in bib [OPL26b]. |
+| SHOULD, superduperai.co | Still live with the uncredited f(25) sentence (fetched today). Disclosed in the Computation section; deploying `superduperai-site` 6220355 is outside this repo and was not done. |
+| SHOULD, rustman.org link | Link dropped from README "Paper and links". The page's source (`~/startups/rustman-blog/src/content/wiki/math-autoresearch-competitions.md`, and its copies in `solopreneur/wiki` and `solopreneur/blog`) still says "classified into 9 types (new)"; not edited (outside this repo). |
+| SHOULD, README v1.4 paragraph | Rewritten as "v1.4 claimed that … **Retracted:** partial check only; f(29) = 17 rests on Turcotte and OPL 757-14". |
+| SHOULD, n27 RESULTS.md | Verdict: "independent check of Turcotte's f(27) = 16; see Limits (levels 1–23 computed once, build not recorded; the unfiltered step 26 → 27 was checked by no second code)"; "both runs are proofs given that lemma" → "both runs depend on that lemma (and on levels 1–23, computed once)". |
+| NIT, L023 Thm 4 | "of the same form A ∪ (10^9 + 7919·B), with the same constants, as L023 Theorem 4, which uses the Ma–Tang set and a different 11-point set" (checked: A_base and B_11 from `small_records.json`). |
+| NIT, 747b0db | "the n = 25 release (747b0db, whose extension step adds only a deduplication inside `pick` to that of the builds that ran n = 25)". |
+| NIT, ORCID | `\urladdr{\url{…}}`. |
+| NIT, [S2026c] title | "(comment only)" restored. |
+| NIT, maxchain7 workers | "while at least one of its level-27 workers was running". |
+| NIT, number-trace totals | 1,440,012 and 27,492 traced to `results/n25/verdicts.txt`, `results/n29/verdicts.txt`. New rows for L014 C5(c), OPL 757-15, the 757-14 audit scope and record 24888792. |
+
+Build: tectonic, zero warnings. Theorem numbering unchanged. Not done (outside this repo or excluded): deploying
+superduperai.co (6220355), editing the rustman.org wiki page, Zenodo v1.5.1 / preprint v4, a commit to PR #570
+retitling the [S2026b] entry, the targeted 26 → 27 check and the clean n = 29 rerun.
+
+Round 8: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round8.md`.

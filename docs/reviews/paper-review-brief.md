@@ -3,19 +3,27 @@ it before and nobody will tell you what the answer should be. Do not edit any fi
 the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md`,
 `docs/reviews/paper-review-round2.md`, `docs/reviews/paper-review-round3.md`,
 `docs/reviews/paper-review-round4.md`, `docs/reviews/paper-review-round5.md`,
-`docs/reviews/paper-review-round6.md` or `docs/paper-polish-report.md` until your own pass is
-written down. This is round 7; rounds 1-6 each missed something the next round found (round 3: a
+`docs/reviews/paper-review-round6.md`, `docs/reviews/paper-review-round7.md` or
+`docs/paper-polish-report.md` until your own pass is written down. This is round 8; rounds 1-7 each missed something the next round found (round 3: a
 third, earlier computation of f(25) and of the n = 29 case in a repository the paper already
 cited; round 4: that computation's data folder, behind a commit message saying "journal", and an
 unread block takeover in the n = 29 run; round 5: the release metadata (`CITATION.cff`, which feeds
 the Zenodo archive the paper cites) and the README still claimed what the paper had retracted;
 round 6: the outside records the paper points to (the text of teorth PR #570 and the live 5b page,
 the Zenodo preprint DOI in the README, the affiliation's home page) still carried the retracted
-n = 29 proof or an uncredited f(25)).
+n = 29 proof or an uncredited f(25); round 7: the body of a certificate the paper already cited
+(Turcotte's L014, control C5(c), 18 Oct) had stated the 9 n = 14 types before us, the paper
+misdescribed what L014 proves about the cell (23,21,10) (L012 handles its 699 degree-4 classes), and
+a list reproduction was counted as an exclusion at n = 23).
+For every certificate or note the paper cites, read its whole body (controls, remarks, appendices),
+not only its theorem statements, and check each sentence of the paper that says what it proves or
+that something here is not in it. For every count of "independent computations" at a given n, check
+that each counted source actually excludes that n (realisability included), not only reproduces lists.
 For every DOI, PR or URL the paper or README cites, open its current text, and check that the
 paper's description of it matches that text (PR #570: read `gh pr view 570 --repo
 teorth/optimizationproblems` and `gh pr diff 570 ...`, the body as well as the diff; Zenodo:
-https://zenodo.org/records/24867307 and the concept 24822088). Records the author cannot change
+https://zenodo.org/records/24867307 and the concept 24822088; also record 24888792, the v1.5.0
+version of the concept DOI 23494596 the paper cites as its archive). Records the author cannot change
 in this round (an archived Zenodo version, a merged page) must be disclosed in the paper as not
 matching it, not silently cited.
 Grep every file the paper or the archive ships (README.md, CITATION.cff, every
@@ -35,7 +43,8 @@ Material (repo root = the directory you are started in):
 - Public sources it relies on: github.com/hturcotte1/Erdos-757 (Turcotte; certificates L007-L016,
   L023 and the journal on branch `claude/intelligent-pasteur-22z06m`, `results/LEDGER.md`), arXiv:2602.23282 (Ma-Tang), https://www.erdosproblems.com/757,
   https://teorth.github.io/optimizationproblems/constants/5b.html, github.com/kyleglsn22-spec/open-problems-lab
-  (Open Problems Lab: `ledger/erdos-757.md`, claims 757-5, 757-12, 757-13, 757-14).
+  (Open Problems Lab: `ledger/erdos-757.md`, claims 757-5, 757-12, 757-13, 757-14; notes 757-15,
+`explorer/erdos757/tight/TIGHT.md`; `ledger/audits.md`).
 
 Check, in this order:
 1. Proofs. For each theorem, is the argument complete as written? In particular: the reduction
@@ -76,11 +85,11 @@ Check, in this order:
    `indep27-prefilter.txt` (under a second each) against `results/n27/rt-catchup.txt`, `rt-prefilter.txt`. `code/history/` holds the n = 25
    builds: check its claim that the extension step differs only by the first-pair split.
 
-Output: write `docs/reviews/paper-review-round7.md`. One line per finding:
+Output: write `docs/reviews/paper-review-round8.md`. One line per finding:
 `SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
 or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
 caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
 separately, the single strongest argument that f(25)=15 (Theorem 3) or f(27)=16 (Theorem 5) is
-false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-6 and the polish
-report, a section "Do the round-6 fixes hold?" (held / partly held / failed, each with the line
+false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-7 and the polish
+report, a section "Do the round-7 fixes hold?" (held / partly held / failed, each with the line
 you checked).
