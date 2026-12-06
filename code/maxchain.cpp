@@ -27,6 +27,50 @@
 // START_K (resume from OUTDIR/level<START_K>.bin), DEDUP_AT (worker dedups when its buffer
 // exceeds this many graphs, default 20M).
 static int g_part = 0, g_np = 1;
+static bool g_sparse = getenv("SPARSE") != nullptr;  // old DFS check (exponential; 4x slower at n27 L22)
+static int g_sparse_from = getenv("SPARSE_FROM") ? atoi(getenv("SPARSE_FROM")) : 1 << 30;
+// max over vertex sets S spanning an edge of e(S) - |S|, by project selection (edges profit 1, vertices
+// cost 1), one max flow per forced edge; small fixed arrays (k <= 32, m <= 32). Same algorithm as
+// research/i11/cpp/sparse_check.cpp (checked against the Python min-cut on 172 n=29 classes).
+struct Flow {
+  int n, head[70], nxt[600], to[600], cap[600], ne, lvl[70], it[70], q[70];
+  void init(int nn) { n = nn; ne = 0; for (int i = 0; i < n; i++) head[i] = -1; }
+  void add(int a, int b, int c) {
+    to[ne] = b; cap[ne] = c; nxt[ne] = head[a]; head[a] = ne++;
+    to[ne] = a; cap[ne] = 0; nxt[ne] = head[b]; head[b] = ne++;
+  }
+  bool bfs(int s, int t) {
+    for (int i = 0; i < n; i++) lvl[i] = -1;
+    int qh = 0, qt = 0; q[qt++] = s; lvl[s] = 0;
+    while (qh < qt) { int v = q[qh++]; for (int e = head[v]; e >= 0; e = nxt[e]) if (cap[e] > 0 && lvl[to[e]] < 0) { lvl[to[e]] = lvl[v] + 1; q[qt++] = to[e]; } }
+    return lvl[t] >= 0;
+  }
+  int dfs(int v, int t, int f) {
+    if (v == t) return f;
+    for (int &e = it[v]; e >= 0; e = nxt[e])
+      if (cap[e] > 0 && lvl[to[e]] == lvl[v] + 1) { int d = dfs(to[e], t, std::min(f, cap[e])); if (d) { cap[e] -= d; cap[e ^ 1] += d; return d; } }
+    return 0;
+  }
+  int maxflow(int s, int t) { int r = 0; while (bfs(s, t)) { for (int i = 0; i < n; i++) it[i] = head[i]; while (int f = dfs(s, t, 1 << 29)) r += f; } return r; }
+};
+static int max_excess(const G &h) {
+  static thread_local Flow F;
+  const int BIG = 1 << 20;
+  int best = -1000;
+  for (int f = 0; f < h.m; f++) {
+    int s = h.m + h.k, t = s + 1;
+    F.init(t + 1);
+    for (int i = 0; i < h.m; i++) {
+      F.add(s, i, i == f ? BIG : 1);
+      for (int v = 0; v < h.k; v++) if (h.e[i] >> v & 1) F.add(i, h.m + v, BIG);
+    }
+    for (int v = 0; v < h.k; v++) F.add(h.m + v, t, 1);
+    int cut = F.maxflow(s, t);
+    best = std::max(best, (BIG + h.m - 1 - cut) - (BIG - 1));
+    if (best > -2) return best;
+  }
+  return best;
+}
 static size_t g_raw = 0;  // raw count before the k-way merge dedup
 static size_t g_dedup_at = (size_t)-1;  // next in-pick dedup point: max(DEDUP_AT, 2 * unique size)
 static size_t g_dedup_base = (size_t)-1;
@@ -52,7 +96,7 @@ static void build_windows() {
 // all ways to pick d pairwise-disjoint pairs (indices increasing) whose transversal-hit sets
 // have empty common intersection (if need) and whose touched vertices keep degree < d+1.
 static void pick(const G &g, int k, const std::vector<uint32_t> &pairs, const std::vector<uint64_t> &S,
-                 size_t W, bool need, int d, size_t from, uint32_t used, std::vector<uint64_t> &acc,
+                 size_t W, bool need, int d, size_t from, uint32_t used, const uint64_t *acc,
                  uint32_t *chosen, int c, uint32_t forbid, std::vector<G> &out) {
   if (c == d) {
     if (need)
@@ -63,6 +107,7 @@ static void pick(const G &g, int k, const std::vector<uint32_t> &pairs, const st
     uint32_t nv = 1u << g.k;
     for (int i = 0; i < d; i++) h.e[h.m++] = chosen[i] | nv;
     if (!has_sdr(h) || has_f7(h)) return;
+    if (g_sparse && !sparse_ok(h)) return;  // SPARSE=1: hereditary e(S) <= |S|-2 (Ma-Tang L2.4 on every subset)
     out.push_back(canon(h));
     if (out.size() > g_dedup_at) {  // one heavy (parent, part) task must not grow without bound
       dedup(out);
@@ -74,11 +119,11 @@ static void pick(const G &g, int k, const std::vector<uint32_t> &pairs, const st
     if (c == 0 && g_np > 1 && (int)(i % g_np) != g_part) continue;
     uint32_t p = pairs[i];
     if (p & (used | forbid)) continue;
-    std::vector<uint64_t> a2(acc);
+    uint64_t a2buf[W];  // stack (GNU VLA); was a heap vector per recursion node
     if (need)
-      for (size_t w = 0; w < W; w++) a2[w] &= S[i * W + w];
+      for (size_t w = 0; w < W; w++) a2buf[w] = acc[w] & S[i * W + w];
     chosen[c] = p;
-    pick(g, k, pairs, S, W, need, d, i + 1, used | p, a2, chosen, c + 1, forbid, out);
+    pick(g, k, pairs, S, W, need, d, i + 1, used | p, a2buf, chosen, c + 1, forbid, out);
   }
 }
 
@@ -118,7 +163,7 @@ static void extend_max(const G &g, std::vector<G> &out) {
     std::vector<uint64_t> acc(W, ~0ull);
     if (need && T.size() % 64) acc[W - 1] = (1ull << (T.size() % 64)) - 1;
     uint32_t chosen[16];  // was 8: overflow at degree 9 (unreached in runs)
-    pick(g, k, pairs, S, W, need, d, 0, 0, acc, chosen, 0, forbid, out);
+    pick(g, k, pairs, S, W, need, d, 0, 0, acc.data(), chosen, 0, forbid, out);
   }
 }
 
@@ -186,8 +231,12 @@ int main(int argc, char **argv) {
       // the blocks in flight. CKDIR encodes k, NP and CHUNK: a rerun must use the same split.
       std::string ckdir;
       size_t nblk = 0;
+      // INTERLEAVE_FROM=k: from level k on, block b holds parents b, b+nblk, b+2*nblk, ... (McKay's res/mod
+      // split in geng) instead of a contiguous range. Heavy parents sit at the front of cur, so contiguous
+      // blocks put them all in block 0, which then runs alone for hours. Same union, so the level is the same.
+      bool ilv = CHUNK && getenv("INTERLEAVE_FROM") && k >= atoi(getenv("INTERLEAVE_FROM"));
       if (CHUNK) {
-        ckdir = dir + "/ck" + std::to_string(k) + "_np" + std::to_string(NP) + "_c" + std::to_string(CHUNK);
+        ckdir = dir + "/ck" + std::to_string(k) + "_np" + std::to_string(NP) + "_c" + std::to_string(CHUNK) + (ilv ? "_i" : "");
         mkdir(ckdir.c_str(), 0755);
         nblk = (ntask + CHUNK - 1) / CHUNK;
       }
@@ -206,7 +255,9 @@ int main(int argc, char **argv) {
             if (access(f.c_str(), R_OK) == 0) continue;
             std::vector<G> o;
             g_dedup_at = g_dedup_base;
-            for (size_t t = b * CHUNK; t < std::min(ntask, (b + 1) * CHUNK); t++) {
+            // interleaved: whole parents (all NP parts together, they share children) b, b+nblk, ...
+            size_t t0 = ilv ? b * NP : b * CHUNK, t1 = ilv ? ntask : std::min(ntask, (b + 1) * CHUNK);
+            for (size_t t = t0; t < t1; t = (ilv && (t + 1) % NP == 0) ? t + 1 + (nblk - 1) * NP : t + 1) {
               g_part = (int)(t % NP);
               extend_max(cur[t / NP], o);
               if (o.size() > g_dedup_at) {
@@ -281,6 +332,21 @@ int main(int argc, char **argv) {
     size_t raw = g_raw ? g_raw : nxt.size();
     g_raw = 0;
     dedup(nxt);
+    // SPARSE_FROM=k: drop classes with a vertex set S, e(S) > |S| - 2 (max flow), once per class after
+    // dedup. Per child (inside pick) it cost 6x at n27 L22 (689 s vs 108 s) for a 0.01% cut; per class it
+    // is ~raw/classes times cheaper, and it still halves the next level where the cut is 47-99% (n=29).
+    if (!nxt.empty() && nxt[0].k >= g_sparse_from) {
+      int T = std::max(1, P);
+      std::vector<char> bad(nxt.size(), 0);
+      std::vector<std::thread> th;
+      for (int w = 0; w < T; w++)
+        th.emplace_back([&, w] { for (size_t i = w; i < nxt.size(); i += T) bad[i] = max_excess(nxt[i]) > -2; });
+      for (auto &t : th) t.join();
+      size_t j = 0;
+      for (size_t i = 0; i < nxt.size(); i++) if (!bad[i]) nxt[j++] = nxt[i];
+      printf("sparse filter level %d: dropped %zu of %zu classes\n", nxt[0].k, nxt.size() - j, nxt.size());
+      nxt.resize(j);
+    }
     std::map<std::pair<int, int>, long> by;
     long hy_bad = 0;
     {
@@ -315,7 +381,7 @@ int main(int argc, char **argv) {
   }
   FILE *f = fopen((dir + "/final.txt").c_str(), "w");
   for (auto &g : cur) {
-    fprintf(f, "%d %d %d", g.k, g.m, tau_of(g));
+    fprintf(f, "%d %d %d", g.k, g.m, getenv("NO_TAU") ? -1 : tau_of(g));  // NO_TAU: fast dump of a level
     for (int i = 0; i < g.m; i++) {
       fprintf(f, " ");
       int c = 0;

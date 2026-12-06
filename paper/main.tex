@@ -33,9 +33,9 @@ deletion chains, combined with an exact rank test for realisability. The cases $
 and $20$ do not use the Henning--Yeo bound; $n=22$ and $23$ do. The same method settles the
 first size left open: no $25$-point $(4,5)$-set has $h=14$, so $f(25)=15$, and also the last
 one: no $29$-point $(4,5)$-set has $h=16$, so $f(29)=17$. Hence no $(4,5)$-set with at most
-$26$ points, or with $28$ or $29$ points, has Sidon ratio below $4/7$; with Turcotte's
-computer-assisted $f(27)=16$, the smallest such set has exactly $30$ points, the size of
-Gill's example. We also confirm that every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term
+$26$ points, or with $28$ or $29$ points, has Sidon ratio below $4/7$. We also verify
+Turcotte's computer-assisted $f(27)=16$ independently, so the smallest such set has exactly
+$30$ points, the size of Gill's example. We also confirm that every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term
 progressions, and show that its progression hypergraph is one of $9$ isomorphism types.
 \end{abstract}
 
@@ -105,22 +105,30 @@ reduction, the Henning--Yeo bound (for the range of $m$ and for the degree cap) 
 test.
 \end{theorem}
 
+Turcotte's computer-assisted certificate L016~\cite{Tu27} states $f(27)=16$. We reproduce it
+with the same method.
+
+\begin{theorem}[Turcotte~\cite{Tu27}]\label{thm:n27}
+No $(4,5)$-set has $|A|=27$ and $h\le 15$. Hence $f(27)=16$. The proof uses the Ma--Tang
+reduction, the Henning--Yeo bound (for the range of $m$ and for the degree cap) and the rank
+test.
+\end{theorem}
+
 \begin{corollary}\label{cor:29}
-No $(4,5)$-set with $|A|\le 26$, $|A|=28$ or $|A|=29$ has $h(A)/|A|<4/7$. If $f(27)=16$, as
-Turcotte's computer-assisted certificate L016~\cite{Tu27} states, the smallest $(4,5)$-set
-with $h(A)/|A|<4/7$ has exactly $30$ points.
+No $(4,5)$-set with $|A|\le 29$ has $h(A)/|A|<4/7$, so the smallest $(4,5)$-set with
+$h(A)/|A|<4/7$ has exactly $30$ points.
 \end{corollary}
 
 \begin{proof}
 Sizes $n\le 24$ are covered by Theorem~\ref{thm:main}, $n=25$ by Theorem~\ref{thm:n25} and
-$n=29$ by Theorem~\ref{thm:n29}. For $n=26$ and $n=28$ the Henning--Yeo bound with $m\le n-2$
+$n=27$ by Theorem~\ref{thm:n27} and $n=29$ by Theorem~\ref{thm:n29}. For $n=26$ and $n=28$ the Henning--Yeo bound with $m\le n-2$
 gives $h\ge 15$ and $h\ge 16$, ratios $15/26>4/7$ and $16/28=4/7$. For $n=27$, $16/27>4/7$.
 The $30$-point sets of Gill~\cite{Gi26} and Choi~\cite{Ch26} have $h=17<\frac47\cdot 30$.
 \end{proof}
 
-Certificate L016 is recorded as accepted by three referee runs in Turcotte's ledger, but it
-has not been reproduced independently; at $n=27$ Henning--Yeo alone allows $h=15$. The
-recent bound $c\ge 8/15$~\cite{Ou26}, checked in Lean, gives $h\ge 14$ at $n=25$ and
+Certificate L016 is recorded as accepted by three referee runs in Turcotte's ledger; at
+$n=27$ Henning--Yeo alone allows $h=15$, and Theorem~\ref{thm:n27} is our independent check of
+it. The recent bound $c\ge 8/15$~\cite{Ou26}, checked in Lean, gives $h\ge 14$ at $n=25$ and
 $h\ge 16$ at $n=29$, so it does not decide either size.
 
 Theorem~\ref{thm:main} and its corollary are due to Turcotte~\cite{Tu26}; our contribution is
@@ -311,6 +319,40 @@ identical levels on a known case ($n=20$). The run took about $32$ hours of wall
 $80$-thread machine. Since $f(30)=17$~\cite{Gi26,Ch26} and deleting a point does not
 increase $h$, $f(29)\le 17$, so $f(29)=17$.
 
+\emph{$n=27$ (Theorem~\ref{thm:n27}).} Here $\tau=12$, so Henning--Yeo gives $23\le m\le 25$;
+the run uses the cap $\Delta\le 6$ throughout. It was run twice from the same stored level $23$:
+once with a filter that drops every class containing a vertex set $S$ with more than $|S|-2$
+edges (fact (i), tested on all subsets by a maximum-flow computation), and once with that
+filter switched off from level $24$ on. Both runs use fact (i) along the deletion chain
+($m_k\le k-2$); the second run checks the implementation of the filter, which applies (i) to
+all subsets, and is not independent of Lemma~2.4.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ & 23 & 24 & 25 & 26 & 27\\
+\midrule
+without filter & 21{,}056{,}040 & 12{,}242{,}193 & 4{,}618{,}019 & 118{,}367 & 562\\
+with filter & 21{,}056{,}040 & 11{,}235{,}425 & 1{,}884{,}544 & 4{,}059 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Maximum-degree chain for $n=27$, $\tau\ge 12$, $23\le m\le 25$, $\Delta\le 6$.}
+\end{table}
+Without the filter, $562$ classes reach the top ($4$ with $m=24$, $558$ with $m=25$, all with
+$\tau=12$). None is realisable: the depth-first rank test makes $122{,}801$ exact checks with no
+modular false alarm, and the exhaustive enumeration of middle assignments, which shares no code
+with it, finds no realisable assignment and agrees on every class. With the filter the run ends
+empty; the $10$ classes it drops at the top are reproduced in number by the independent generator
+started from the stored level $26$, contain a set $S$ with $|S|$ edges by a separate max-flow
+computation, and are unrealisable by both tests. The stored level $23$ was written with the filter
+on, which removed $47{,}807$ of $21{,}103{,}847$ classes ($0.23\%$); run up without the filter
+as well, they give $10{,}102$, $131{,}935$, $51{,}267$ and $137$ classes at $k=24$--$27$. All $137$ are
+isomorphic to classes among the $562$ (their union is the same $562$ classes) and are unrealisable
+by both tests ($12{,}937$ exact checks, no false alarm). So without the filter on levels $23$--$27$
+level $27$ has $562$ classes, none realisable; fact (i) is still used through $m_k\le k-2$.
+Levels $24$--$27$ without the filter took $22{,}048$ seconds on a rented $80$-thread machine. The
+upper bound $f(27)\le 16$ is Turcotte's $27$-point set~\cite{Tu27}.
+
 \emph{$n=14$.} The nine types of Theorem~\ref{thm:n14} are realised by the sets in
 Table~\ref{tab:n14}. A Henning--Yeo-free run over all $m\le 12$ returns $61$ classes, all
 with $m=12$ and $\tau=6$; the same nine are realisable, so Theorem~\ref{thm:n14} and
@@ -364,10 +406,9 @@ progression hypergraph isomorphic to type~8.
 \section{Discussion}
 Two independent methods now agree on every size $n\le 24$, and $n=25$ is settled here by one
 enumeration, run twice with byte-identical levels, whose last step was reproduced by a second
-generator, and $n=29$ by the same method (one enumeration, whose last step and realisability test were both reproduced by independent code). If Turcotte's $f(27)=16$ holds, the
-smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, so the $30$-point
-sets of Gill and Choi are the smallest possible. An independent check of $n=27$ is the one
-step left to make this unconditional. An equality
+generator, and $n=29$ by the same method (one enumeration, whose last step and realisability test were both reproduced by independent code). Our run for $n=27$ agrees with Turcotte's
+$f(27)=16$, so the smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points,
+and the $30$-point sets of Gill and Choi are the smallest possible. An equality
 characterisation of the Henning--Yeo bound would explain why so few near-extremal
 hypergraphs survive.
 

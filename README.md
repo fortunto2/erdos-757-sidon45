@@ -1,4 +1,4 @@
-# Erdős Problem #757: f(25) = 15, f(29) = 17, and an independent verification for n ≤ 24
+# Erdős Problem #757: f(25) = 15, f(29) = 17, and independent verifications of f(27) = 16 and of n ≤ 24
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -11,12 +11,21 @@ with 65 points in its first set below 4/7. The smallest known set below 4/7 has 
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
 doi:10.5281/zenodo.24651310).
 
-**New (v1.4, 2026-12-05): f(29) = 17.** No 29-point (4,5)-set has h = 16 (172 hypergraph classes
+**New (v1.5, 2026-12-06): our own run of f(27) = 16.** f(27) = 16 was first obtained by H. Turcotte
+(certificate L016); this is an independent verification by a different method. The max-degree
+chain `maxchain 27 23 25 12 6`, run without the max-flow sparse-subset filter on levels 23–27, leaves 562
+hypergraph classes at n = 27; none is realisable, by two independent checkers (`rt.cpp`: 122,801
+exact checks, 0 false alarms; FLINT nullspace over every middle assignment: 0 realisable). The run
+with the filter ends empty. So, with f(25) = 15 and f(29) = 17, **the smallest (4,5)-set with Sidon
+ratio below 4/7 has exactly 30 points**, now with every size below 30 checked here. Both runs use Ma–Tang Lemma 2.4 (m_k ≤ k − 2
+along the deletion chain); the run without the filter cross-checks the filter's implementation,
+which applies the lemma to all subsets, not independence from the lemma. The 0.23% of level 23 that the filter removed were also run up without it; 137 reach level 27, all unrealisable by rt.cpp (12,937 exact checks, 0 false alarms) and realise_fast, and all 137 are isomorphic to classes among the 562. Data and checks: `results/n27/`.
+
+**v1.4, 2026-12-05: f(29) = 17.** No 29-point (4,5)-set has h = 16 (172 hypergraph classes
 at the top of the chain, none realisable; the last step and the realisability test each reproduced
 by independent code). So no (4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon
 ratio below 4/7, and **if Turcotte's f(27) = 16 holds, the smallest (4,5)-set below 4/7 has exactly
-30 points** (the size of Gill's and Choi's sets). Data and checks: `results/n29/`. Our own run of
-n = 27 is in progress.
+30 points** (the size of Gill's and Choi's sets). Data and checks: `results/n29/`.
 
 **v1.3, 2026-12-04: f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
 below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
@@ -61,7 +70,15 @@ Zenodo, arXiv, erdosproblems.com or Tao's table.
    (0 of 140,090,802 middle assignments). The independent generator reproduces the last step
    28 → 29 exactly. f(29) ≤ f(30) = 17 by deleting a point. About 32 hours on a rented 80-thread
    machine (`results/n29/RESULTS.md`).
-5. A 14-point set with h = 8 that differs from Ma–Tang's set:
+5. **(Independent check of Turcotte's f(27) = 16.)** `maxchain 27 23 25 12 6` (τ = 12,
+   Henning–Yeo m ∈ [23, 25], cap Δ ≤ 6). Without the max-flow sparse filter from level 24 on: 12,242,193 /
+   4,618,019 / 118,367 / 562 classes at k = 24..27 (the 47,807 level-23 classes the filter removed,
+   run up separately, add 137 classes at k = 27, all isomorphic to ones among the 562) (m = 24: 4, m = 25: 558); none realisable by
+   `rt.cpp` (562/562, 122,801 exact checks, 0 false alarms) and by the FLINT test (0 realisable,
+   0 disagreements). With the filter the run ends with 0 classes (10 before the filter, all
+   non-sparse and non-realisable; the independent generator reproduces the count 10). About 6 h
+   for levels 24–27 on a rented 80-thread machine (`results/n27/RESULTS.md`).
+6. A 14-point set with h = 8 that differs from Ma–Tang's set:
    `0 323 416 468 509 517 537 557 566 575 613 646 717 1018`.
 
 **Erratum (v1.1).** `chain.cpp`/`maxchain.cpp` before v1.1 stored at most 18 edges per

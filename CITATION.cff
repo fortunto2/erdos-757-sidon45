@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use these results or code, please cite them as below."
-title: "Erdős Problem #757: f(25) = 15, f(29) = 17, and an independent verification that no (4,5)-set with Sidon ratio below 4/7 has fewer than 25 points"
+title: "Erdős Problem #757: f(25) = 15, f(29) = 17, and independent verifications of f(27) = 16 and that no (4,5)-set with Sidon ratio below 4/7 has fewer than 25 points"
 abstract: >-
   New: no 29-point (4,5)-set has a largest Sidon subset of only 16 points, so f(29) = 17
   (172 hypergraph classes at the top of a max-degree deletion chain, none realisable; the
   last step and the realisability test reproduced by independent code), and no 25-point
   (4,5)-set has one of only 14 points, so f(25) = 15. Hence no (4,5)-set with at most 26
-  points, or with 28 or 29 points, has Sidon ratio below 4/7; with H. Turcotte's f(27) = 16
-  the smallest such set has exactly 30 points. Also an independent computer-assisted
+  points, or with 28 or 29 points, has Sidon ratio below 4/7. An independent run for n = 27
+  (562 hypergraph classes at the top of the chain, none realisable by two independent checkers)
+  confirms H. Turcotte's f(27) = 16, so the smallest such set has exactly 30 points. Also an independent computer-assisted
   verification of results first proved by H. Turcotte (github.com/hturcotte1/Erdos-757,
   October 2026) on Erdős Problem #757 (Tao's constant C_5b): using the 3-AP hypergraph
   reduction of Ma and Tang (arXiv 2602.23282), isomorph-free enumeration of linear
@@ -32,8 +33,8 @@ keywords:
 license: MIT
 doi: "10.5281/zenodo.23494596"
 repository-code: "https://github.com/fortunto2/erdos-757-sidon45"
-date-released: 2026-12-05
-version: 1.4.0
+date-released: 2026-12-06
+version: 1.5.0
 references:
   - type: article
     title: "Largest Sidon subsets in weak Sidon sets"

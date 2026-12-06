@@ -1,0 +1,8 @@
+    562 U
+exact_checks=122801 false_alarms=0
+DONE
+d8ce37701c86b226c4b204d7ff96b37c2e64545263414a4564ac97e5d5996a80  /root/w/out27nf/final.txt
+level k=24: 12242193 classes (raw 32760231) tau>=9 HY-violations=0 t=4
+level k=25: 4618019 classes (raw 12708877) tau>=10 HY-violations=0 t=1
+level k=26: 118367 classes (raw 332156) tau>=11 HY-violations=0 t=2143
+level k=27: 562 classes (raw 1051) tau>=12 HY-violations=0 t=22048.3s 
