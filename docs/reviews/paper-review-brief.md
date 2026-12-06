@@ -1,0 +1,38 @@
+You are a hostile referee for a computer-assisted combinatorics preprint. You have not seen
+it before and nobody will tell you what the answer should be. Do not edit any file except
+the report you are asked to write.
+
+Material (repo root = the directory you are started in):
+- The paper: `paper/main.pdf` (read it as a reader would: `pdftotext -layout paper/main.pdf -`),
+  source `paper/main.tex`.
+- The data and code it cites: `results/` (logs, class lists, realisability outputs, per-n
+  `RESULTS.md`), `code/`. Review notes from earlier rounds: `docs/reviews/` (read them only after
+  your own pass, to see what was already raised).
+- Public sources it relies on: github.com/hturcotte1/Erdos-757 (Turcotte; certificates L007-L016,
+  `results/LEDGER.md`), arXiv:2602.23282 (Ma-Tang), https://www.erdosproblems.com/757,
+  https://teorth.github.io/optimizationproblems/constants/5b.html.
+
+Check, in this order:
+1. Proofs. For each theorem, is the argument complete as written? In particular: the reduction
+   (Section 2: which Ma-Tang lemmas, hypotheses of Henning-Yeo, fact (i), the degree cap),
+   completeness of both deletion chains (is every progression hypergraph of a real set with the
+   target parameters guaranteed to appear at the top level?), the realisability criterion of
+   Section 3.3 (both directions), and how each theorem's upper bound is obtained. Name any step
+   a careful reader cannot check from the text.
+2. Numbers. For every number in the abstract, theorems, tables, captions and text, find it in
+   `results/` or `code/` and recompute it where a script or a sum suffices. Report mismatches.
+   `docs/number-trace.md` lists where the author believes each number comes from; verify it,
+   do not trust it.
+3. Priority and credit. Who proved what first (dates), and does every sentence match the
+   sources? Flag any claim of novelty ("new", "first", "to our knowledge") that the sources do
+   not support, and any result of someone else that is presented without credit.
+4. Overclaims and scope: claims stronger than the evidence, missing caveats, independence of
+   cross-checks overstated.
+5. References: does each cited work say what the citing sentence says?
+
+Output: write `docs/reviews/paper-review-round1.md`. One line per finding:
+`SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
+or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
+caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
+separately, the single strongest argument that one of the main theorems (f(25)=15, f(29)=17) is
+false or unproven, in at most 150 words.

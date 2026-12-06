@@ -1,0 +1,5 @@
+# AP-hypergraph types of H. Turcotte's 2,910 extremal 14-point sets (h=8) vs the 9 types of Table 3 of the paper
+# input: github.com/hturcotte1/Erdos-757 data/census_n14_m12_classes.jsonl.gz at commit 19e4584ad10efc9dcff1c781035a97eaeb098fc4, sha256 7890395ed215ec273a87d0e3559673c21f50e90110a4f58e7020516d15b2e2eb (not redistributed here)
+# run: uv run --with networkx python code/types14_vs_turcotte.py census_n14_m12_classes.jsonl.gz <table rows of paper/main.tex>, 2026-12-06
+sets 2910 AP counts [12] types 9
+sets per type [569, 215, 560, 249, 223, 349, 253, 351, 141] our type numbers [[5], [3], [8], [7], [2], [6], [4], [9], [1]]

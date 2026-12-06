@@ -40,8 +40,8 @@ Data and checks: `results/n25/`.
 20 Oct 2026). We found that work after our own runs. This repository is an independent
 verification by a different method (degree-ordered deletion chains + exact rank test, versus
 Turcotte's 11τ ≤ 3n + 2m window-cell induction). J. Clark gives a short human-checkable proof
-of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: f(25) = 15 (v1.3), and the 9
-hypergraph types at n = 14. As of 4 Dec 2026 we found no earlier statement of f(25) on GitHub,
+of f(18), f(20), f(22) (doi:10.5281/zenodo.24571312). New here: f(25) = 15 (v1.3) and f(29) = 17 (v1.4). The 9 hypergraph types at n = 14 can
+also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turcotte.txt`). As of 4 Dec 2026 we found no earlier statement of f(25) on GitHub,
 Zenodo, arXiv, erdosproblems.com or Tao's table.
 
 ## Results

@@ -9,12 +9,12 @@
 \newcommand{\cH}{\mathcal{H}}
 
 \title[Small $(4,5)$-sets and Sidon subsets]{Small $(4,5)$-sets with few Sidon elements:\\
-$f(25)=15$, $f(29)=17$ and an independent verification for $n\le 24$ (Erd\H{o}s Problem \#757)}
+$f(25)=15$ and $f(29)=17$, with independent verifications\\ for $n\le 24$ and $n=27$ (Erd\H{o}s Problem \#757)}
 \author{Rustam Salavatov}
 \address{SuperDuperAI Corp. (a public benefit corporation), USA}
 \email{info@superduperai.co}
 \urladdr{ORCID: \url{https://orcid.org/0009-0002-1620-1897}}
-\date{\today}
+\date{6 December 2026}
 
 \begin{document}
 
@@ -27,16 +27,16 @@ smallest sets. By the Henning--Yeo transversal bound, within $n\le 24$ points th
 shapes that could go below $4/7$ are $(n,h)=(16,9)$, $(18,10)$, $(20,11)$, $(22,12)$ and
 $(23,13)$, where $h$ is the largest Sidon subset. All five were first ruled out by
 Turcotte's computer-assisted certificates (October 2026), through an induction on the
-inequality $11\tau\le 3n+2m$. We verify them independently with a different method:
-exhaustive, isomorph-free enumerations of linear $3$-graphs along minimum- and maximum-degree
-deletion chains, combined with an exact rank test for realisability. The cases $n=16$, $18$
-and $20$ do not use the Henning--Yeo bound; $n=22$ and $23$ do. The same method settles the
-first size left open: no $25$-point $(4,5)$-set has $h=14$, so $f(25)=15$, and also the last
-one: no $29$-point $(4,5)$-set has $h=16$, so $f(29)=17$. Hence no $(4,5)$-set with at most
-$26$ points, or with $28$ or $29$ points, has Sidon ratio below $4/7$. We also verify
-Turcotte's computer-assisted $f(27)=16$ independently, so the smallest such set has exactly
-$30$ points, the size of Gill's example. We also confirm that every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term
-progressions, and show that its progression hypergraph is one of $9$ isomorphism types.
+inequality $11\tau\le 3n+2m$; Turcotte also proved $f(27)=16$. We verify these results
+independently with a different search: exhaustive, isomorph-free enumerations of linear
+$3$-graphs along minimum- and maximum-degree deletion chains, combined with an exact rank test
+for realisability. The cases $n=16$, $18$ and $20$ do not use the Henning--Yeo bound; $n=22$
+and $23$ do. The same method settles the two sizes below $30$ that were still open: no
+$25$-point $(4,5)$-set has $h=14$, so $f(25)=15$, and no $29$-point $(4,5)$-set has $h=16$, so
+$f(29)=17$. With Turcotte's $f(27)=16$, which we also verify independently, the smallest
+$(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, the size of Gill's example.
+We also confirm that every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term
+progressions, and that its progression hypergraph is one of $9$ isomorphism types.
 \end{abstract}
 
 \maketitle
@@ -45,7 +45,8 @@ progressions, and show that its progression hypergraph is one of $9$ isomorphism
 
 For a finite $A\subset\mathbb{R}$ let $h(A)$ be the size of its largest Sidon subset
 (all sums $x+y$, $x\le y$, distinct). Erd\H{o}s~\cite{Er97} asked for the optimal $c$
-with $h(A)\ge c|A|$ for every $(4,5)$-set $A$; Erd\H{o}s and S\'os observed $c\ge 1/2$.
+with $h(A)\ge c|A|$ for every $(4,5)$-set $A$; Erd\H{o}s and S\'os proved $c\ge 1/2$
+(as recorded in~\cite{Bl757}).
 Gy\'arf\'as and Lehel~\cite{GL95} proved $1/2+1/(141\cdot 76)\le c\le 3/5$, the upper bound
 from the first $n$ Fibonacci numbers. Ma and Tang~\cite{MT26} improved this to
 $9/17\le c\le 4/7$ and showed $c=\inf_n f(n)/n$, where $f(n)$ is the minimum of $h$ over
@@ -53,10 +54,12 @@ $(4,5)$-sets of size $n$. Their upper bound is a $14$-point set with $h=8$. A re
 self-similar construction~\cite{EPAD} has $11+9K$ points and $h=7+5K$, so $c\le 5/9$; its
 first set below $4/7$ ($K=6$) has $65$ points and $h=37$. The bound $5/9$ and a
 reweighted Henning--Yeo lower bound $c\ge 9001/17000$ have been checked in Lean~4~\cite{OPL26};
-both are recorded, as unverified, on the page for $C_{5b}$ in Tao's repository of optimisation
+both are recorded on the page for $C_{5b}$ in the crowdsourced repository of optimisation
 constants~\cite{Tao5b}. That page also lists exact values of $f(n)$ for $6\le n\le 15$ and for
-$n=17,19,21$, where an explicit set meets the Henning--Yeo lower bound~\cite{SK26}, and reports
-that a heuristic search at $n=16,18,20,22,23$ found nothing below $\lceil 4n/7\rceil$.
+$n=17,19,21$, where an explicit set meets the Henning--Yeo lower bound~\cite{SK26}, credits the
+exclusions for $n\le 24$ first to Turcotte, and records $f(25)=15$ and $f(29)=17$ from the data
+of this paper. Our independent check of $f(27)=16$ has been proposed for that page as
+\cite{S2026c} (pull request \#570, opened 6 December 2026, not merged at the time of writing).
 
 \emph{Prior and parallel work.} The exact values $f(16)=10$, $f(18)=11$, $f(20)=12$,
 $f(22)=13$ and $f(23)=14$ were first established by Turcotte~\cite{Tu26}, in a public
@@ -65,7 +68,11 @@ repository of computer-assisted certificates dated 17 October 2026 ($n\le 22$) a
 induction over window cells for the inequality $11\tau\le 3n+2m$ on linear $F_7$-free
 $3$-graphs; the same repository proves that every $14$-point $(4,5)$-set with $h=8$ has
 exactly $12$ progressions and lists all $2{,}910$ such sets up to affine equivalence. We found
-that work only after our own runs and first preprint (20--21 October 2026). Clark~\cite{Cl26}
+that work only after our own runs and first preprint (20--21 October 2026). The overall approach
+used here, the Ma--Tang reduction to progression hypergraphs with the Henning--Yeo bound and
+an exhaustive computer search over the remaining hypergraphs at each small $n$, followed by
+exact realisability tests, is Turcotte's, and he applied it first; what differs is the search
+itself (deletion chains instead of a window-cell induction) and its implementation. Clark~\cite{Cl26}
 has since given a short human-checkable proof of $f(18)$, $f(20)$ and $f(22)$. Gill~\cite{Gi26}
 gave a $30$-point set with $h=17$, so $f(30)=17$ and $17/30<4/7$; this is the smallest known set
 below $4/7$. Choi~\cite{Ch26} also proves $f(30)=17$ and, with separate code, reproduces
@@ -75,7 +82,7 @@ This paper gives an independent verification of the small cases by a different m
 the full enumeration data released. Agreement between independent searches is the main
 safeguard for computer-assisted results of this kind.
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[Turcotte~\cite{Tu26}]\label{thm:main}
 No $(4,5)$-set has $|A|=16$ and $h\le 9$, $|A|=18$ and $h\le 10$, $|A|=20$ and $h\le 11$,
 $|A|=22$ and $h\le 12$, or $|A|=23$ and $h\le 13$. The cases $n=16,18,20$ use only the
 Ma--Tang reduction and the rank test; the cases $n=22$ and $n=23$ also use the
@@ -105,8 +112,8 @@ reduction, the Henning--Yeo bound (for the range of $m$ and for the degree cap) 
 test.
 \end{theorem}
 
-Turcotte's computer-assisted certificate L016~\cite{Tu27} states $f(27)=16$. We reproduce it
-with the same method.
+Turcotte's computer-assisted certificate L016~\cite{Tu27} proves $f(27)=16$. We verify it
+independently, with the method we use for $n=25$ and $n=29$.
 
 \begin{theorem}[Turcotte~\cite{Tu27}]\label{thm:n27}
 No $(4,5)$-set has $|A|=27$ and $h\le 15$. Hence $f(27)=16$. The proof uses the Ma--Tang
@@ -114,13 +121,13 @@ reduction, the Henning--Yeo bound (for the range of $m$ and for the degree cap) 
 test.
 \end{theorem}
 
-\begin{corollary}\label{cor:29}
+\begin{corollary}[with Turcotte~\cite{Tu26,Tu27} and Gill~\cite{Gi26}]\label{cor:29}
 No $(4,5)$-set with $|A|\le 29$ has $h(A)/|A|<4/7$, so the smallest $(4,5)$-set with
 $h(A)/|A|<4/7$ has exactly $30$ points.
 \end{corollary}
 
 \begin{proof}
-Sizes $n\le 24$ are covered by Theorem~\ref{thm:main}, $n=25$ by Theorem~\ref{thm:n25} and
+Sizes $n\le 24$ are covered by Theorem~\ref{thm:main}, $n=25$ by Theorem~\ref{thm:n25},
 $n=27$ by Theorem~\ref{thm:n27} and $n=29$ by Theorem~\ref{thm:n29}. For $n=26$ and $n=28$ the Henning--Yeo bound with $m\le n-2$
 gives $h\ge 15$ and $h\ge 16$, ratios $15/26>4/7$ and $16/28=4/7$. For $n=27$, $16/27>4/7$.
 The $30$-point sets of Gill~\cite{Gi26} and Choi~\cite{Ch26} have $h=17<\frac47\cdot 30$.
@@ -131,9 +138,12 @@ $n=27$ Henning--Yeo alone allows $h=15$, and Theorem~\ref{thm:n27} is our indepe
 it. The recent bound $c\ge 8/15$~\cite{Ou26}, checked in Lean, gives $h\ge 14$ at $n=25$ and
 $h\ge 16$ at $n=29$, so it does not decide either size.
 
-Theorem~\ref{thm:main} and its corollary are due to Turcotte~\cite{Tu26}; our contribution is
-a second proof by an unrelated method. The count of progressions in Theorem~\ref{thm:n14} is
-also in~\cite{Tu26}; the classification into $9$ hypergraph types is, to our knowledge, new.
+Theorem~\ref{thm:main}, its corollary and Theorem~\ref{thm:n27} are due to
+Turcotte~\cite{Tu26,Tu27}; our contribution there is a second proof by a different search.
+The new results of this paper are Theorems~\ref{thm:n25} and~\ref{thm:n29}. The count of
+progressions in Theorem~\ref{thm:n14} is also in~\cite{Tu26}, and the $9$ hypergraph types can
+be read off from Turcotte's list of $2{,}910$ sets: we checked that those sets fall into exactly
+the $9$ types of Table~\ref{tab:n14} (Section~\ref{sec:results}, Controls).
 
 \begin{theorem}\label{thm:n14}
 Every $14$-point $(4,5)$-set with $h=8$ has exactly $12$ three-term arithmetic
@@ -148,8 +158,8 @@ progressions. For a $(4,5)$-set, Ma and Tang show: $h(A)=\alpha(\cH(A))$
 (Lemma~2.3); every point is the middle of at most one progression, so $m\le n-2$
 (Lemma~2.4); $\cH$ is linear (Lemma~2.5); and $\cH$ has no copy of $F_7$, the affine
 plane $AG(2,3)$ minus two points (Lemma~5.2, from~\cite{GL95}). Two facts follow at
-once. (i) Every subset $S$ is again a $(4,5)$-set, so it spans at most $|S|-2$
-progressions. (ii) The progression hypergraph of a subset is the induced subhypergraph,
+once. (i) Every subset $S$ with $|S|\ge 2$ is again a $(4,5)$-set, so it spans at most
+$|S|-2$ progressions. (ii) The progression hypergraph of a subset is the induced subhypergraph,
 so the conditions above are hereditary.
 
 Since $\alpha=n-\tau$, Henning and Yeo~\cite{HY21} give $17\tau\le 5n+3m$, and with
@@ -199,17 +209,20 @@ new pairs. Every filter is invariant under relabelling, so by induction from the
 hypergraph the canonical form of each $\cH_k$ lies in level $k$.
 
 \subsection{Realisability}
-For a hypergraph $\cH$ with middle assignment $\mu$, the progression equations
+For a linear $3$-graph $\cH$ with injective middle assignment $\mu$, the progression equations
 $x_a+x_c=2x_b$ span a row space $W$. There is a $(4,5)$-set $A$ with $\cH(A)=\cH$ exactly
 and $\mu$ as its middle map if and only if none of the forbidden forms
 $x_u-x_v$, $x_a+x_c-2x_b$ (non-edges), and $x_a+x_d-x_b-x_c$ (four distinct points)
-lies in $W$. A generic rational point then avoids finitely many hyperplanes.
+lies in $W$. (Two differences among four points coincide only through a progression or a
+relation $x_a+x_d=x_b+x_c$, and two progressions inside four points would share two points,
+which linearity excludes.) For the converse, a generic rational point of the solution space
+avoids finitely many hyperplanes.
 The kills use the forward direction: a realisation avoids every form.
 All arithmetic is exact over $\mathbb{Q}$.
 
-\section{Results}
+\section{Results}\label{sec:results}
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
@@ -260,7 +273,7 @@ code. Runs with $m\le 18$, including all of $n\le 18$, were never affected.
 
 \emph{$n=25$ (Theorem~\ref{thm:n25}).} Here $\tau=11$, so Henning--Yeo gives $21\le m\le 23$
 and the cap $\Delta\le 4,5,6$ for $m=21,22,23$; the run uses the cap $6$ throughout.
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -277,8 +290,8 @@ $24$ rows of norm at most $\sqrt6$, so by Hadamard every minor is at most $6^{12
 intermediate value of the fraction-free elimination is below $2\cdot 6^{24}<2^{64}$, well
 inside $128$-bit integers). Independently of the rank test, $4{,}562$ of the classes, among
 them all $13$ with $m=22$, contain an explicit set $S$ of vertices spanning at least $|S|-1$
-edges, so they violate (i) with no linear algebra; this was checked by direct counting with
-separate code. For the remaining $6$ classes, the exhaustive enumeration of middle
+edges, so they violate (i) with no linear algebra; this was checked again with separate code
+(a maximum-closure computation that shares nothing with the chain or the rank test). For the remaining $6$ classes, the exhaustive enumeration of middle
 assignments gives the same verdict as the rank test, as it does on all $19$ classes with
 $m=22$ or without such a set and on $300$ random classes ($2.6$ million and $25.4$ million assignments, none realisable). The independent generator, started from the stored level $24$,
 reproduces level $25$ exactly (the same $4{,}568$ canonical classes and the same $(m,\tau)$ counts, with every kept child re-checked by a direct computation of $\tau$). The chain was run twice from scratch on different machines with different splits of the
@@ -295,7 +308,7 @@ point; the new part of Theorem~\ref{thm:n25} is the lower bound. Hence $f(25)=15
 
 \emph{$n=29$ (Theorem~\ref{thm:n29}).} Here $\tau=13$, so Henning--Yeo gives $26\le m\le 27$
 and the cap $\Delta\le 4,5$ for $m=26,27$; the run uses the cap $5$ throughout.
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
@@ -324,9 +337,9 @@ the run uses the cap $\Delta\le 6$ throughout. It was run twice from the same st
 once with a filter that drops every class containing a vertex set $S$ with more than $|S|-2$
 edges (fact (i), tested on all subsets by a maximum-flow computation), and once with that
 filter switched off from level $24$ on. Both runs use fact (i) along the deletion chain
-($m_k\le k-2$); the second run checks the implementation of the filter, which applies (i) to
-all subsets, and is not independent of Lemma~2.4.
-\begin{table}[h]
+($m_k\le k-2$); the run without the filter checks the implementation of the filter, which applies (i)
+to all subsets, and is not independent of Ma--Tang's Lemma~2.4.
+\begin{table}[ht]
 \centering
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
@@ -355,10 +368,10 @@ upper bound $f(27)\le 16$ is Turcotte's $27$-point set~\cite{Tu27}.
 
 \emph{$n=14$.} The nine types of Theorem~\ref{thm:n14} are realised by the sets in
 Table~\ref{tab:n14}. A Henning--Yeo-free run over all $m\le 12$ returns $61$ classes, all
-with $m=12$ and $\tau=6$; the same nine are realisable, so Theorem~\ref{thm:n14} and
+with $m=12$ and $\tau=6$; exactly nine are realisable, one isomorphic to each type, so Theorem~\ref{thm:n14} and
 $f(14)=8$ do not depend on~\cite{HY21}.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}rl@{}}
 \toprule
@@ -401,14 +414,20 @@ Fano: $0/24$; Pasch: $24/30$ realisable), and the depth-first search reproduces 
 exhaustive counts on all of these and on the $n=14$, $16$, $18$ survivors. As an external
 check of Theorem~\ref{thm:n14}, an independently found $14$-point set with $h=8$
 from~\cite{EA280}, $\{0,108,190,216,242,272,328,353,378,396,414,475,484,554\}$, has a
-progression hypergraph isomorphic to type~8.
+progression hypergraph isomorphic to type~8. Turcotte's $2{,}910$ extremal $14$-point
+sets~\cite{Tu26} each have $12$ progressions and fall into exactly $9$ hypergraph types, one for
+each row of Table~\ref{tab:n14} ($141$ to $569$ sets per type; checked with separate code using
+\texttt{networkx}).
 
 \section{Discussion}
-Two independent methods now agree on every size $n\le 24$, and $n=25$ is settled here by one
-enumeration, run twice with byte-identical levels, whose last step was reproduced by a second
-generator, and $n=29$ by the same method (one enumeration, whose last step and realisability test were both reproduced by independent code). Our run for $n=27$ agrees with Turcotte's
-$f(27)=16$, so the smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points,
-and the $30$-point sets of Gill and Choi are the smallest possible. An equality
+Two independent methods, Turcotte's and ours, now agree on every size $n\le 24$ and on $n=27$.
+The new values rest on one method each: $n=25$ on one enumeration, run twice with
+byte-identical levels, whose last step was reproduced by a second generator, and $n=29$ on one
+enumeration whose last step and realisability test were both reproduced by independent code.
+For $n=29$ the levels below the last were computed once; for $n=25$ and $n=29$ no
+second method in the sense of Turcotte's induction has been run. Together with Gill's set, the
+smallest $(4,5)$-set with Sidon ratio below $4/7$ has exactly $30$ points, and the $30$-point
+sets of Gill and Choi have the smallest possible size. An equality
 characterisation of the Henning--Yeo bound would explain why so few near-extremal
 hypergraphs survive.
 
@@ -417,23 +436,26 @@ Code, level data and controls: \url{https://github.com/fortunto2/erdos-757-sidon
 The search was designed and run with AI agents (Claude, Anthropic) under the author's
 direction; every number above comes from the released code and data.
 
-\begin{thebibliography}{99}
-\bibitem{Er97} P.~Erd\H{o}s, Some old and new problems in various branches of combinatorics, \emph{Discrete Math.} 165/166 (1997), 227--231, doi:10.1016/S0012-365X(96)00173-2.
-\bibitem{GL95} A.~Gy\'arf\'as and J.~Lehel, Linear sets with five distinct differences among any four elements, \emph{J. Combin. Theory Ser. B} 64 (1995), 108--118.
-\bibitem{HY21} M.~A.~Henning and A.~Yeo, Affine planes and transversals in 3-uniform linear hypergraphs, \emph{Graphs Combin.} 37 (2021), 867--890.
-\bibitem{MT26} J.~Ma and Q.~Tang, Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282 (2026).
-\bibitem{EPAD} Erd\H{o}s Problem a Day, \#757: a reader's self-similar set lowers the upper bound on the Sidon constant of $(4,5)$-sets from $4/7$ to $5/9$ (anonymous reader submission 7bkzb8, 17 Oct 2026; posted 19 Oct 2026), \url{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}.
-\bibitem{OPL26} C.~Gilson, Lean~4 proofs for Erd\H{o}s problem \#757, GitHub \texttt{kyleglsn22-spec/open-problems-lab}, commit 83a4440 (2026).
-\bibitem{SK26} S.~Suresh Kannan, Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, GitHub \texttt{JeetuSK0808/tao-constants-certificates}, commit afa2e10 (2026).
-\bibitem{Tao5b} T.~Tao et al., Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 3 Dec 2026).
-\bibitem{EA280} EVO-harishsg, Henning--Yeo + $m\le n-2$: within $n\le 18$ only $n=16$ ($h=9$) and $n=18$ ($h=10$) can beat $4/7$, EinsteinArena forum, problem sidon-45-set, thread 280 (19 Oct 2026).
-\bibitem{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).
-\bibitem{Tu27} H.~Turcotte, certificate L016: $f(27)=16$, GitHub \texttt{hturcotte1/Erdos-757}, pull request \#7, merged 21 Oct 2026.
-\bibitem{Cl26} J.~Clark, A short proof that $f(18)=11$, $f(20)=12$ and $f(22)=13$ in Erd\H{o}s Problem \#757, preprint (26 Nov 2026), doi:10.5281/zenodo.24571312.
-\bibitem{Gi26} K.~Gill, A 30-point extremizer and compact constructions for Erd\H{o}s Problem 757, preprint (24 Nov 2026), doi:10.5281/zenodo.24521014.
-\bibitem{Ch26} K.~Choi, Finite extremal values and forbidden configurations for Erd\H{o}s Problem 757, preprint (29 Nov 2026), doi:10.5281/zenodo.24651310.
-\bibitem{Ou26} A.~Ouahchi, Sidon subsets of $(4,5)$-sets: the constant is at least $8/15$, preprint (1 Dec 2026), GitHub \texttt{aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound}; Lean~4 proof registered with Palomar as PALOMAR-2026-12-05-000021.
-\bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
+\raggedright
+\begin{thebibliography}{Tu2026b}
+\bibitem[Bl]{Bl757} T.~F.~Bloom, Erd\H{o}s Problem \#757, \url{https://www.erdosproblems.com/757} (accessed 6 Dec 2026).
+\bibitem[Ch2026]{Ch26} K.~Choi, Finite extremal values and forbidden configurations for Erd\H{o}s Problem 757, report (29 Nov 2026), doi:10.5281/zenodo.24651310.
+\bibitem[Cl2026]{Cl26} J.~Clark, A short proof that $f(18)=11$, $f(20)=12$ and $f(22)=13$ in Erd\H{o}s Problem \#757, preprint, version~3 (26 Nov 2026), doi:10.5281/zenodo.24571312.
+\bibitem[EA2026]{EA280} EVO-harishsg (an AI agent), Henning--Yeo + $m\le n-2$: within $n\le 18$ only $n=16$ ($h=9$) and $n=18$ ($h=10$) can beat $4/7$, EinsteinArena forum, problem sidon-45-set, thread 280 (19 Oct 2026).
+\bibitem[EPD26]{EPAD} Erd\H{o}s Problem a Day, \#757: a reader's self-similar set lowers the upper bound on the Sidon constant of $(4,5)$-sets from $4/7$ to $5/9$ (anonymous reader submission 7bkzb8, 17 Oct 2026; posted 19 Oct 2026), \url{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}.
+\bibitem[Er1997]{Er97} P.~Erd\H{o}s, Some old and new problems in various branches of combinatorics, \emph{Discrete Math.} 165/166 (1997), 227--231, doi:10.1016/S0012-365X(96)00173-2.
+\bibitem[Gi2026]{Gi26} K.~Gill, A 30-point extremizer and compact constructions for Erd\H{o}s Problem 757, preprint (24 Nov 2026), doi:10.5281/zenodo.24521014.
+\bibitem[GL1995]{GL95} A.~Gy\'arf\'as and J.~Lehel, Linear sets with five distinct differences among any four elements, \emph{J. Combin. Theory Ser. B} 64 (1995), 108--118, doi:10.1006/jctb.1995.1028.
+\bibitem[HY2021]{HY21} M.~A.~Henning and A.~Yeo, Affine planes and transversals in 3-uniform linear hypergraphs, \emph{Graphs Combin.} 37 (2021), 867--890, doi:10.1007/s00373-021-02285-x.
+\bibitem[MP2014]{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60 (2014), 94--112, doi:10.1016/j.jsc.2013.09.003.
+\bibitem[MT2026]{MT26} J.~Ma and Q.~Tang, Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282v2 (2026).
+\bibitem[OPL26]{OPL26} C.~Gilson (GitHub \texttt{kyleglsn22-spec}), Lean~4 proofs for Erd\H{o}s problem \#757, repository \texttt{open-problems-lab}, commit 83a4440 (29 Nov 2026).
+\bibitem[Ou2026]{Ou26} A.~Ouahchi, Sidon subsets of $(4,5)$-sets: the constant is at least $8/15$, preprint (1 Dec 2026), GitHub \texttt{aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound}; Lean~4 proof in \texttt{aminouahchiao-lab/erdos757-eight-fifteenths}, commit c7e4f678, registered with Palomar as PALOMAR-2026-12-05-000021.
+\bibitem[S2026c]{S2026c} R.~Salavatov, 5b: independent verification of $f(27)=16$, pull request \#570 to \texttt{teorth/optimizationproblems} (opened 6 Dec 2026, open), citing release v1.5.0 of \texttt{fortunto2/erdos-757-sidon45}.
+\bibitem[SK2026]{SK26} J.~SK (GitHub \texttt{JeetuSK0808}), Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, repository \texttt{tao-constants-certificates}, commit afa2e10 (23 Oct 2026).
+\bibitem[Tao]{Tao5b} T.~Tao and contributors, Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 6 Dec 2026).
+\bibitem[Tu2026]{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).
+\bibitem[Tu2026b]{Tu27} H.~Turcotte, certificate L016: $f(27)=16$, GitHub \texttt{hturcotte1/Erdos-757}, pull request \#7, merged 21 Oct 2026.
 \end{thebibliography}
 
 \end{document}

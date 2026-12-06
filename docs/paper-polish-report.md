@@ -1,0 +1,138 @@
+# Paper polish report (6 Dec 2026)
+
+Scope: `paper/main.tex` → `paper/main.pdf` (8 pages, tectonic, zero warnings, no undefined
+references). Number trace: `docs/number-trace.md`. No release, Zenodo version, arXiv
+submission, PR, post or email was made.
+
+## What changed in the paper
+
+**Priority and credit**
+- Title now names both kinds of result: "f(25)=15 and f(29)=17, with independent
+  verifications for n ≤ 24 and n = 27".
+- Abstract: Turcotte credited for n ≤ 23 and for f(27)=16; "the first size left open … and
+  also the last one" replaced by "the two sizes below 30 that were still open"; the 30-point
+  conclusion now reads "with Turcotte's f(27)=16, which we also verify independently".
+- New paragraph in "Prior and parallel work": the overall approach (Ma–Tang reduction +
+  Henning–Yeo + exhaustive search of the remaining hypergraphs + exact realisability) is
+  Turcotte's and he applied it first; what differs is the search (deletion chains vs
+  window-cell induction) and its implementation.
+- Theorem 1 now carries "(Turcotte [Tu2026])", like Theorem 5 and Corollary 2; Corollary 6
+  carries "(with Turcotte and Gill)".
+- Removed the claim that the 9 hypergraph types at n = 14 are "to our knowledge, new". New
+  check (see below) shows Turcotte's 2,910 sets fall into exactly the same 9 types, so the
+  classification is derivable from his data. The only results presented as new are
+  Theorems 3 and 4 (f(25)=15, f(29)=17).
+- "We reproduce it with the same method" (ambiguous) → "We verify it independently, with the
+  method we use for n = 25 and n = 29"; "unrelated method" → "different search".
+- Discussion rewritten: two methods agree on n ≤ 24 and n = 27; f(25) and f(29) rest on one
+  method each, and for n = 29 the levels below the last were computed once.
+
+**Proof gaps closed**
+- Fact (i) said every subset S spans at most |S| − 2 progressions; false for |S| = 1. Now
+  "every S with |S| ≥ 2".
+- Realisability criterion (Section 3.3) now states its hypotheses (linear 3-graph, injective
+  middle map) and says why the three form families capture the (4,5) condition exactly.
+
+**Tao page and [S2026c]**
+- The sentence about Tao's page was stale (it said the page reports only a heuristic search).
+  It now says the page credits the n ≤ 24 exclusions to Turcotte and records f(25), f(29) from
+  this paper's data, and that the independent f(27)=16 check is proposed as [S2026c]
+  (teorth/optimizationproblems PR #570, opened 6 Dec 2026, open).
+- The bibliography switched to alphabetic labels in the style of Tao's page ([Tu2026],
+  [Tu2026b], [Gi2026], …) so that [S2026c] reads naturally.
+
+**References** (all 18 checked against Crossref, arXiv, Zenodo API, GitHub API, the sites
+themselves; no entry removed)
+- DOIs added: GL95 (10.1006/jctb.1995.1028), HY21 (10.1007/s00373-021-02285-x), nauty
+  (10.1016/j.jsc.2013.09.003). MT26 pinned to v2.
+- New: [Bl] erdosproblems.com/757, the source for "Erdős and Sós proved c ≥ 1/2" (the paper
+  had "observed", uncited). New: [S2026c].
+- SK26: "S. Suresh Kannan" was copied from a secondary list and is not verifiable → "J. SK
+  (GitHub JeetuSK0808)", commit date 23 Oct 2026. OPL26: name kept as C. Gilson (Tao's page)
+  with the GitHub handle, commit date 29 Nov 2026 added. Tao5b: "T. Tao et al." → "T. Tao and
+  contributors" (crowdsourced repository, no suggested citation). Clark: version 3. Choi:
+  Zenodo type "report". Ouahchi: Lean repository and commit c7e4f678 added; the Palomar id is
+  verifiable through its registry API.
+- Checked and unchanged: Er97 (erdosproblems.com cites the same paper as the source), EPAD,
+  EA280, Tu26 (commit 979a093, 20 Oct; L007–L011 dated 17 Oct, L014 20 Oct, three referee
+  ACCEPTs each; I11 proved on class C for n ≤ 26 by L013; f(26)=15 listed there as derived),
+  Tu27 (PR #7 merged 21 Oct; three referee reviews in the ledger; witness
+  A_base ∪ (10^9 + 7919·(A_base \ {1056})), the separated-union template we cite), Gill.
+- Priority search (GitHub, Zenodo, OpenAlex, arXiv): no statement of f(25)=15 or f(29)=17 by
+  anyone else before our v1.3.0 (4 Dec) and v1.4.0 (5 Dec). Turcotte's own PR #7 says that for
+  n ≤ 30 a record is "not excluded only at 25, 29, 30". His repo has n = 25 SAT runs of 14 Oct
+  with status UNKNOWN, which settle nothing.
+
+**Small fixes**: fixed date instead of `\today`; float placement; ragged bibliography (the
+underfull boxes are gone); grammar in the proof of Corollary 6.
+
+## New checks run today (files in the repo)
+
+| Check | Result | Files |
+|---|---|---|
+| Turcotte's 2,910 extremal 14-point sets vs our 9 types | all have 12 APs; exactly 9 types, one per row of Table 5, 141–569 sets each | `code/types14_vs_turcotte.py`, `results/n14-types-vs-turcotte.txt` |
+| n = 14 HY-free run + rank test (rerun on the laptop) | 61 classes, 9 realisable, each isomorphic to one of the 9 types | `results/n14-hyfree-rt.txt` |
+| n = 25 dense-subset count with code sharing nothing with the chain or rt | 4,562 of 4,568 classes (all 13 with m = 22) have S with e(S) ≥ \|S\| − 1; 6 without; known-answer on Fano, Fano−line, Pasch, one edge first | `code/dense_check.py`, `results/n25/dense-check.txt` |
+| Henning–Yeo shape table and degree caps for all n ≤ 29 | matches every value in the paper | script in `docs/number-trace.md` |
+| SDR sums (n = 23, 25, 29), DFS node sum (n = 23) | 11,838,299; 2,590,904; 25,399,141; 140,090,802; 61,863,808, all match | `docs/number-trace.md` |
+
+The paper sentence "checked by direct counting with separate code" (n = 25) had no data file
+behind it; it now points to the max-closure check above.
+
+## Reviewer
+
+**Not run. Blocked by the weekly limit**: the harness hook refuses Opus subagents at 93% of the
+weekly limit ("no Opus subagents or workflows until it resets") and offers only sonnet or
+haiku. You ruled out sonnet, and haiku is no substitute for a cold Opus read, so I did not
+route around the hook. Prepared instead:
+
+- Brief: `docs/reviews/paper-review-brief.md` (cold read, gets the PDF, `results/`, `code/`,
+  the public sources; checks proofs, every number, priority, overclaims, references; output
+  BLOCKER/SHOULD/NIT per line, plus the strongest argument that f(25) or f(29) is false).
+- One command, from the repo root, after the limit resets:
+  `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"`
+  It writes `docs/reviews/paper-review-round1.md`; then a session fixes the BLOCKERs and runs
+  a fresh round until zero.
+
+What I did in its place (not a substitute for a separate reviewer: same agent that edited the
+text): a full adversarial read of the built PDF and of every number against the data. Found
+and fixed: the |S| = 1 gap in fact (i), the unstated hypotheses of the realisability
+criterion, the unsupported "separate code" sentence, the "new" claim on the 9 types, the
+missing attribution on Theorem 1, the stale Tao-page sentence, the uncited Erdős–Sós bound.
+Rejected: none (no external findings to reject yet).
+
+## What blocks arXiv
+
+- **Opus review** above (your own requirement).
+- **Endorsement for math.CO.** The author has no arXiv papers (arXiv API author search: 0;
+  known answer for the same query form, Q. Tang: 73), so a first submission to math.CO
+  needs an endorser. Natural choices: J. Ma or Q. Tang (arXiv:2602.23282, math.CO, the reduction
+  this paper is built on). Start the submission to get the endorsement code, then one short email
+  with the PDF. Not drafted or sent.
+- **Category**: math.CO primary; optional cross-list cs.DM. **Licence**: CC BY 4.0 (matches the
+  data licence). **Comments field**: "8 pages, 5 tables; code and data: doi:10.5281/zenodo.23494596".
+  **Metadata**: name as on the paper, ORCID 0009-0002-1620-1897 linked to the arXiv account.
+- **Neighbour check (skill rule)**: send the draft to H. Turcotte before arXiv, since the paper
+  describes his work and its dates in detail, and wait a few days for corrections. Not sent.
+- **Code/data version**: these paper changes and the new checks are on `main` only; the latest
+  Zenodo archive (v1.5.0) does not contain them. A v1.5.1 release would make the cited DOI
+  carry them. Not made.
+
+## Remaining risks
+
+- **Ma–Tang lemma numbers** (2.3, 2.4, 2.5, 5.2) are not re-checked against the v2 PDF in this
+  pass; a renumbering between v1 and v2 would make four citations point to the wrong lemma.
+- **Single-run parts**: for n = 29 every level below 29 was computed once (only the last step
+  was reproduced by the independent generator); for n = 27 levels up to 23 were computed once;
+  for n = 23 the step 20 → 21 has no independent repetition. The paper says each of these.
+- **Controls resting on review notes only**: 332,157 brute-force classes (six max-chain
+  families), "five extra classes violate (i)" at n = 16, the n = 18 push-down check, and the
+  filtered n = 27 run's raw log. None carries a theorem; listed in `docs/number-trace.md`.
+- **Names of people known only by handle**: "J. SK", "C. Gilson" (from Tao's page), EVO-harishsg
+  (an AI agent). Turcotte's first name is only inferred from the GitHub user name, so the paper
+  keeps "H. Turcotte".
+- **Henning–Yeo hypothesis**: the abstract (via the SDU portal) states the bound for 3-uniform
+  hypergraphs without AG(2,3) minus two points; linearity comes from the title and Theorem 7 as
+  quoted in EA280. The full text was not read in this pass (Turcotte's repo notes it was not
+  obtainable for them either).
+- The PDF shows the author's business email (as in earlier versions).
