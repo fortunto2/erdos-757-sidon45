@@ -207,3 +207,44 @@ Not done: n = 29 levels 1–28 rerun with d148fd8 (the review's preferred fix; p
 deposit of parent levels on Zenodo, any external posting (no release, Zenodo, arXiv, PR, post or email).
 
 Round 3: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round3.md`.
+
+## Round 3 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round3.md` (3 BLOCKER, 8 SHOULD, 5 NIT, FAIL). All three
+BLOCKERs fixed as proposed (BLOCKER 3 by the wording option; the n = 29 rerun is not done), all
+eight SHOULDs fixed, all five NITs fixed. Open Problems Lab commits read through the GitHub API
+today: a9633e34 (29 Nov 15:51 UTC, claim 757-12, f(25) = 15), 7cd37ba9 (29 Nov 21:11 UTC, 757-13,
+I11 for n ≤ 28), 5a622e36 (30 Nov 00:34 UTC, 757-14, I11 for n = 29, 30), 8f8a0ff8 (29 Nov, 757-5,
+Lean f(20), f(22)); ledger statuses: 757-12 internal audit pending, 757-13/14 pass. L023 facts
+re-read on Turcotte's branch (two referee files 10:39 and 10:50 UTC; not in `results/LEDGER.md`).
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, OPL credit missing | New bib entry [OPL26b] (ledger, claims 757-5/12/13/14, commits, dates, audit status). Abstract: OPL reported f(25) = 15 and I11 for n ≤ 30 (hence f(29) = 17) with its own code on 29–30 Nov. Prior work: a paragraph on OPL (engine reproduces Turcotte's 144 lists; six classes in (25,23,11); I11 n ≤ 28, n = 29, 30; Lean f(20), f(22)). Thm 3 "(computed first by Turcotte; independently [OPL26b])", Thm 4 the same "through 11τ ≤ 3n+2m at n = 29", Cor. 6 adds [OPL26b], contribution paragraph says f(25), f(29) were also obtained by OPL before our runs and ours is the third computation. PR #570 sentence: "it does not yet credit the Open Problems Lab" (the PR itself was not touched: no PR/post today). |
+| BLOCKER, n = 18 "same level counts" | "same counts at k = 14, 15, 17, 18 (245 instead of 250 at k = 16)". |
+| BLOCKER, "complete proofs with released data" | Abstract and prior work: "a third, independent computation with released data"; for n = 29 the abstract and §4 state what is released (top level, level log, sha256 of levels 23–29), that levels 1–26 came from a build whose source was not kept, and that a clean rerun with the committed code is planned. |
+| SHOULD, Discussion n = 29 sentence | Review's text: computed once by a partly uncommitted build; agrees with two unrefereed computations of the other method (Turcotte 27 Oct, OPL 757-14 30 Nov), neither a published certificate. |
+| SHOULD, "two independent methods" | "Three computations by two methods (Turcotte's and OPL's window-cell inductions, and our deletion chains) agree …", with which source covers which n. |
+| SHOULD, L023 "unrefereed" | Prior work, Discussion and [Tu2026c]: two AI referee runs the same day (needs-work, accept-with-fixes), not in his ledger, declared gap = five Δ = 3 cell lists computed once, m = 21, 22 excluded through L013. Checked on the branch. |
+| SHOULD, Table 4 "without filter" | Rows now "no filter from k = 24, on filtered k = 23", "no filter, the 47,807 dropped at k = 23" (–, 10,102, 131,935, 51,267, 137), "with filter"; caption: level 27 of the union is the same 562. Table labelled; the exceptions list refers to its third row. |
+| SHOULD, n = 29 splits | 15 slowest c100 blocks as 1,500 one-task blocks, merged by a second helper while the first was killed (`split27b.sh/.log`); tmp + rename stated, scoped to maxchain8 (maxchain7 cannot be checked). |
+| SHOULD, n = 20 split/merge control | Wording now matches the run notes ("same class count", not "identical levels") and the control is in the exceptions list (run notes only). |
+| SHOULD, l023_vs_n25 command | Exact command in §4 and README (`cd code && python3 l023_vs_n25.py ../results/n25/turcotte-L023-X.txt ../results/n25/final.txt`, networkx, ~2 min); brief updated. |
+| SHOULD, "level hashes released" | "…and, for n = 25 and for levels 23–29 of n = 29, level hashes". Exceptions list: levels 23–29 hashed (was 23–28). |
+| NIT, control families | Six max-chain families (2,474,852) and four smaller min-chain ones (87,093). |
+| NIT, Henning–Yeo source | "and formalised in Lean in [OPL26] (`Lab/HenningYeo/Theorem7.lean`)"; file and hypotheses (IsL3, F7Free) checked. |
+| NIT, n = 25 repeated sentence | Merged into one sentence (19 classes, 2.6 M; 300 random, 25.4 M). |
+| NIT, Table 1 caption | Says it is the HY-range run and points to the HY-free max-degree run. |
+| NIT, F7 description | Edge list {012, 034, 056, 135, 246} as in Ma–Tang. |
+
+README priority paragraph updated the same way (OPL credit, "third, independent computation",
+n = 29 release scope, L023 referee status, rerun command). Number trace: n = 18, Table 4 rows,
+control families, n = 29 split/tmp-rename/n = 20 rows, OPL priority table, L023 referee rows.
+
+Build: tectonic, zero warnings (`\raggedbottom` added to silence an underfull vbox from the
+float pages), 10 pages. Not done: the n = 29 rerun with the committed code (≈ 32 h on a rented
+80-thread box), comparison of OPL's six (25,23,11) classes with ours, correction of PR #570; no
+release, Zenodo, arXiv, PR, post or email.
+
+Round 4: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round4.md`.
+

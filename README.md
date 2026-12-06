@@ -36,11 +36,20 @@ Data and checks: `results/n25/`.
 **Priority correction (6 Dec 2026).** f(25) = 15 and f(29) = 17 were computed first by
 H. Turcotte, on 27 Oct 2026, on an unmerged branch of his repository
 (`claude/intelligent-pasteur-22z06m`: commit 9ea13d70, f(25) = 15 by computation; b923512e,
-certificate L023, submitted, unrefereed, one declared gap; e4954171, f(29) = 17, journal entry, no
+certificate L023, submitted, two AI referee runs (needs-work, accept-with-fixes), not in his ledger, one declared gap; e4954171, f(29) = 17, journal entry, no
 certificate). Our earlier priority search looked only at his default branch, so v1.3–v1.5 called
-these values new; they are not. What this repository adds for n = 25 and n = 29 is a complete proof
-with released data by a different search; at n = 25 his six top classes are, up to isomorphism,
-exactly our six classes that respect e(S) ≤ |S| − 2 (`results/n25/l023-vs-ours.txt`).
+these values new; they are not. The Open Problems Lab
+([kyleglsn22-spec/open-problems-lab](https://github.com/kyleglsn22-spec/open-problems-lab),
+`ledger/erdos-757.md`) also reported them with its own code before our runs: claim 757-12,
+f(25) = 15 (commit a9633e34, 29 Nov 2026), and claims 757-13/757-14, I11 for n ≤ 28 and n = 29, 30
+(commits 7cd37ba9, 5a622e36, 29–30 Nov 2026), which gives f(29) = 17. What this repository adds for
+n = 25 and n = 29 is a third, independent computation by a different search, with released data.
+For n = 29 that is the top level, the level log and sha256 of levels 23–29; levels 1–26 (and the
+level-27 blocks other than block 0) came from a build whose source was not kept, and a clean rerun
+with the committed code is planned. At n = 25 his six top classes are, up to isomorphism,
+exactly our six classes that respect e(S) ≤ |S| − 2 (`results/n25/l023-vs-ours.txt`; rerun:
+`cd code && python3 l023_vs_n25.py ../results/n25/turcotte-L023-X.txt ../results/n25/final.txt`,
+needs networkx, about 2 min).
 
 **Priority.** The values f(16) = 10, f(18) = 11, f(20) = 12, f(22) = 13 and f(23) = 14 (hence
 "no set below 4/7 on fewer than 25 points"), and the fact that every extremal 14-point set has

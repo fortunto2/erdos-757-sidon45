@@ -51,7 +51,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 |---|---|
 | 41, 280, 250, 80, 3 at k = 14..18 (HY-free run: m ≤ 16, cap 9) | `results/n18-23/n18-maxchain-log.txt` (window 0..16 at k = 18: the HY-free run, as the paper now says) |
 | three survivors m = 16, τ = 8; 0 of 11,880, 11,664, 12,100 | `results/n18-23/n18-realise.json`; `results/n18-23/n18-final.txt` (3 lines) |
-| capped run (m = 16, Δ ≤ 4): same level counts, same three classes | `results/n18-23/n18-rerun-capped-vs-hyfree.txt` (round 2: both runs redone 6 Dec 2026 with `code/maxchain.cpp` at HEAD; both finals sha256 f6d9d03d… = committed `n18-final.txt`) |
+| capped run (m = 16, Δ ≤ 4): same counts at k = 14, 15, 17, 18; 245 instead of 250 at k = 16 (m10/t6: 239 vs 244); same three classes (round 3: the old "same level counts" was false) | `results/n18-23/n18-rerun-capped-vs-hyfree.txt` (round 2: both runs redone 6 Dec 2026 with `code/maxchain.cpp` at HEAD; both finals sha256 f6d9d03d… = committed `n18-final.txt`) |
 | three survivors lie in min-chain level 14 | removed from the paper in round 2 (only in `docs/reviews/maxchain-review.md` N2; a soundness check, carries nothing) |
 | 47/528/2712/282/17/0 at k = 15..20 | `results/n18-23/n20-maxchain-log.txt` |
 | n = 20 HY-free ends empty | `results/n18-23/n20-hyfree-log.txt` (k = 20: 0) |
@@ -89,14 +89,14 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | witness 10⁹ + 7919 (pdftotext renders it "109 + 7919"), B = A14 \ {454, 500, 526}, h(B) = 7, h = 15 | `results/n25/witness25.json`, `witness_check.py` |
 | f(26) = 15 | removed from the paper (round 1: not one of the certificates cited) |
 | τ ≥ 12 would need m ≥ 27 > 23 | recomputed: 17·12 = 204 ≤ 125 + 3m ⇒ m ≥ 26.3, so m ≥ 27 |
-| Turcotte's X_0..X_5 = our six (i)-respecting classes, one by one | `results/n25/l023-vs-ours.txt` from `code/l023_vs_n25.py` (networkx VF2 on incidence graphs; input `results/n25/turcotte-L023-X.txt`, copied from L023 at commit b923512e, sha256 of the certificate in the header). Our six = lines 3772, 3773, 4145, 4146, 4147, 4252 of `final.txt` (max e(S) − \|S\| = −2); bijection X0↔3, X1↔4, X2↔2, X3↔5, X4↔1, X5↔0, as found independently by the round-2 referee |
+| Turcotte's X_0..X_5 = our six (i)-respecting classes, one by one | `results/n25/l023-vs-ours.txt` from `cd code && python3 l023_vs_n25.py ../results/n25/turcotte-L023-X.txt ../results/n25/final.txt` (119 s on Apple M5, byte-identical rerun in round 3; networkx VF2 on incidence graphs; input `results/n25/turcotte-L023-X.txt`, copied from L023 at commit b923512e, sha256 of the certificate in the header). Our six = lines 3772, 3773, 4145, 4146, 4147, 4252 of `final.txt` (max e(S) − \|S\| = −2); bijection X0↔3, X1↔4, X2↔2, X3↔5, X4↔1, X5↔0, as found independently by the round-2 referee |
 | the other 4,562 violate (i) | 4,568 − 6; `results/n25/dense-check.txt` |
 
 ## n = 27 (Table 4 and text)
 
 | Number | Source |
 |---|---|
-| 21,056,040 / 12,242,193 / 4,618,019 / 118,367 / 562 (no filter) | `results/n27/RESULTS.md` table; `results/n27/summary.txt` (levels 24–27) |
+| 21,056,040 / 12,242,193 / 4,618,019 / 118,367 / 562 (row "no filter from k = 24, on filtered k = 23"; k = 23 is the filtered level, the unfiltered one has 21,103,847) | `results/n27/RESULTS.md` table; `results/n27/summary.txt` (levels 24–27) |
 | 21,056,040 / 11,235,425 / 1,884,544 / 4,059 / 0 (filter) | `results/n27/RESULTS.md` table (filtered-run log not in repo: recorded in RESULTS.md only) |
 | 4 with m = 24, 558 with m = 25, τ = 12 | `results/n27/final.txt` (562 lines; first two fields) |
 | 430 classes with e(S) = \|S\|, 132 with e(S) = \|S\| − 1 | `results/n27/dense-check.txt` |
@@ -104,7 +104,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | FLINT test: 0 realisable, agrees on every class | `results/n27/RESULTS.md` "Realisability" |
 | 10 pre-filter classes, reproduced in number; e(S) = \|S\| | `results/n27/indep27-prefilter.txt`, `RESULTS.md` |
 | 47,807 of 21,103,847 (0.23 %) | `results/n27/RESULTS.md`; 47,807 / 21,103,847 = 0.2265 % |
-| 10,102 / 131,935 / 51,267 / 137 at k = 24..27 | `results/n27/RESULTS.md` |
+| 10,102 / 131,935 / 51,267 / 137 at k = 24..27 (Table 4 row "no filter, the 47,807 dropped at k = 23"); union at k = 27 = 562 | `results/n27/RESULTS.md` line 43 |
 | 137 isomorphic to classes among the 562; 12,937 exact checks | `results/n27/catchup-final.txt` (137 lines), `RESULTS.md` |
 | 22,048 s on an 80-thread machine | `results/n27/summary.txt` (`t=22048.3s`), `RESULTS.md` |
 | upper bound: Turcotte's 27-point set | *external* [Tu27], `tests/test_c27_witness.py` in his repo |
@@ -120,6 +120,9 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | 140,090,802 assignments, none realisable | `results/n29/rf29.txt` (172 rows, `sdrs` sum recomputed = 140,090,802, `flint` sum 0) |
 | independent generator reproduces level 29 | `results/n29/step29.log`, `compare29.log` (EQUAL) |
 | three slow blocks recomputed (level 27 block 0 as 1,000 blocks, level 28 blocks 0–1 as 2 × 1,000); n = 20 known case | `results/n29/RESULTS.md`, `split27b.sh` (checks 1000 c100 blocks), `split27b.log` ("merged 1000 files"), `split28.log` (two "merged 1000 files") |
+| 15 slowest level-27 c100 blocks again as 1,500 one-task blocks, merged by a second helper; first helper killed | `results/n29/split27b.sh` (BLK_LO=0 BLK_HI=1500, CHUNK=1; merges c100 blk0–14; kills PIDs 6800/6804), `split27b.log` ("merged 100 files -> …/blk14.bin", "merged 1000 files -> …c100000/blk0.bin: 151403 classes") |
+| block files written to tmp + rename | `code/maxchain.cpp` at d148fd8: `write_level(f + ".tmp", …)` then `rename` in the merge path and in each worker's block write (`_exit(6)` on failure). Scoped in the paper to maxchain8; maxchain7 unknown |
+| n = 20 split/merge control: a level-17 block rebuilt from 10 blocks gives the same class count | `results/n29/RESULTS.md` (run notes only, no log; listed as an exception in the paper since round 3) |
 | merge and level abort on a missing block | `code/maxchain.cpp` at d148fd8 (`missing %s` → exit 5 in merge mode; `missing shard` → exit 5 in the level merge) |
 | builds maxchain7 / maxchain8; levels 1–26 and level-27 blocks ≠ 0 by maxchain7 | `split27.sh`, `split27b.sh` (kill `maxchain7` worker 206, restart as `mc8/maxchain8` from level 26), `n29d.log` (resume from 26, level 27 merged in 31 s), `n29e.log` (resume from 27) |
 | maxchain8 source = `code/maxchain.cpp` at d148fd8, sha256 a0f62188… | `git show d148fd8:code/maxchain.cpp \| shasum -a 256` = a0f6218886222665c477101c1d0dc70601d8ea79da093ff8957ba4e5d164bdf0. That the binary was built from it is from the commit, not from a binary hash (none recorded) |
@@ -142,7 +145,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 
 | Number | Source |
 |---|---|
-| four families (min-degree chain) | `results/RESULTS.md` controls table (4 rows) |
+| four families (min-degree chain), 87,093 classes | `results/RESULTS.md` controls table (4 rows: 73 + 3,250 + 221 + 83,549 = 87,093; the 83,549 row is a subset check, 83,549 ⊆ 83,554) |
 | six families, up to 13 points and 11 edges, 2,474,852 generator classes, none missing | `results/maxchain-vs-brute.txt` (rerun 6 Dec 2026; 73 + 3,250 + 83,549 + 221 + 2,055,602 + 332,157 = 2,474,852; the old 332,157 was the (13,11,τ≥5) family alone) |
 | generator cannot reach m ≥ 19 | `docs/reviews/review23.md`, `docs/reviews/paper-referee.md` N2 |
 | F7 0/54, Fano 0/24, Pasch 24/30 | `results/RESULTS.md` controls; `results/n18-23/REALISE-n23.md` |
@@ -153,7 +156,8 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | Claim | Source |
 |---|---|
 | Turcotte: f(25) = 15 by computation, 27 Oct 2026 06:35 UTC | *external*, hturcotte1/Erdos-757, branch `claude/intelligent-pasteur-22z06m`, commit 9ea13d70 (GitHub API, 6 Dec 2026) |
-| L023 certificate, submitted, unrefereed, one declared GAP, 08:48 UTC | commit b923512e (2026-10-27T08:48:21Z; commit message and certificate header read 6 Dec 2026) |
+| L023 certificate, submitted, one declared GAP, 08:48 UTC; referee runs 10:39 UTC NEEDS-WORK, 10:50 UTC ACCEPT WITH FIXES; not in `results/LEDGER.md` of the branch | commit b923512e; `results/reviews/L023-f25-equals-15__referee__20261027T103944Z.md` and `…T105008Z.md` on the branch; LEDGER.md lists L020–L022, L024 only (GitHub API, 6 Dec 2026) |
+| L023 commit time, 08:48 UTC | commit b923512e (2026-10-27T08:48:21Z; commit message and certificate header read 6 Dec 2026) |
 | "I11 at n=29 by computation, f(29)=17", journal, no certificate, 10:55 UTC | commit e4954171 (GitHub API, 6 Dec 2026) |
 | our runs 4–5 Dec 2026 | commit dates of 747b0db (n = 25) and d148fd8 (n = 29) |
 | PR #557 merged 5 Dec; PR #570 opened 6 Dec, open, title "5b: credit Turcotte for f(25), f(29); …" | `gh pr view 570 -R teorth/optimizationproblems` (6 Dec 2026) |
@@ -173,3 +177,20 @@ the push-down sentence is gone. The paper now lists its exceptions in the reprod
 n = 29 levels 1–26 and level-27 blocks ≠ 0 (build maxchain7, source lost; rerun with the committed
 code not done, ≈ 32 h), the n = 27 levels 1–23 and filtered-run logs (left on the rented machine),
 and wall times (run notes).
+
+## Priority dates (round 3): Open Problems Lab
+
+| Claim | Source |
+|---|---|
+| 757-5: Lean proof of f(20) = 12, f(22) = 13, 29 Nov 2026 13:10 UTC | *external*, kyleglsn22-spec/open-problems-lab commit 8f8a0ff8 (PR #276), GitHub API 6 Dec 2026 |
+| 757-12: f(25) = 15, cell (25,23,11) has 6 classes (Δ ≤ 4), none realisable; engine reproduces 144 outside cell lists; internal audit pending | commit a9633e34 (2026-11-29T15:51Z); `ledger/erdos-757.md` line 142–148 (blob 55e57115, read 6 Dec 2026) |
+| 757-13: I11 on class C for n ≤ 28, own engine; internal audit pass (PR 351) | commit 7cd37ba9 (2026-11-29T21:11Z); ledger lines 153–160 |
+| 757-14: I11 for n = 29, 30; Conjecture A for ≤ 30 points; internal audit pass (PR 835) | commit 5a622e36 (2026-11-30T00:34Z); ledger lines 161–164 |
+| I11 at n = 29 ⇒ f(29) = 17 | recomputed: 11τ ≤ 87 + 2·27 = 141 ⇒ τ ≤ 12 ⇒ h ≥ 17 |
+| Henning–Yeo Theorem 7 formalised in Lean | `Lab/HenningYeo/Theorem7.lean` (`theorem7_of_theorem6`, hypotheses `IsL3`, `F7Free`), read 6 Dec 2026 |
+
+## Numbers without a data file (round 3)
+
+Added to the paper's exception list: the n = 20 split/merge control (run notes only). The n = 29
+statement no longer says "complete proof with released data"; it lists what is released (top
+level, level log, sha256 of levels 23–29) and that a clean rerun with the committed code is planned.
