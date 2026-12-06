@@ -176,10 +176,10 @@ Data and checks: `results/n25/`.
 
 ## Paper and links
 
-- Write-up: `paper/main.pdf` (source `paper/main.tex`), not yet archived in this form. The preprint record [doi:10.5281/zenodo.24822088](https://doi.org/10.5281/zenodo.24822088)
-  currently resolves to version 3 (5 Dec 2026), which predates the priority correction: it presents f(25) = 15
-  and f(29) = 17 as new, n = 29 as proved and the 30-point statement as unconditional. Those claims are superseded;
-  a corrected version (v4) with the current text will be deposited there.
+- Write-up: `paper/main.pdf` (source `paper/main.tex`), archived as preprint version 4 (6 Dec 2026):
+  [doi:10.5281/zenodo.24901878](https://doi.org/10.5281/zenodo.24901878) (concept DOI 10.5281/zenodo.24822088).
+  Versions 1-3 of that record predate the priority correction (they present f(25) = 15 and f(29) = 17 as new,
+  n = 29 as proved and the 30-point statement as unconditional) and are superseded by version 4.
 - Tao's page for the constant: https://teorth.github.io/optimizationproblems/constants/5b.html
 
 ## How this was made
