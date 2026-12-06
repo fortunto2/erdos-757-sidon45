@@ -1,4 +1,4 @@
-# Number trace for `paper/main.tex` (v1.5.1 + review rounds 1 and 2 fixes, 6 Dec 2026)
+# Number trace for `paper/main.tex` (v1.5.1 + review rounds 1–4 fixes, 6 Dec 2026)
 
 Every number in the paper, with the file it comes from. "Recomputed" means re-derived on
 6 Dec 2026 from the file (script or arithmetic shown), not copied from a summary.
@@ -42,6 +42,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | 0 of 5184, 0 of 5280 | `results/n16-realise.json` (`sdrs`, `realisable_mu`) |
 | 7-point, 6-edge Fano-minus-a-line | `results/RESULTS.md` "Conclusion" |
 | 7 classes HY-free, all m = 14, τ = 7 | `results/n18-23/n16-maxchain-log.txt` (level k=16: 7, m14/t7:7) |
+| HY-free n = 16 parameters: every m ≤ 14, trivial cap 7 | round 4: `results/n18-23/n16-hyfree-rerun.txt` (`maxchain 16 0 14 7 7`, code at 4951476; level lines identical to the original log, times stripped) |
 | 0 of 555, 495, 477, 504, 513, 5184, 5280 | `results/n18-23/n16-maxchain-realise.json` |
 | all seven violate (i): five with e(S) = \|S\|, two (Fano minus a line) with e(S) = \|S\| − 1 | `results/n18-23/n16-dense-check.txt` (max e(S) − \|S\| histogram 0: 5, −1: 2; per class by number of middle assignments) |
 
@@ -55,6 +56,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | three survivors lie in min-chain level 14 | removed from the paper in round 2 (only in `docs/reviews/maxchain-review.md` N2; a soundness check, carries nothing) |
 | 47/528/2712/282/17/0 at k = 15..20 | `results/n18-23/n20-maxchain-log.txt` |
 | n = 20 HY-free ends empty | `results/n18-23/n20-hyfree-log.txt` (k = 20: 0) |
+| HY-free n = 20 parameters: every m ≤ 18, trivial cap 9 | round 4: `results/n18-23/n20-hyfree-rerun.txt` (`maxchain 20 0 18 9 9`; class counts and histograms identical at every level; raw count at k = 18 is 452 vs 541, raw depends on the worker count: P = 1/2/6 give 9,299/446/617, all 282 classes) |
 | 45/318/250/95/3/0 at k = 17..22 | `results/n18-23/n22-maxchain-log.txt` |
 
 ## n = 23
@@ -124,6 +126,7 @@ m ≤ n − 2 with 17τ ≤ 5n + 3m; cap Δ ≤ ⌊(5n + 3m − 17τ + 12)/3⌋.
 | block files written to tmp + rename | `code/maxchain.cpp` at d148fd8: `write_level(f + ".tmp", …)` then `rename` in the merge path and in each worker's block write (`_exit(6)` on failure). Scoped in the paper to maxchain8; maxchain7 unknown |
 | n = 20 split/merge control: a level-17 block rebuilt from 10 blocks gives the same class count | `results/n29/RESULTS.md` (run notes only, no log; listed as an exception in the paper since round 3) |
 | merge and level abort on a missing block | `code/maxchain.cpp` at d148fd8 (`missing %s` → exit 5 in merge mode; `missing shard` → exit 5 in the level merge) |
+| level-27 blocks of maxchain7 taken over unread; read_level has no count | round 4: `code/maxchain.cpp:255` (`if (access(f.c_str(), R_OK) == 0) continue;`), `code/chain.cpp` `read_level` (fread to EOF); 2,816 blocks = ⌈17,597,849 · 16 / 100,000⌉ (NP 16 from `ck27_np16_*` in `split27b.log`, CHUNK 100,000 from `results/n29/RESULTS.md`); merged 31 s after resume (`n29d.log`, k = 27 line) |
 | builds maxchain7 / maxchain8; levels 1–26 and level-27 blocks ≠ 0 by maxchain7 | `split27.sh`, `split27b.sh` (kill `maxchain7` worker 206, restart as `mc8/maxchain8` from level 26), `n29d.log` (resume from 26, level 27 merged in 31 s), `n29e.log` (resume from 27) |
 | maxchain8 source = `code/maxchain.cpp` at d148fd8, sha256 a0f62188… | `git show d148fd8:code/maxchain.cpp \| shasum -a 256` = a0f6218886222665c477101c1d0dc70601d8ea79da093ff8957ba4e5d164bdf0. That the binary was built from it is from the commit, not from a binary hash (none recorded) |
 | extension step, filters, window unchanged 747b0db → d148fd8 | `git diff 747b0db d148fd8 -- code/maxchain.cpp`: hunks only in `main()` (merge mode, CHUNK, BLK_LO/HI, CHUNK2) |
@@ -194,3 +197,23 @@ and wall times (run notes).
 Added to the paper's exception list: the n = 20 split/merge control (run notes only). The n = 29
 statement no longer says "complete proof with released data"; it lists what is released (top
 level, level log, sha256 of levels 23–29) and that a clean rerun with the committed code is planned.
+
+## Priority and status (round 4)
+
+All read through the GitHub API on 6 Dec 2026.
+
+| Claim in the paper | Source |
+|---|---|
+| Turcotte n = 28/29 computation: folder `experiments/20261027-0340-induction-n28-n29-f25`, 03:10–11:10 UTC, unrefereed | *external*, branch `claude/intelligent-pasteur-22z06m`: README ("I11 holds on C for n = 29: YES", "UNREFEREED computation"), `PROVENANCE_29.md`, `needed_cells.json`, `results.json` (key n29, closure 192 cells), `validate/val_output.txt` ((29,27,13,3) noprune hits_all = 0), `lists_sha256.txt` (cell_29_27_13_D3.txt sha256 37bbced6…; the .txt itself is not in the repository, only its `.json` count file, `{"classes": 0}`) |
+| n = 28 at 616de8aa (05:52 UTC), final 9db8f29b (10:59 UTC) | commits of that folder |
+| L023 concludes no (4,5)-set with ≤ 28 points beats 4/7 | as quoted in round-4 review; with I11 at n = 28 from the same folder |
+| L014: submitted 18 Oct 00:29 UTC, merged 20 Oct (PR #4, 19:14 UTC); cell (23,21,10) | commit 39b767e7 (2026-10-18T00:29:41Z), PR #4 merged 2026-10-20T19:14:38Z; `experiments/prover/L014/README.md` line 1: "the maximum-degree-3 case of the record cell (23,21,10) is empty" (Δ = 4 case by L012) |
+| at (23,21) I11 allows τ = 10 | recomputed: 11·10 = 110 ≤ 69 + 42 = 111 |
+| OPL 757-12 audit: pass, conditional on outside I11 (PR #312, 5f6acf9); ledger entry still "pending" | `ledger/audits.md` line 1781; `ledger/erdos-757.md` line 148 |
+| OPL 757-13 audit pass (PR #351), 757-14 audit pass (PR #835); 757-14 states Conjecture A ≤ 30 points, not f(29) | `ledger/audits.md` lines 2151–2155 and 2326; `ledger/erdos-757.md` lines 161–164 |
+
+## Numbers without a data file (round 4)
+
+Added to the paper's exception list: the n = 25 machines and work splits (not in `n25.log`,
+`n25b.log`, `r25.log`), and the four min-degree-chain control families (87,093; table in
+`results/RESULTS.md` only). Removed from it by new logs: the HY-free n = 16 and n = 20 parameters.

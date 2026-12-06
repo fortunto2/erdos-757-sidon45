@@ -248,3 +248,36 @@ release, Zenodo, arXiv, PR, post or email.
 
 Round 4: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round4.md`.
 
+
+## Round 4 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round4.md` (2 BLOCKER, 8 SHOULD, 5 NIT, FAIL). Both BLOCKERs
+fixed (BLOCKER 2 by demotion; the clean n = 29 rerun is still not done), all eight SHOULDs, all five
+NITs. Sources re-read through the GitHub API today; one correction to the review: the exported list
+`lists/cell_29_27_13_D3.txt` is not on Turcotte's branch, only its `.json` count file and its sha256
+in `lists_sha256.txt`, so the paper says "a count file and sha256 for the exported empty list".
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, Turcotte n = 29 "journal entry" | Abstract, prior work, Discussion and [Tu2026c] now describe an unrefereed computation released with data and provenance (folder `experiments/20261027-0340-induction-n28-n29-f25`, 03:10–11:10 UTC; I11 at n = 28, 29; top cell (29,27,13,3) empty; 192-cell closure, non-pruned validation, count file + sha256; no certificate). Bib adds commits 616de8aa, 9db8f29b. "with released data" dropped as a distinguishing phrase; §1 says "as Turcotte's experiment folders also do". README synced. |
+| BLOCKER, Thm 4 unproven | New environment `computation` ("Computational result"); Thm 4 → Computational result 4, "partial independent check; f(29) = 17 was established first by Turcotte, and is implied by claim 757-14". New paragraph "What could be wrong at n = 29": maxchain7 blocks taken over unread (`maxchain.cpp:255`), `read_level` without count/checksum, 2,815 blocks, no second code for 26 → 27 → 28, link to the Remark, rerun plan. Title: "for n ≤ 27 and a partial check at n = 29". Abstract: f(29) = 17 rests on Turcotte and OPL. Cor. 6 proof: n = 29 from [Tu26c] and 757-14, ours supporting only. §4 upper-bound sentence: f(29) ≤ 17, equality from [Tu26c, OPL26b]. Not done: record-count header in block files (code change; belongs with the rerun). |
+| SHOULD, 757-12 audit "pending" | Prior work and [OPL26b]: pass, conditional on Turcotte's I11 (PR #312), condition removed by 757-13 (PR #351), ledger entry still "pending"; 757-14 audit PR #835 added. |
+| SHOULD, I11 alone does not settle n = 23 | Abstract and prior work: window-cell induction together with separate exclusions of the cells it leaves open; (23,21,10) by L014 (cell name checked in L014's README). |
+| SHOULD, "three computations" overclaim at n = 23 | Discussion: three at n = 16–22, 25, 27; two at n = 23 (L014, ours); at n = 29 two plus our partial check. |
+| SHOULD, I11 at n = 28 / L023's ≤ 28 conclusion uncredited | Line before Thm 3: "(and, unrefereed, for n = 28 and 29 on 27 October [Tu26c])"; prior work: "L023 already concludes that no (4,5)-set with at most 28 points has ratio below 4/7". |
+| SHOULD, f(29) attributed to OPL as stated | "Claim 757-14 implies f(29) = 17 (11τ ≤ 141); the ledger does not state f(29) explicitly"; Comp. result header "is implied by claim 757-14". |
+| SHOULD, HY-free n = 16 / 20 parameters | Rerun today with `code/maxchain.cpp` at HEAD: `maxchain 16 0 14 7 7`, `maxchain 20 0 18 9 9`; logs with command lines in `results/n18-23/n1{6,20}-hyfree-rerun.txt`; class counts identical at every level; cited in §4. |
+| SHOULD, exceptions list incomplete | Added: n = 25 machines and splits, the four min-chain control families. (a) is covered by the reruns. |
+| SHOULD, level hashes not checkable | §1 and §4: "the intermediate levels are not deposited, so these hashes serve only to compare a future rerun". |
+| NIT, L014 dates | "submitted 17 October (n ≤ 22) and 18 October (n = 23, L014, merged 20 October)". |
+| NIT, d_k ≤ cap in the window | §3.2: "and d_k at most the cap (since Δ(H_k) ≤ Δ(H))". |
+| NIT, Table 4 "–" | 47,807. |
+| NIT, `n14-types-vs-turcotte.txt` header | "Table 5 of the paper (tab:n14)". |
+| NIT, 10^9 in the text layer | $1{,}000{,}000{,}000$; pdftotext checked. |
+
+Build: tectonic, zero warnings. Theorem numbering unchanged (Computational result shares the
+counter: Thm 1, Cor 2, Thm 3, Comp. result 4, Thm 5, Cor 6, Thm 7). Not done: the n = 29 clean
+rerun (≈ 32 h, 80 threads), the block-file record-count header, OPL's six (25,23,11) classes vs
+ours, PR #570; no release, Zenodo, arXiv, PR, post or email.
+
+Round 5: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round5.md`.

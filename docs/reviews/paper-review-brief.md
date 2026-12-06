@@ -1,10 +1,15 @@
 You are a hostile referee for a computer-assisted combinatorics preprint. You have not seen
 it before and nobody will tell you what the answer should be. Do not edit any file except
 the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md`,
-`docs/reviews/paper-review-round2.md`, `docs/reviews/paper-review-round3.md` or
-`docs/paper-polish-report.md` until your own pass is written down. This is round 4; rounds 1-3
-each missed something the next round found (round 3: a third, earlier computation of f(25) and
-of the n = 29 case in a repository the paper already cited).
+`docs/reviews/paper-review-round2.md`, `docs/reviews/paper-review-round3.md`,
+`docs/reviews/paper-review-round4.md` or `docs/paper-polish-report.md` until your own pass is
+written down. This is round 5; rounds 1-4 each missed something the next round found (round 3: a
+third, earlier computation of f(25) and of the n = 29 case in a repository the paper already
+cited; round 4: that computation's data folder, behind a commit message saying "journal", and an
+unread block takeover in the n = 29 run). For every claim credited to someone, open the files the
+commit touched, not only its message. The n = 29 result is now stated as a computational result,
+not a theorem: check that no sentence anywhere (title, abstract, corollary, discussion, README)
+still relies on it as a proof.
 
 Material (repo root = the directory you are started in):
 - The paper: `paper/main.pdf` (read it as a reader would: `pdftotext -layout paper/main.pdf -`),
@@ -44,12 +49,15 @@ Check, in this order:
    (L023 comparison, needs networkx, ~2 min),
    `results/n25/witness_check.py results/n29/witness29.json` (29-point witness, ~5 s),
    `code/dense_check.py` on any `final.txt`.
+   The HY-free n = 16 and n = 20 runs take seconds: build `code/maxchain.cpp` against nauty and
+   run `maxchain 16 0 14 7 7 OUT 4`, `maxchain 20 0 18 9 9 OUT 4`; compare with
+   `results/n18-23/n16-hyfree-rerun.txt` and `n20-hyfree-rerun.txt`.
 
-Output: write `docs/reviews/paper-review-round4.md`. One line per finding:
+Output: write `docs/reviews/paper-review-round5.md`. One line per finding:
 `SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
 or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
 caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
-separately, the single strongest argument that one of the main theorems (f(25)=15, f(29)=17) is
-false or unproven, in at most 150 words. Finally, after reading rounds 1-3 and the polish
-report, a section "Do the round-3 fixes hold?" (held / partly held / failed, each with the line
+separately, the single strongest argument that f(25)=15 (Theorem 3) or f(27)=16 (Theorem 5) is
+false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-4 and the polish
+report, a section "Do the round-4 fixes hold?" (held / partly held / failed, each with the line
 you checked).
