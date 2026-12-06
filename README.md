@@ -1,4 +1,4 @@
-# Erdős Problem #757: an independent computer-assisted verification of f(n) for n ≤ 27 and a partial check at n = 29
+# Erdős Problem #757: independent verification that no (4,5)-set with at most 27 points has Sidon ratio below 4/7 (f(25) = 15, f(27) = 16; first by Turcotte), and a partial check at n = 29
 
 [![DOI](https://zenodo.org/badge/1426742593.svg)](https://doi.org/10.5281/zenodo.23494596)
 
@@ -21,18 +21,6 @@ run is only a partial check, see the correction below), **the smallest (4,5)-set
 ratio below 4/7 has exactly 30 points**. Both runs use Ma–Tang Lemma 2.4 (m_k ≤ k − 2
 along the deletion chain); the run without the filter cross-checks the filter's implementation,
 which applies the lemma to all subsets, not independence from the lemma. The 0.23% of level 23 that the filter removed were also run up without it; 137 reach level 27, all unrealisable by rt.cpp (12,937 exact checks, 0 false alarms) and realise_fast, and all 137 are isomorphic to classes among the 562. Data and checks: `results/n27/`.
-
-*Superseded, see the priority correction below:* **v1.4, 2026-12-05: f(29) = 17.** No 29-point (4,5)-set has h = 16 (172 hypergraph classes
-at the top of the chain, none realisable; the last step and the realisability test each reproduced
-by independent code). So no (4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon
-ratio below 4/7, and **if Turcotte's f(27) = 16 holds, the smallest (4,5)-set below 4/7 has exactly
-30 points** (the size of Gill's and Choi's sets). Data and checks: `results/n29/`. (Not a proof: levels 1–26 came from a build whose source was not kept; a clean rerun is pending.)
-
-*Historical (v1.3 text; superseded by the correction below and by Turcotte's L016 for n = 27):* **v1.3, 2026-12-04: f(25) = 15.** No 25-point (4,5)-set has h = 14, so none has Sidon ratio
-below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
-goes below 4/7. If Turcotte's f(27) = 16 (certificate L016, not independently reproduced) holds,
-every set below 4/7 has at least 29 points, and only n = 29 is open below the 30-point sets.
-Data and checks: `results/n25/`.
 
 **Priority correction (6 Dec 2026).** f(25) = 15 and f(29) = 17 were computed first by
 H. Turcotte, on 27 Oct 2026, on an unmerged branch of his repository
@@ -73,7 +61,7 @@ also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turco
    (4,5)-set with h/n < 4/7 has at least 25 points.** n = 16, 18, 20 are Henning–Yeo-free;
    n = 22, 23 use it (m range and degree cap). n = 23 leaves 86,094 hypergraph classes, none
    realisable (`results/n18-23/`).
-2. **f(25) = 15 (computed first by Turcotte, L023; our proof with data).** The max-degree chain `maxchain 25 21 23 11 6` (τ = 11, Henning–Yeo
+2. **f(25) = 15 (computed first by Turcotte, L023, and by the Open Problems Lab, claim 757-12; ours is a third computation, with data).** The max-degree chain `maxchain 25 21 23 11 6` (τ = 11, Henning–Yeo
    m ∈ [21, 23], cap Δ ≤ 6) leaves 4,568 classes at n = 25 (13 with m = 22, 4,555 with m = 23).
    None is realisable: the rank test (`code/n23/rt.cpp`, 1,440,012 exact checks, 0 modular false
    alarms); 4,562 of them also contain a set S spanning ≥ |S| − 1 edges. Cross-checks: the whole
@@ -85,7 +73,7 @@ also be read off from Turcotte's list of 2,910 sets (`results/n14-types-vs-turco
 3. **Classification at n = 14.** Every 14-point (4,5)-set with h = 8 has exactly 12
    three-term progressions (also proved by Turcotte). Its progression hypergraph is one of 9 isomorphism types,
    and each type is realised by an integer set (listed in `results/RESULTS.md`).
-4. **f(29) = 17 (established by Turcotte's 27 Oct computation and OPL claim 757-14; ours is a partial check pending a clean rerun).** `maxchain 29 26 27 13 5` (τ = 13, Henning–Yeo m ∈ [26, 27], cap Δ ≤ 5)
+4. **f(29) = 17 (computed by Turcotte's 27 Oct computation and OPL claim 757-14; ours is a partial check pending a clean rerun).** `maxchain 29 26 27 13 5` (τ = 13, Henning–Yeo m ∈ [26, 27], cap Δ ≤ 5)
    leaves 172 classes at n = 29, all with m = 27. None is realisable: `rt.cpp` (27,492 exact
    checks, 0 false alarms) and, independently, the exhaustive FLINT test on all 172 classes
    (0 of 140,090,802 middle assignments). The independent generator reproduces the last step
@@ -129,9 +117,9 @@ details: `results/RESULTS.md`, `docs/method-notes.md`.
 - The SAT set (result 6) and the EinsteinArena thread-280 set are of types 6 and 8 of the n = 14
   table (`code/controls14_types.py`, output `results/n14-controls-types.txt`).
 - The builds of both n = 25 runs are in `code/history/` (with a note on what differs between them).
-- n = 18..23 use the max-degree chain (`code/maxchain.cpp`, `code/maxresume.cpp` for the
-  last n = 23 step); `brute.cpp` contains every max-chain class on six families up to
-  (13 points, 11 edges). n = 23 realisability: `code/n23/rt.cpp` (DFS over middle
+- n = 18..23 use the max-degree chain (`code/maxchain.cpp`, `code/n23/maxresume.cpp` for the
+  last n = 23 step); every `brute.cpp` class appears in the max-chain level on six families up to
+  (13 points, 11 edges); the chain levels are supersets (`results/maxchain-vs-brute.txt`). n = 23 realisability: `code/n23/rt.cpp` (DFS over middle
   assignments, mod-p screening, every prune confirmed exactly), cross-checked against an
   exhaustive enumeration on 200 random classes (`code/n23/realise_fast.py`).
 - Independent generator (`code/indep23/`, v1.2): no shared code with the chain (own
@@ -163,9 +151,26 @@ gunzip -k results/n18-23/n23-level23-classes.txt.gz
 ```
 
 
+## History (superseded release notes)
+
+*Superseded (v1.4 text, 2026-12-05; n = 29 is only a partial check, see the priority correction):* ~~v1.4: f(29) = 17.~~ No 29-point (4,5)-set has h = 16 (172 hypergraph classes
+at the top of the chain, none realisable; the last step and the realisability test each reproduced
+by independent code). So no (4,5)-set with at most 26 points, or with 28 or 29 points, has Sidon
+ratio below 4/7, and ~~if Turcotte's f(27) = 16 holds, the smallest (4,5)-set below 4/7 has exactly
+30 points~~ (the size of Gill's and Choi's sets). Data and checks: `results/n29/`. (Not a proof: levels 1–26 came from a build whose source was not kept; a clean rerun is pending.)
+
+*Historical (v1.3 text; superseded by the priority correction above and by Turcotte's L016 for n = 27):* ~~v1.3, 2026-12-04: f(25) = 15 (new).~~ No 25-point (4,5)-set has h = 14, so none has Sidon ratio
+below 4/7. With Henning–Yeo for n = 26, 28, no (4,5)-set with at most 26 points, or with 28 points,
+goes below 4/7. If Turcotte's f(27) = 16 (certificate L016, not independently reproduced) holds,
+every set below 4/7 has at least 29 points, and only n = 29 is open below the 30-point sets.
+Data and checks: `results/n25/`.
+
 ## Paper and links
 
-- Write-up: `paper/main.pdf` (source `paper/main.tex`), archived as a preprint: [doi:10.5281/zenodo.24822088](https://doi.org/10.5281/zenodo.24822088).
+- Write-up: `paper/main.pdf` (source `paper/main.tex`), not yet archived in this form. The preprint record [doi:10.5281/zenodo.24822088](https://doi.org/10.5281/zenodo.24822088)
+  currently resolves to version 3 (5 Dec 2026), which predates the priority correction: it presents f(25) = 15
+  and f(29) = 17 as new, n = 29 as proved and the 30-point statement as unconditional. Those claims are superseded;
+  a corrected version (v4) with the current text will be deposited there.
 - Tao's page for the constant: https://teorth.github.io/optimizationproblems/constants/5b.html
 - How this was found (agents on open math problems): https://rustman.org/wiki/math-autoresearch-competitions/
 

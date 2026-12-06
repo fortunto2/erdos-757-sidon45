@@ -1,0 +1,3 @@
+# uv run --with networkx python code/dense_check.py results/n27/indep27-prefilter.txt  (2026-12-06, Apple M5)
+classes 10, with some S (|S|>=3) spanning >= |S|-1 edges: 10, without: 0
+max e(S)-|S| histogram: 0: 10

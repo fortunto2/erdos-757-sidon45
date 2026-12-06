@@ -315,3 +315,38 @@ corrected CITATION.cff, comparison of OPL's six (25,23,11) classes with ours; no
 arXiv, PR, post or email.
 
 Round 6: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round6.md`.
+
+## Round 6 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round6.md` (2 BLOCKER, 8 SHOULD, 7 NIT, FAIL; both BLOCKERs outside
+`main.tex`). Both BLOCKERs handled as far as the repository goes, all eight SHOULDs and all seven NITs done
+(one SHOULD outside the repository, committed but not deployed). Sources read today: PR #570 (`gh pr view`,
+`gh pr diff`, head 9e2cf08a), Turcotte's `experiments/20261027-0340-induction-n28-n29-f25/README.md` at
+04580dbd, L023 (`results/proofs/L023-f25-equals-15.md`, `c25_construction.py` at b923512e), `vastai show
+instance 63954108`.
+
+| Finding | What was done |
+|---|---|
+| BLOCKER, PR #570 / live page | PR #570 updated outside this session (head 9e2cf08a, 17:40 UTC). Intro now describes it as it reads: #557 (merged) presents the n = 29 run as a proof ("settles n = 25 and n = 29") and derives the 30-point statement from it; #570 (open) credits Turcotte and OPL, says [S2026b] "verifies f(25)=15 independently" and gives "a partial independent check of f(29)=17 … a clean rerun is pending", adds f(27); it keeps the unconditional 30-point sentence right after our partial check; the paper quotes it and notes its n = 29 input can only be [Tu26c, OPL26b] and that the paper states it only conditionally. Disclosed: the PR *description* (body) still says "[S2026b] stays as the proof with released data". Bib [S2026c]: head commit, its message, read date. |
+| BLOCKER, Zenodo preprint v3 | README "Paper and links": the write-up is not yet archived in this form; doi:10.5281/zenodo.24822088 resolves to v3 (5 Dec), which presents f(25), f(29) as new, n = 29 as proved and the 30-point statement as unconditional; superseded; a corrected v4 will be deposited there. Same disclosure in the paper's Computation section (record 24867307). Nothing deposited. |
+| SHOULD, Turcotte validation rerun | "a non-pruned validation rerun of some final steps, which stopped before (27,20,11,3), so (28,24,12,3) was not rerun, with the twelve large chain cells computed once"; checked against his README lines 20 and 32. |
+| SHOULD, block takeover concrete | "maxchain7 was killed while its level-27 workers were running (`split27.sh` l.15; `split27b.sh` l.24)". The targeted check (26 → 27 only, d148fd8, `START_K=26`, no block files, compare cf8b87ea…, block sizes multiple of the record size) is described. Status: `level26.bin` was not copied off; the rented machine (Vast 63954108, 80 threads, 125 GB) is **stopped, not destroyed**, disk 37 of 40 GB used; whether the files survive was not checked. This corrects the round-5 report's "the rented box is gone". |
+| SHOULD, n = 27 build unnamed | Not recorded by commit, no binary hash; compiled from the working tree after d148fd8; `SPARSE_FROM`/`INTERLEAVE_FROM` first appear in 4951476 (sha256 38c5246c…, unchanged at HEAD), so presumably that source, stated as undocumented. |
+| SHOULD, exceptions list | Added: the catch-up run (Table 4 row 2, 651 s; only `catchup-final.txt` released), the `realise_fast` verdicts and timings (1,046 s, 499 s). Rerun today and committed: rt on the 137 catch-up classes (`results/n27/rt-catchup.txt`, 12,937 exact checks, 0 false alarms, 137 U) and on the 10 pre-filter classes (`rt-prefilter.txt`, 5,472, 10 U), `dense_check.py` on the 10 (`dense-check-prefilter.txt`, all max e(S)−|S| = 0); the n = 14 type mapping now has a script and output (next row). |
+| SHOULD, n25 "byte-identical" | `results/n25/RESULTS.md`: same counts and histograms at every level; final.txt identical (03e64fc6…); first-run level hashes not kept. |
+| SHOULD, title "f(n) for n ≤ 27" | CITATION.cff and README l.1: "independent verification that no (4,5)-set with at most 27 points has Sidon ratio below 4/7 (f(25) = 15, f(27) = 16; first by Turcotte), and a partial check at n = 29". The paper's title already says "verification for n ≤ 27", which reads as the ratio statement; left. |
+| SHOULD, brute.cpp direction | README: "every `brute.cpp` class appears in the max-chain level on six families …; the chain levels are supersets". |
+| SHOULD, superduperai.co | `superduperai-site` `src/lib/home.ts` (en, es, ru, tr) and `src/lib/agents/catalog.ts` ("new, v1.3.0"): "an independent, third computation of f(25) = 15 (first by H. Turcotte, 27 Oct 2026, and the Open Problems Lab)". Committed there (6220355), **not pushed, not deployed** (outside this repo). |
+| NIT, L023 Theorem 4 | "(the construction, with the same constants 10^9 and 7919, is that of Turcotte's L023, Theorem 4, which also notes f(25) ≤ f(14)+f(11) = 15 by subadditivity [MT26])". L023 cites Ma–Tang Thm 1.5/Lemma 3.6 for subadditivity, not Prop. 3.7, so no proposition number is given. |
+| NIT, "established" | Computational result 4 head and the sentence before Cor. 6: "computed"; intro: "hence f(29)=17 by that (unrefereed) computation". README result 4: "computed by". |
+| NIT, 757-14 date | "(claim 757-14, 30 November; ledger entry dated 29 November)". |
+| NIT, maxresume path | `code/n23/maxresume.cpp`. |
+| NIT, README v1.4 headline | v1.4 and v1.3 blocks moved to a "History (superseded release notes)" section at the end, headlines struck through. |
+| NIT, README result 2 | "computed first by Turcotte, L023, and by the Open Problems Lab, claim 757-12; ours is a third computation". |
+| NIT, n14 type mapping | `code/hyfree14_types.py`; the 61 classes rerun today (`results/n14-hyfree-final.txt`, rt output identical to `n14-hyfree-rt.txt`); output `results/n14-hyfree-types.txt`: R classes 50, 51, 53–59 → types 1–9, one each. |
+
+Build: tectonic, zero warnings. Theorem numbering unchanged. Not done: the targeted 26 → 27 check and the
+clean n = 29 rerun (need the stopped box started), Zenodo v4, a new GitHub release, editing the PR #570
+description, deploying the site; no release, Zenodo, arXiv, PR, post or email.
+
+Round 7: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round7.md`.

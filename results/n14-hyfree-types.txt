@@ -1,0 +1,13 @@
+# uv run --with networkx python code/hyfree14_types.py results/n14-hyfree-final.txt results/n14-hyfree-rt.txt paper/main.tex
+# results/n14-hyfree-final.txt = OUT/final.txt of 'maxchain 14 0 12 6 6 OUT 4' (code/maxchain.cpp 38c5246c...), rerun 2026-12-06 on Apple M5; rt output identical to n14-hyfree-rt.txt
+classes 61  realisable 9  table types 9
+class 50 -> type [1]
+class 51 -> type [2]
+class 53 -> type [3]
+class 54 -> type [4]
+class 55 -> type [5]
+class 56 -> type [6]
+class 57 -> type [7]
+class 58 -> type [8]
+class 59 -> type [9]
+RESULT one class per type: True

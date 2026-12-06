@@ -82,5 +82,7 @@ The first run ignored worker exit status, so a worker killed by OOM would have d
 silently. Evidence it did not: container cgroup `memory.events` oom_kill 0, disk 11%. Then a full
 rerun from level 1 on a second machine (EPYC 7551P, 64 threads) with maxchain commit 1f61ada (source: `code/history/maxchain-1f61ada.cpp`)
 (aborts on a failed worker or missing shard; fault-injection tested) and a different split
-(NP = 7, DEDUP_AT = 1e7, P = 62): **levels 21, 22, 23, 24 and final.txt are byte-identical**
-(sha256 0ca67c4c, 6489b4ac, 4152e513, a87a5eae; final 03e64fc6). Log `r25.log`, hashes `r25.sha`.
+(NP = 7, DEDUP_AT = 1e7, P = 62): **same class counts and (m,τ) histograms at every level**
+(`n25.log`, `n25b.log` vs `r25.log`); **final.txt identical** (sha256 03e64fc6…). The second run's
+level hashes are 0ca67c4c, 6489b4ac, 4152e513, a87a5eae (levels 21–24, `r25.sha`); the first run's
+level files and hashes were not kept, so only final.txt is compared byte by byte.

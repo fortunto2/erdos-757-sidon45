@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these results or code, please cite them as below."
-title: "Erdős Problem #757: independent computer-assisted verification of f(n) for n ≤ 27 (f(25) = 15, f(27) = 16; first by Turcotte) and a partial check at n = 29"
+title: "Erdős Problem #757: independent verification that no (4,5)-set with at most 27 points has Sidon ratio below 4/7 (f(25) = 15, f(27) = 16; first by Turcotte), and a partial check at n = 29"
 abstract: >-
   An independent computer-assisted verification, by a different search, of results on Erdős
   Problem #757 (Tao's constant C_5b) first obtained by H. Turcotte (github.com/hturcotte1/Erdos-757,

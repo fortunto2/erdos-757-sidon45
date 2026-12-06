@@ -1,0 +1,12 @@
+# ./rt results/n27/indep27-prefilter.txt  (rerun 2026-12-06 on Apple M5 (c++ -O3 -std=c++17 code/n23/rt.cpp))
+0 U 1826 0 1 0 0 13
+1 U 1826 0 1 0 0 13
+2 U 2652 0 1 0 0 13
+3 U 2652 0 1 0 0 13
+4 U 2751 0 1 0 0 13
+5 U 2751 0 1 0 0 13
+6 U 2018 0 1 0 0 13
+7 U 2018 0 1 0 0 13
+8 U 593 0 1 0 0 13
+9 U 593 0 1 0 0 13
+# stderr: exact_checks=5472 false_alarms=0

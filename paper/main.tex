@@ -71,11 +71,20 @@ both are recorded on the page for $C_{5b}$ in the crowdsourced repository of opt
 constants~\cite{Tao5b}. That page also lists exact values of $f(n)$ for $6\le n\le 15$ and for
 $n=17,19,21$, where an explicit set meets the Henning--Yeo lower bound~\cite{SK26} (also recorded
 later in Turcotte's ledger, entries K66 and K70, 27 October), credits the
-exclusions for $n\le 24$ first to Turcotte, and records $f(25)=15$ and $f(29)=17$; that entry
-was added by our own pull request \#557 (merged 5 December 2026) and credits only this work.
-A correction crediting Turcotte~\cite{Tu26c} for both values, together with our independent check
-of $f(27)=16$, has been proposed as \cite{S2026c} (pull request \#570, opened 6 December 2026,
-which also credits the Open Problems Lab~\cite{OPL26b}; not merged at the time of writing).
+exclusions for $n\le 24$ first to Turcotte, and records $f(25)=15$ and $f(29)=17$. That entry
+was added by our own pull request \#557 (merged 5 December 2026); it credits only this work,
+presents our $n=29$ run as a proof (``settles $n=25$ and $n=29$'') and derives the $30$-point
+statement from it. Our pull request \#570~\cite{S2026c} (opened 6 December 2026, not merged at the
+time of writing) replaces that text: it credits Turcotte~\cite{Tu26c} and the Open Problems
+Lab~\cite{OPL26b} for both values, says that our earlier release ``verifies $f(25)=15$
+independently'' and gives ``a partial independent check of $f(29)=17$ \dots\ a clean rerun is
+pending'', and adds our check of $f(27)=16$. It keeps, right after our partial check and with no
+condition, the sentence ``Hence no $(4,5)$-set with at most $26$ points, or with $28$ or $29$
+points, has $h(A)/|A|<4/7$, and with $f(27)=16$ [Tu2026b] the smallest such set has exactly $30$ points'';
+its input at $n=29$ can only be the $f(29)=17$ reported by~\cite{Tu26c,OPL26b}, both unrefereed,
+and this paper states the same conclusion only as conditional (Corollary~\ref{cor:29}). The pull request's description,
+written before its last commit, still calls our earlier release ``the proof with released data'';
+the proposed page text above supersedes it.
 
 \emph{Prior and parallel work.} The exact values $f(16)=10$, $f(18)=11$, $f(20)=12$,
 $f(22)=13$ and $f(23)=14$ were first established by Turcotte~\cite{Tu26}, in a public
@@ -100,17 +109,19 @@ unrefereed computation released with its data and provenance (folder
 \nolinkurl{experiments/20261027-0340-induction-n28-n29-f25}, 03:10--11:10 UTC): $11\tau\le 3n+2m$ on
 his class of hypergraphs at $n=28$ and at $n=29$, where the only cell with $h\le 16$,
 $(n,m,\tau,\Delta)=(29,27,13,3)$, is empty (closure of $192$ cells with counts and sources,
-a non-pruned validation rerun of the final steps, and a count file and sha256 for the exported
+a non-pruned validation rerun of some final steps, which stopped before the cell $(27,20,11,3)$,
+so the cell $(28,24,12,3)$ was not rerun, with the twelve large chain cells computed once, and a count file and sha256 for the exported
 empty list; the certificate planned for $n=29$ was not written). L023 already concludes that no
 $(4,5)$-set with at most $28$ points has ratio below $4/7$, and the inequality at $n=29$ gives
-$\tau\le 12$, so $f(29)=17$.
+$\tau\le 12$, hence $f(29)=17$ by that (unrefereed) computation.
 The Open Problems Lab~\cite{OPL26b}, in the repository cited below for $9001/17000$, then
 reported with its own window-cell engine (which reproduces Turcotte's $144$ published cell lists)
 that the cell $(n,m,\tau)=(25,23,11)$ has six classes with $\Delta\le 4$, none realisable, so
 $f(25)=15$ (claim 757-12, 29 November 2026; internal audit: pass, conditional on Turcotte's
 inequality, PR \#312, a condition removed by claim 757-13, PR \#351; the ledger entry itself still
 reads ``pending''), and that $11\tau\le 3n+2m$ holds on its class of hypergraphs for $n\le 28$
-(claim 757-13, 29 November) and for $n=29,30$ (claim 757-14, 30 November), both with internal
+(claim 757-13, 29 November) and for $n=29,30$ (claim 757-14, 30 November; ledger entry dated
+29 November), both with internal
 audit passed. Claim 757-14 implies $f(29)=17$ ($11\tau\le 141$, so $\tau\le 12$); the ledger does
 not state $f(29)$ explicitly. The same repository has a Lean proof of $f(20)=12$ and $f(22)=13$
 (claim 757-5, 29 November). We learned of all of this only after our own runs (4--5 December 2026).
@@ -158,7 +169,7 @@ The same method applies at $n=29$, the other size below $30$ where Henning--Yeo 
 below $4/7$ and Turcotte's L016 does not apply. Here we state a computational result, not a
 theorem: the run that produced it cannot yet be reproduced from released code (see below).
 
-\begin{computation}[partial independent check; $f(29)=17$ was established first by
+\begin{computation}[partial independent check; $f(29)=17$ was computed first by
 Turcotte~\cite{Tu26c}, and is implied by claim 757-14 of~\cite{OPL26b}]\label{thm:n29}
 Our maximum-degree chain for $n=29$ (Ma--Tang reduction, Henning--Yeo range of $m$ and degree
 cap, rank test) leaves no hypergraph realised by a $29$-point $(4,5)$-set with $h\le 16$.
@@ -174,14 +185,24 @@ Levels $1$--$26$ and every level-$27$ block except block~$0$ were written by a b
 without reading it (\texttt{code/maxchain.cpp} at \texttt{d148fd8}, line $206$; line $255$ at
 \texttt{4951476}), and the level reader
 (\texttt{code/chain.cpp}, \texttt{read\_level}) reads records up to the end of the file, with no
-count, header or checksum, so a truncated block would merge silently. Nothing records that
+count, header or checksum, so a truncated block would merge silently. This is not hypothetical:
+\texttt{maxchain7} was killed while its level-$27$ workers were running
+(\texttt{results/n29/split27.sh}, line $15$; \texttt{split27b.sh}, line $24$), so a block it was
+writing at that moment is exactly such a file. Nothing records that
 \texttt{maxchain7} used the same map from tasks to blocks, the same split of a parent's pairs or
 the same write to a temporary name followed by a rename; level $27$ has $\lceil 17{,}597{,}849\cdot 16/100{,}000\rceil=2{,}816$
 blocks of $100{,}000$ tasks, and \texttt{results/n29/n29d.log} shows level $27$ merged $31.0$
 seconds after the resume, so
 the $2{,}815$ blocks other than block~$0$ were taken over this way. The second generator checks
 only the step $28\to 29$, so no second code covers levels $26\to 27\to 28$. This is the failure mode of
-Remark~\ref{rem:bug}, where a silent code defect once emptied a top level. A
+Remark~\ref{rem:bug}, where a silent code defect once emptied a top level. A targeted check
+would rerun only the step $26\to 27$ with the committed code (\texttt{d148fd8},
+\texttt{START\_K=26}, no existing block files) from \texttt{level26.bin} (sha256
+\texttt{584dac26\ldots}), compare the result with \texttt{level-sha-n29.txt}
+(\texttt{cf8b87ea\ldots}), and check that every surviving block file has a size that is a
+multiple of the record size. \texttt{level26.bin} and the blocks were not copied off the rented
+machine, which is stopped with its disk retained; whether they survive has not been checked, and
+this check has not been done. A
 clean rerun of all levels with \texttt{code/maxchain.cpp} at a fixed commit (about $32$ hours on
 $80$ threads), compared against \texttt{levels-n29.txt} and \texttt{level-sha-n29.txt}, is planned.
 
@@ -202,8 +223,13 @@ share levels $1$--$23$ and the extension code. No second code checked any level 
 the filter: the second generator only reproduced, in number, the $10$ pre-filter classes of the
 filtered run's step $26\to 27$, so the step $26\to 27$ of the unfiltered run is unchecked by
 independent code, and its levels $24$--$26$ were not hashed (level $27$ is \texttt{final.txt}).
+The build that computed levels $1$--$23$ and both runs of levels $24$--$27$ was not recorded by
+commit, and no binary was hashed. It was compiled from the working tree after \texttt{d148fd8};
+the options it was run with (\texttt{SPARSE\_FROM}, \texttt{INTERLEAVE\_FROM}) first appear in
+commit \texttt{4951476}, whose \texttt{code/maxchain.cpp} (sha256 \texttt{38c5246c\ldots}) is
+unchanged since, so that is presumably the source, but this is not documented.
 
-The next corollary is conditional: at $n=29$ it rests on $f(29)=17$, established by the unrefereed
+The next corollary is conditional: at $n=29$ it rests on $f(29)=17$, computed by the unrefereed
 computations of Turcotte~\cite{Tu26c} and claim 757-14 of the Open Problems Lab~\cite{OPL26b}.
 
 \begin{corollary}[conditional on $f(29)=17$~\cite{Tu26c,OPL26b}; Turcotte~\cite{Tu26,Tu27}; with Gill~\cite{Gi26}]\label{cor:29}
@@ -427,8 +453,9 @@ $8$ hours on rented $64$- and $78$-thread machines.
 For the upper bound, $A_{14}\cup(1{,}000{,}000{,}000+7919\,B)$, with $A_{14}$ the type-$1$ set of
 Table~\ref{tab:n14} and $B=A_{14}\setminus\{454,500,526\}$ ($h(B)=7$), is a $25$-point
 $(4,5)$-set with $h=15$, checked directly on all $4$-subsets and by an exact search for the
-largest Sidon subset (the separated-union template is the one of Turcotte's $27$-point
-witness~\cite{Tu27}). Hence $f(25)=15$.
+largest Sidon subset (the construction, with the same constants $10^9$ and $7919$, is that of
+Turcotte's L023, Theorem~4~\cite{Tu26c}, which also notes that $f(25)\le f(14)+f(11)=15$ follows from
+the subadditivity of $f$~\cite{MT26}). Hence $f(25)=15$.
 
 \emph{Comparison with L023.} Turcotte's certificate L023~\cite{Tu26c} lists the six classes
 $X_0,\dots,X_5$ of his top cell $(25,23,11)$ with $\Delta\le 4$. With separate code
@@ -624,7 +651,11 @@ hypergraphs survive.
 
 \subsection*{Computation and reproducibility}
 Code, level data and controls: \url{https://github.com/fortunto2/erdos-757-sidon45},
-archived at \href{https://doi.org/10.5281/zenodo.23494596}{doi:10.5281/zenodo.23494596}. The max-closure outputs and the generator-versus-chain control of this version are on the
+archived at \href{https://doi.org/10.5281/zenodo.23494596}{doi:10.5281/zenodo.23494596}. The
+earlier preprint record doi:10.5281/zenodo.24822088 (version~3, 5 December 2026, record
+24867307) does not match this text: it presents $f(25)=15$ and $f(29)=17$ as new results, $n=29$
+as proved and the $30$-point statement as unconditional, all superseded here; a corrected version
+(version~4) with this text will be deposited there. The max-closure outputs and the generator-versus-chain control of this version are on the
 repository's main branch and not yet in the archive. The title and abstract in the metadata of the
 archived release v1.5.0 predate the priority correction and present $f(25)$ and $f(29)$ as new
 and $n=29$ as proved; they are superseded by this paper and by the repository's current
@@ -642,7 +673,15 @@ parts and block size) of the two runs, which \texttt{n25.log}, \texttt{n25b.log}
 \texttt{r25.log} do not record (they are in the run notes, \texttt{results/n25/RESULTS.md}); the
 $n=27$ level hashes, of which only a prefix of the unfiltered level~$23$ was kept; the four minimum-degree-chain control families ($87{,}093$
 classes), recorded only as a table in \texttt{results/RESULTS.md} (October 2026) without raw output;
-and the wall times, which come from run notes. The $n=25$ builds of the working repository are in
+the $n=27$ catch-up run of the $47{,}807$ classes dropped at level $23$ (Table~\ref{tab:n27},
+second row, and its $651$~s), of which only \texttt{catchup-final.txt} is released; the
+\texttt{realise\_fast} verdicts at $n=27$ (on the $562$, the $137$ and the $10$ classes) and their
+timings ($1{,}046$~s, $499$~s), in the run notes only; and the wall times, which come from run
+notes. The rank test on the $137$ catch-up classes ($12{,}937$ exact checks) and on the $10$
+pre-filter classes ($5{,}472$), and the max-flow check of the $10$, were rerun on 6 December 2026
+(\texttt{results/n27/rt-catchup.txt}, \texttt{rt-prefilter.txt}, \texttt{dense-check-prefilter.txt});
+the type mapping of the nine realisable classes of the Henning--Yeo-free $n=14$ run is in
+\texttt{results/n14-hyfree-types.txt} (\texttt{code/hyfree14\_types.py}). The $n=25$ builds of the working repository are in
 \texttt{code/history/}, and the type matches of the two outside $14$-point sets are in
 \texttt{results/n14-controls-types.txt}.
 
@@ -662,7 +701,7 @@ and the wall times, which come from run notes. The $n=25$ builds of the working 
 \bibitem[OPL26]{OPL26} C.~Gilson (GitHub \texttt{kyleglsn22-spec}; name as listed in~\cite{Tao5b}), Lean~4 proofs for Erd\H{o}s problem \#757, repository \texttt{open-problems-lab}, commit 83a4440 (29 Nov 2026).
 \bibitem[OPL26b]{OPL26b} Open Problems Lab (GitHub \texttt{kyleglsn22-spec/open-problems-lab}), ledger \texttt{ledger/erdos-757.md}, claims 757-5 (Lean proof of $f(20)=12$ and $f(22)=13$; commit \texttt{8f8a0ff8}, 29 Nov 2026), 757-12 ($f(25)=15$, cell $(25,23,11)$ empty; commit \texttt{a9633e34}, 29 Nov 2026, 15:51 UTC; \texttt{ledger/audits.md}: pass, conditional on Turcotte's inequality, PR \#312, the ledger entry still reads ``pending''), 757-13 ($11\tau\le 3n+2m$ on its class for $n\le 28$; commit \texttt{7cd37ba9}, 29 Nov 2026, 21:11 UTC; audit pass, PR \#351) and 757-14 (the same for $n=29,30$, and Conjecture~A for every $(4,5)$-set with at most $30$ points; $f(29)$ not stated; commit \texttt{5a622e36}, 30 Nov 2026, 00:34 UTC; audit pass, PR \#835); not externally refereed.
 \bibitem[Ou2026]{Ou26} A.~Ouahchi, Sidon subsets of $(4,5)$-sets: the constant is at least $8/15$, preprint (1 Dec 2026), GitHub \texttt{aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound}, commit c820c67; Lean~4 proof in \texttt{aminouahchiao-lab/erdos757-eight-fifteenths}, commit c7e4f67 (both as listed in~\cite{Tao5b}), registered with Palomar as PALOMAR-2026-12-05-000021.
-\bibitem[S2026c]{S2026c} R.~Salavatov, 5b: credit Turcotte for $f(25)$, $f(29)$; independent verification of $f(27)=16$, pull request \#570 to \texttt{teorth/optimizationproblems} (opened 6 Dec 2026, open; commit \texttt{f7ec7f67} adds the Open Problems Lab), citing release v1.5.0 of \texttt{fortunto2/erdos-757-sidon45}.
+\bibitem[S2026c]{S2026c} R.~Salavatov, 5b: credit Turcotte for $f(25)$, $f(29)$; independent verification of $f(27)=16$, pull request \#570 to \texttt{teorth/optimizationproblems} (opened 6 Dec 2026, open, not merged; head commit \texttt{9e2cf08a}, 6 Dec 2026, 17:40 UTC, ``[S2026b] verifies f(25); n=29 only a partial check pending a clean rerun''; commit \texttt{f7ec7f67} adds the Open Problems Lab; read 6 Dec 2026), citing release v1.5.0 of \texttt{fortunto2/erdos-757-sidon45}.
 \bibitem[SK2026]{SK26} S.~Suresh Kannan (GitHub \texttt{JeetuSK0808}; name as listed in~\cite{Tao5b}), Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, repository \texttt{tao-constants-certificates}, commit afa2e10 (23 Oct 2026).
 \bibitem[Tao]{Tao5b} T.~Tao and contributors, Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 6 Dec 2026).
 \bibitem[Tu2026]{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, census L004 and certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).

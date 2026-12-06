@@ -2,13 +2,22 @@ You are a hostile referee for a computer-assisted combinatorics preprint. You ha
 it before and nobody will tell you what the answer should be. Do not edit any file except
 the report you are asked to write. Do not read `docs/reviews/paper-review-round1.md`,
 `docs/reviews/paper-review-round2.md`, `docs/reviews/paper-review-round3.md`,
-`docs/reviews/paper-review-round4.md`, `docs/reviews/paper-review-round5.md` or
-`docs/paper-polish-report.md` until your own pass is
-written down. This is round 6; rounds 1-5 each missed something the next round found (round 3: a
+`docs/reviews/paper-review-round4.md`, `docs/reviews/paper-review-round5.md`,
+`docs/reviews/paper-review-round6.md` or `docs/paper-polish-report.md` until your own pass is
+written down. This is round 7; rounds 1-6 each missed something the next round found (round 3: a
 third, earlier computation of f(25) and of the n = 29 case in a repository the paper already
 cited; round 4: that computation's data folder, behind a commit message saying "journal", and an
 unread block takeover in the n = 29 run; round 5: the release metadata (`CITATION.cff`, which feeds
-the Zenodo archive the paper cites) and the README still claimed what the paper had retracted).
+the Zenodo archive the paper cites) and the README still claimed what the paper had retracted;
+round 6: the outside records the paper points to (the text of teorth PR #570 and the live 5b page,
+the Zenodo preprint DOI in the README, the affiliation's home page) still carried the retracted
+n = 29 proof or an uncredited f(25)).
+For every DOI, PR or URL the paper or README cites, open its current text, and check that the
+paper's description of it matches that text (PR #570: read `gh pr view 570 --repo
+teorth/optimizationproblems` and `gh pr diff 570 ...`, the body as well as the diff; Zenodo:
+https://zenodo.org/records/24867307 and the concept 24822088). Records the author cannot change
+in this round (an archived Zenodo version, a merged page) must be disclosed in the paper as not
+matching it, not silently cited.
 Grep every file the paper or the archive ships (README.md, CITATION.cff, every
 `results/*/RESULTS.md`, `code/history/README.md`) for each retracted claim, not only `main.tex`.
 Corollary 6 is now stated as conditional on f(29) = 17: check that every sentence that concludes
@@ -61,14 +70,17 @@ Check, in this order:
    `maxchain 20 18 18 9 4`, `maxchain 22 20 20 10 4` against the headers of
    `results/n18-23/n20-maxchain-log.txt`, `n22-maxchain-log.txt`.
    `cd code && uv run --with networkx python controls14_types.py ../paper/main.tex` (n = 14 type
-   matches, seconds) against `results/n14-controls-types.txt`. `code/history/` holds the n = 25
+   matches, seconds) against `results/n14-controls-types.txt`;
+   `uv run --with networkx python code/hyfree14_types.py results/n14-hyfree-final.txt results/n14-hyfree-rt.txt paper/main.tex`
+   against `results/n14-hyfree-types.txt`; `code/n23/rt.cpp` on `results/n27/catchup-final.txt` and
+   `indep27-prefilter.txt` (under a second each) against `results/n27/rt-catchup.txt`, `rt-prefilter.txt`. `code/history/` holds the n = 25
    builds: check its claim that the extension step differs only by the first-pair split.
 
-Output: write `docs/reviews/paper-review-round6.md`. One line per finding:
+Output: write `docs/reviews/paper-review-round7.md`. One line per finding:
 `SEVERITY | page or main.tex line | what is wrong | exact fix`, where SEVERITY is BLOCKER (wrong
 or unsupported mathematical claim, number or credit), SHOULD (misleading, missing scope or
 caveat) or NIT (style). End with the count per severity and PASS (zero BLOCKER) or FAIL. Then,
 separately, the single strongest argument that f(25)=15 (Theorem 3) or f(27)=16 (Theorem 5) is
-false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-5 and the polish
-report, a section "Do the round-5 fixes hold?" (held / partly held / failed, each with the line
+false or unproven by this paper, or that Corollary 6 is unsupported, in at most 150 words. Finally, after reading rounds 1-6 and the polish
+report, a section "Do the round-6 fixes hold?" (held / partly held / failed, each with the line
 you checked).
