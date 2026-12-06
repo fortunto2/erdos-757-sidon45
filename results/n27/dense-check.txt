@@ -1,0 +1,6 @@
+# code/dense_check.py (networkx max-closure; independent of rt.cpp, realise_fast.py and maxchain), 6 Dec 2026
+# known answer first: Fano 0, Fano minus a line -1, Pasch -2, single edge -2 (max e(S)-|S|)
+# a value >= -1 means a set S spanning more than |S|-2 edges: fact (i) (Ma-Tang L2.4) fails, no linear algebra
+results/n27/final.txt:
+classes 562, with some S (|S|>=3) spanning >= |S|-1 edges: 562, without: 0
+max e(S)-|S| histogram: -1: 132, 0: 430

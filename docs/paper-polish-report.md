@@ -136,3 +136,41 @@ Rejected: none (no external findings to reject yet).
   quoted in EA280. The full text was not read in this pass (Turcotte's repo notes it was not
   obtainable for them either).
 - The PDF shows the author's business email (as in earlier versions).
+
+## Round 1 fixes (6 Dec 2026)
+
+Review: `docs/reviews/paper-review-round1.md` (BLOCKER 2, SHOULD 13, NIT 6). All addressed; none
+rejected. New data: four files, all cheap reruns on this Mac (longest 9 min of CPU).
+
+| Finding | Fixed how |
+|---|---|
+| BLOCKER, "shape table first posted by EVO-harishsg" | "first" dropped. The table is now said to be immediate from Ma–Tang Thm 5.3, Turcotte's L008–L011 (17 Oct) are named as excluding exactly n = 16, 18, 20, 22, and EA280 is "also posted independently". |
+| BLOCKER, 332,157 control without a file | Rerun: `results/maxchain-vs-brute.txt`, six families (10,8,4) … (13,11,5) with the trivial cap, 2,474,852 generator classes, missing 0. The old number turned out to be the (13,11,τ≥5) family alone (332,157 again today). Paper gives the total and the file; it also says the generator shares the canonical form and filter primitives with the chain. |
+| SHOULD, Henning–Yeo statement | Stated as [HY21, Thm 7] via [MT26, Thm 5.3], with hypotheses (linear, no F7 subhypergraph), the remark that it applies to every subhypergraph, and F7: 51 > 50. |
+| SHOULD, τ rule in §3.2 | Rewritten against the child's bound τN − (N − k), with the parent = bound − 1 case and the reason. Matches `extend_max`. |
+| SHOULD, Theorem 1 credits our dependencies to Turcotte | Dependency sentences moved out of the theorem into "Our proof of …; Turcotte's proof has its own dependencies". |
+| SHOULD, "independent referee runs" | "accepted by three AI-agent referee runs recorded in his ledger" (and "including full recomputations" for L016). |
+| SHOULD, Theorem 7 header | "Theorem 7 (first part: Turcotte [Tu26], L007)". |
+| SHOULD, census L004 caveat | Added "(census L004, checked there by sampling and consistency checks, not by a second enumeration)" and "Theorem 7 itself rests on our enumeration, not on that census". |
+| SHOULD, f(26) = 15 not in the cited certificates | Sentence deleted; the 25-point witness proves f(25) ≤ 15. |
+| SHOULD, n = 29 provenance (two binaries) | Added: which build wrote which levels (maxchain7: levels 1–26 and level-27 blocks ≠ 0; maxchain8: the rest), maxchain8's source = `code/maxchain.cpp` at d148fd8 (sha256 a0f62188…), maxchain7's source not kept, no binary hashed; 747b0db → d148fd8 touches only `main()`; block counts 1,000 and 2 × 1,000; merges abort on a missing block. Not claimed: identity of maxchain7 with any released source (no file). |
+| SHOULD, 172 dense classes at n = 29 | `code/dense_check.py` now prints the max e(S) − \|S\| histogram (known answers: Fano 0, Fano−line −1, Pasch −2, edge −2). `results/n29/dense-check.txt`: 172 of 172 at 0. Paper says so, and §4/§5 now say the only link not checked by two codes for n = 29 is levels 1–28. Same for n = 27 (`results/n27/dense-check.txt`: 430 at 0, 132 at −1), added to the n = 27 paragraph. |
+| SHOULD, n = 25 first-run hashes | Not recoverable (first run's level files gone; no hashes in the repo or the session index). Weakened: the two runs' logs agree on class counts and (m,τ) histograms at every level (diffed today), released hashes are the second run's, the first run's files were not kept. "byte-identical" removed from §4 and §5. |
+| SHOULD, indep.cpp implements the same chain | Said in Controls and in §5: it checks the implementation, not the argument of §3.2. |
+| SHOULD, n = 16 five extra classes | `results/n18-23/n16-dense-check.txt`: five classes at 0, the two min-chain ones at −1 (Fano minus a line). Paper: all seven excluded by (i) alone. |
+| SHOULD, Erdős–Sós vs GL95 | erdosproblems.com/757 re-read with a browser user agent (200): "Erdős and Sós proved that c ≥ 1/2". Kept, with "[Tao] attributes a 2-colourability proof of this bound to [GL95]". |
+| NIT, n = 18 log is the HY-free run | Rewritten: HY-free run (m ≤ 16, cap 9) has 41, 280, 250, 80, 3; capped run returns the same three. |
+| NIT, Turcotte's inequality n ≤ 26 | "n ≤ 27 [Tu26, Tu27]". |
+| NIT, other-middle forms in §3.3 | Added: they differ from x_a + x_c − 2x_b ∈ W by 3(x_b − x_a) or 3(x_b − x_c), so no separate test. (The review wrote "multiple of x_a − x_b" for both; the c-middle case is x_b − x_c.) |
+| NIT, "J. SK" | "S. Suresh Kannan", as printed on the 5b page. |
+| NIT, [Tu2026] scope | "census L004 and certificates L007–L014"; the README is no longer cited (f(26) sentence gone). |
+| NIT, number-trace labels | Table 3 = n = 29, Table 4 = n = 27, Theorem 7 = n = 14; the 10⁹ rendering noted. |
+
+Also: the reproducibility paragraph now says the new control files are on `main`, not yet in the
+Zenodo archive. Build: tectonic, zero warnings (an overfull line in the n = 18 paragraph and one in
+the reproducibility paragraph were fixed on the way).
+
+Still open (not from this review): the Henning–Yeo full text was not read here (statement taken
+from Ma–Tang Thm 5.3, as the paper now says); levels 1–28 at n = 29 have one implementation.
+
+Round 2: `claude -p --model opus "$(cat docs/reviews/paper-review-brief.md)"` from the repo root writes `docs/reviews/paper-review-round2.md`.

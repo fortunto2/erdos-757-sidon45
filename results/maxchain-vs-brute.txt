@@ -1,0 +1,16 @@
+# Completeness control for the maximum-degree chain, rerun 6 Dec 2026 on an Apple M5 (review round 1, BLOCKER 2).
+# brute: code/brute.cpp (all linear F7-free 3-graphs on k fixed vertices, edge by edge, with an injective
+#   middle assignment and every vertex subset S spanning <= |S|-2 edges; keeps tau >= TAU at m = M).
+# chain: code/maxchain.cpp (current main), `maxchain k M M TAU DCAP out 8`, DCAP = trivial cap floor((k-1)/2)
+#   (6 for k = 13), no Henning-Yeo input. Every brute class must be in the chain's final level.
+# Build: c++ -O3 -mcpu=native -std=c++20 -DWORDSIZE=64 -I/opt/homebrew/include -Icode -o X code/X.cpp -L/opt/homebrew/lib -lnautyL1
+# (k, M, TAU) | DCAP | brute targets | chain final classes | missing | brute wall
+(10, 8, 4)  | 4 | 73        | 77        | 0 | 0.02 s
+(11, 9, 4)  | 5 | 3,250     | 3,507     | 0 | 0.31 s
+(12, 10, 4) | 5 | 83,549    | 94,320    | 0 | 10.6 s
+(12, 10, 5) | 5 | 221       | 228       | 0 | 11.1 s
+(13, 11, 4) | 6 | 2,055,602 | 2,442,140 | 0 | 552 s
+(13, 11, 5) | 6 | 332,157   | 358,805   | 0 | 537 s
+total brute targets: 2,474,852, missing 0
+# The chain levels are supersets: they enforce e(S) <= |S|-2 only along one deletion order.
+# The (13,11,5) count equals the 332,157 recorded in docs/reviews/maxchain-review.md N2 for the earlier run.
