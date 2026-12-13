@@ -1,0 +1,44 @@
+[PASS] C11 80-bit exact fixed-point self-checks (ZERO floats, ln 2 in [0.693147180559945309, 0.693147180559945310])
+Parsed cert_17a_asym.json (21660295 bytes) in 48 ms
+[PASS] Baseline F_{0.03} global strict concavity F'' < 0 and F'(1) > 0 verified!
+
+--- C11 Literature Calibration & Refutations ---
+  [PASS] [GNNW2024] v2 baseline calibrated: exp(F_0.03(1)) in [3.7992027396, 3.7992027397]
+  [PASS] [WMR2026] (0.25, 0.9988) refuted: Orient B margin [-0.03856610, -0.03856609] < 0 & violates Erdos(1947)
+  [PASS] [Gri26]/GNNW-v1 Lemma 14 refuted: Claim 1 [-0.038164, -0.038163] < 0, Claim 2 [-0.015673, -0.015672] < 0
+
+--- Verifying Track A (Smooth Theta(lambda)) ---
+  Stage 1: PASS (26213 cells, 1099 ms) | exp(F(1)) in [3.7713449866, 3.7713449867] | min_psi=[0.0000000033, 0.0000000034] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 2: PASS (12816 cells, 908 ms) | exp(F(1)) in [3.7604695161, 3.7604695162] | min_psi=[0.0000000084, 0.0000000085] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 3: PASS (17162 cells, 1152 ms) | exp(F(1)) in [3.7591797545, 3.7591797546] | min_psi=[0.0000000076, 0.0000000077] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 4: PASS (17777 cells, 1193 ms) | exp(F(1)) in [3.7589307333, 3.7589307334] | min_psi=[0.0000000081, 0.0000000082] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 5: PASS (27359 cells, 1795 ms) | exp(F(1)) in [3.7588650855, 3.7588650856] | min_psi=[0.0000000057, 0.0000000058] | min_reg=[0.0000000244, 0.0000000245]
+  ==> Track A (Smooth Theta(lambda)) CERTIFIED: C_17a <= 37589/10000 (< 3759/1000) [exp(F_S(1)) in [3.758865085526, 3.758865085527]] in 6147 ms
+
+--- Verifying Track B (Constant Theta = 3/4) ---
+  Stage 1: PASS (26656 cells, 970 ms) | exp(F(1)) in [3.7720983963, 3.7720983964] | min_psi=[0.0000000037, 0.0000000038] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 2: PASS (21511 cells, 1453 ms) | exp(F(1)) in [3.7617221156, 3.7617221157] | min_psi=[0.0000000053, 0.0000000054] | min_reg=[0.0000000201, 0.0000000202]
+  Stage 3: PASS (21424 cells, 1351 ms) | exp(F(1)) in [3.7606259490, 3.7606259491] | min_psi=[0.0000000034, 0.0000000035] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 4: PASS (21723 cells, 1355 ms) | exp(F(1)) in [3.7604006506, 3.7604006507] | min_psi=[0.0000000035, 0.0000000036] | min_reg=[0.0000000201, 0.0000000202]
+  Stage 5: PASS (19436 cells, 1280 ms) | exp(F(1)) in [3.7603785632, 3.7603785633] | min_psi=[0.0000000060, 0.0000000061] | min_reg=[0.0000000314, 0.0000000315]
+  ==> Track B (Constant Theta = 3/4) CERTIFIED: C_17a <= 37604/10000 (< 37605/10000) [exp(F_S(1)) in [3.760378563271, 3.760378563272]] in 6409 ms
+
+--- C11 Adversarial Tamper Suite (10 Tests) ---
+  [REJECTED OK] T01 Lowered bound 3758/1000
+  [REJECTED OK] T02 Alpha inflated (+0.005): two-sided convex tangent failed
+  [REJECTED OK] T03 Alpha deflated (-0.005): two-sided convex tangent failed
+  [REJECTED OK] T04 Beta violates 1+lb*beta>=0: beta guard failed
+  [REJECTED OK] T05 Duplicate mesh node: mesh non-increasing
+  [REJECTED OK] T06 Broken M seam: M continuity seam broken
+  [REJECTED OK] T07 Broken Theta seam: Theta continuity seam broken
+  [REJECTED OK] T08 Global concavity violation: body concavity failed
+  [REJECTED OK] T09 Tail gamma_Y inflated: tail sideA_sm <= 0
+  [REJECTED OK] T10 Corrupted Orient-B witness: two-sided convex tangent failed
+  ==> ALL 10 C11 TAMPER TESTS STRICTLY REJECTED!
+
+============================================================
+ALL C11 EXACT CHECKS PASSED IN 17497 ms (ZERO FLOATS, -Werror)!
+============================================================
+real 17.79
+user 16.81
+sys 0.13

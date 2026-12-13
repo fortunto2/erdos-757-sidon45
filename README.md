@@ -11,6 +11,11 @@ with 65 points in its first set below 4/7. The smallest known set below 4/7 has 
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
 doi:10.5281/zenodo.24651310).
 
+**New (v1.9, 2026-12-13): independent replay of R. Iqbal's 17a certificate (diagonal Ramsey, C_17 <= 3.7589*)**
+(commit a695c31 of abdulrahimiqbal/verified-world-records, Tao PR #749): checksums, our own recomputation of
+exp F(1), both of the author's exact verifiers (C and Python), Lean 4.32.1 + Mathlib build, standard axioms and
+`leanchecker`. The Lean part proves the reduction; the 3.7589 instance rests on the verifiers. See `replay/iqbal-17a/`.
+
 **New (v1.8, 2026-12-13): independent replay of A. Ouahchi's Lean proof of C_5b >= 8/15**
 (commit c7e4f67 of aminouahchiao-lab/erdos757-eight-fifteenths, Palomar PALOMAR-2026-12-05-000021): clean build,
 statement compared with Formal Conjectures, standard axioms, `leanchecker`, and the Rust type checker `nanoda_bin`

@@ -1,0 +1,52 @@
+[PASS] AST self-audit: ZERO float calls, ZERO float literals, ZERO math/numpy/scipy imports!
+[PASS] IBall 160-bit transcendental self-checks (ln 2 in [0.693147180559945309, 0.693147180559945310])
+Loaded cert_17a_asym.json (21660295 bytes, SHA-256: 3cae6180e1f5cd52ccd8b9c9ca6eae68251ae40f8369b1380a3a9f127aa22fa5)
+[PASS] Baseline F_{0.03} global strict concavity F'' < 0 and F'(1) > 0 verified!
+
+--- Literature Calibration & Exact Refutations ---
+  [PASS] [GNNW2024] v2 baseline calibrated: exp(F_0.03(1)) in [3.799202739615, 3.799202739616]
+  [PASS] [WMR2026] (0.25, 0.9988) refuted: passes Orient A, FAILS Orient B (u=0.01: [-0.03856610, -0.03856609] < 0) & violates Erdos(1947) unconditionally!
+  [PASS] [WMR2026] quintic exp(F_WMR(1)) in [3.69608391, 3.69608392] refuted at lam=1: sup_M psi_WMR(1, M) <= [-0.079317, -0.079316] < 0!
+  [PASS] [Gri26]/GNNW-v1 Lemma 14 refuted: Claim 1 margin [-0.038164, -0.038163] < 0, Claim 2 margin [-0.015673, -0.015672] < 0
+
+--- Verifying Track A (Smooth Theta(lambda)) ---
+  Stage 1: PASS (26213 cells, 179.87s) | exp(F(1)) in [3.7713449866, 3.7713449867] | min_psi=[0.0000000033, 0.0000000034] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 2: PASS (12816 cells, 185.22s) | exp(F(1)) in [3.7604695161, 3.7604695162] | min_psi=[0.0000000084, 0.0000000085] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 3: PASS (17162 cells, 179.23s) | exp(F(1)) in [3.7591797545, 3.7591797546] | min_psi=[0.0000000076, 0.0000000077] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 4: PASS (17777 cells, 158.73s) | exp(F(1)) in [3.7589307333, 3.7589307334] | min_psi=[0.0000000081, 0.0000000082] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 5: PASS (27359 cells, 265.00s) | exp(F(1)) in [3.7588650855, 3.7588650856] | min_psi=[0.0000000057, 0.0000000058] | min_reg=[0.0000000244, 0.0000000245]
+  ==> Track A (Smooth Theta(lambda)) CERTIFIED: C_17a <= 37589/10000 (< 3759/1000) [exp(F_S(1)) in [3.758865085526, 3.758865085527]] in 968.04s
+
+--- Verifying Track B (Constant Theta = 3/4) ---
+  Stage 1: PASS (26656 cells, 954.86s) | exp(F(1)) in [3.7720983963, 3.7720983964] | min_psi=[0.0000000037, 0.0000000038] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 2: PASS (21511 cells, 3461.61s) | exp(F(1)) in [3.7617221156, 3.7617221157] | min_psi=[0.0000000053, 0.0000000054] | min_reg=[0.0000000201, 0.0000000202]
+  Stage 3: PASS (21424 cells, 29.07s) | exp(F(1)) in [3.7606259490, 3.7606259491] | min_psi=[0.0000000034, 0.0000000035] | min_reg=[0.0000000200, 0.0000000201]
+  Stage 4: PASS (21723 cells, 29.34s) | exp(F(1)) in [3.7604006506, 3.7604006507] | min_psi=[0.0000000035, 0.0000000036] | min_reg=[0.0000000201, 0.0000000202]
+  Stage 5: PASS (19436 cells, 28.37s) | exp(F(1)) in [3.7603785632, 3.7603785633] | min_psi=[0.0000000060, 0.0000000061] | min_reg=[0.0000000314, 0.0000000315]
+  ==> Track B (Constant Theta = 3/4) CERTIFIED: C_17a <= 9401/2500 (< 7521/2000) [exp(F_S(1)) in [3.760378563271, 3.760378563272]] in 4503.25s
+
+--- Adversarial Tamper / Negative-Control Suite (14 Tests) ---
+  [REJECTED OK] T01 Lowered claimed bound (3758/1000): exp(F5(1)) exceeds tampered bound 3758/1000
+  [REJECTED OK] T02 One-sided WMR2026 pair (0.25, 0.9988) rejected by AND: Convex tangent check (m=0.01) failed: lb=[-2.993125324579, -2.993125324578]
+  [REJECTED OK] T03 Single cell alpha inflated (+0.005 -> region violation): Convex tangent check (m=0.426750797509) failed: lb=[-0.004999319946, -0.004999319945]
+  [REJECTED OK] T04 Single cell alpha deflated (-0.005 -> Psi <= 0): Convex tangent check (m=0.426750797509) failed: lb=[-0.000731811972, -0.000731811971]
+  [REJECTED OK] T05 Single cell beta violates 1 + lb*beta >= 0 guard: Stage 1 cell 26212: beta guard failed (beta=-10001/10000, 1+lb*beta=-1/10000)
+  [REJECTED OK] T06 Single cell positive beta > 0 rejected: Stage 1 cell 10: beta guard failed (beta=1/10000, 1+lb*beta=100000001741781/10000000000000
+  [REJECTED OK] T07 Duplicate/non-increasing mesh node rejected: Stage 1: mesh not strictly increasing at 49
+  [REJECTED OK] T08 Mesh failing to reach lambda=1 rejected: Stage 1: mesh endpoints [1/10000, 999999/1000000] != [1/10000, 1]
+  [REJECTED OK] T09 Broken M continuity seam at lam0 rejected: Stage 1: M continuity seam broken at lam0: 744793/5000000000 != 739793/5000000000
+  [REJECTED OK] T10 Broken Theta continuity seam at lam0 rejected: Stage 1: Theta continuity seam broken at lam0: 903977/1000000 != 903967/1000000
+  [REJECTED OK] T11 Global concavity violation (p_2 += 2) rejected: Stage concavity failed at depth 12: F'' hi = [3.616762244233, 3.635132632742]
+  [REJECTED OK] T12 Tail gamma_Y inflated (sideA_sm < 0) rejected: Stage 1: tail sideA_sm <= 0: [-1.595374536001, -1.595374536000]
+  [REJECTED OK] T13 Tail gamma_Y shrunk (K_tail < 0) rejected: Stage 1: tail K_tail <= 0: [-0.625510110784, -0.625510110783]
+  [REJECTED OK] T14 Corrupted Orientation-B witness mB2 rejected: Convex tangent check (m=0.01) failed: lb=[-2.912301944669, -2.912301944668]
+  ==> ALL 14 ADVERSARIAL TAMPER TESTS STRICTLY REJECTED!
+
+============================================================
+ALL CHECKS PASSED IN 5604.36s (ZERO FLOATS, PURE STDLIB)!
+  Track A (Smooth Theta): C_17a <= 37589/10000 (exp(F_5(1)) in [3.758865085526, 3.758865085527])
+  Track B (Theta = 3/4):  C_17a <= 37604/10000 (exp(F_5(1)) in [3.760378563271, 3.760378563272])
+============================================================
+real 1151.85
+user 698.85
+sys 14.73

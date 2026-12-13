@@ -1,0 +1,53 @@
+== replay of abdulrahimiqbal/verified-world-records @ a695c319b510efe2c93ae01a31a8d2c41b2223ea (steps run separately on 2026-12-13, assembled here)
+== 1. bundle checksums
+PROOF.md: OK
+README.md: OK
+RamseyAsymCore.lean: OK
+cert_17a_asym.json: OK
+paper.tex: OK
+ramsey_lean_mathlib/AxiomAudit.lean: OK
+ramsey_lean_mathlib/README.md: OK
+ramsey_lean_mathlib/RamseyLean/AsymBook.lean: OK
+ramsey_lean_mathlib/RamseyLean/AsymCertBridge.lean: OK
+ramsey_lean_mathlib/RamseyLean/AsymDescent.lean: OK
+ramsey_lean_mathlib/modal_build_transcript.txt: OK
+verify_17a_exact.c: OK
+verify_17a_exact.py: OK
+== 2. our endpoint check
+track_A_varying_theta stage 1: exp(F(1)) = 3.771344986625322  cert says 3.771344986625  agree
+track_A_varying_theta stage 2: exp(F(1)) = 3.760469516134522  cert says 3.760469516134  agree
+track_A_varying_theta stage 3: exp(F(1)) = 3.759179754512896  cert says 3.759179754511  agree
+track_A_varying_theta stage 4: exp(F(1)) = 3.758930733382158  cert says 3.758930733384  agree
+track_A_varying_theta stage 5: exp(F(1)) = 3.758865085526685  cert says 3.758865085526  agree
+track_A_varying_theta: final exp(F(1)) = 3.758865085526685 < 37589/10000 = 3.7589
+track_B_const_theta_3_4 stage 1: exp(F(1)) = 3.772098396357755  cert says 3.772098396359  agree
+track_B_const_theta_3_4 stage 2: exp(F(1)) = 3.761722115625326  cert says 3.761722115623  agree
+track_B_const_theta_3_4 stage 3: exp(F(1)) = 3.760625949094156  cert says 3.760625949096  agree
+track_B_const_theta_3_4 stage 4: exp(F(1)) = 3.760400650617910  cert says 3.760400650618  agree
+track_B_const_theta_3_4 stage 5: exp(F(1)) = 3.760378563271497  cert says 3.760378563275  agree
+track_B_const_theta_3_4: final exp(F(1)) = 3.760378563271497 < 9401/2500 = 3.7604
+ENDPOINT CHECK: PASS
+== 3. author's C11 verifier
+  ==> Track A (Smooth Theta(lambda)) CERTIFIED: C_17a <= 37589/10000 (< 3759/1000) [exp(F_S(1)) in [3.758865085526, 3.758865085527]] in 6147 ms
+  ==> Track B (Constant Theta = 3/4) CERTIFIED: C_17a <= 37604/10000 (< 37605/10000) [exp(F_S(1)) in [3.760378563271, 3.760378563272]] in 6409 ms
+  ==> ALL 10 C11 TAMPER TESTS STRICTLY REJECTED!
+ALL C11 EXACT CHECKS PASSED IN 17497 ms (ZERO FLOATS, -Werror)!
+time: real 17.79 s
+== 4. author's Python verifier
+
+============================================================
+ALL CHECKS PASSED IN 5604.36s (ZERO FLOATS, PURE STDLIB)!
+  Track A (Smooth Theta): C_17a <= 37589/10000 (exp(F_5(1)) in [3.758865085526, 3.758865085527])
+  Track B (Theta = 3/4):  C_17a <= 37604/10000 (exp(F_5(1)) in [3.760378563271, 3.760378563272])
+============================================================
+real 1151.85
+user 698.85
+sys 14.73
+  (script wall clock 5604 s includes power-gate throttling and Mac sleep; /usr/bin/time real 1151.85 s, user 698.85 s)
+== 5. Lean 4.32.1 + Mathlib v4.32.1 on snorin239/RamseyLean @ 90e87da214701dd6eb3d56a2c7121839d8269d14
+Build completed successfully (3418 jobs).
+sorry warnings: 0
+axioms: 19 of 19 theorems use only propext, Classical.choice, Quot.sound
+leanchecker RamseyLean.AsymBook: OK (15 s)
+leanchecker RamseyLean.AsymDescent: OK (19 s)
+leanchecker RamseyLean.AsymCertBridge: OK (20 s)
