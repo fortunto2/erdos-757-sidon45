@@ -181,10 +181,11 @@ Data and checks: `results/n25/`.
 
 ## Paper and links
 
-- Write-up: `paper/main.pdf` (source `paper/main.tex`), archived as preprint version 5 (13 Dec 2026):
-  [doi:10.5281/zenodo.25139800](https://doi.org/10.5281/zenodo.25139800) (concept DOI 10.5281/zenodo.24822088).
-  v5 adds the current bounds (8/15 <= c <= 5/9; 7/13 announced by R. Iqbal, replayed in v1.7.0) to the abstract and
-  introduction; the results are those of v4 ([doi:10.5281/zenodo.24901878](https://doi.org/10.5281/zenodo.24901878)).
+- Write-up: `paper/main.pdf` (source `paper/main.tex`), archived as preprint version 6 (13 Dec 2026):
+  [doi:10.5281/zenodo.25139833](https://doi.org/10.5281/zenodo.25139833) (concept DOI 10.5281/zenodo.24822088).
+  v5/v6 add the current bounds (8/15 <= c <= 5/9; 7/13 announced by R. Iqbal, replayed in v1.7.0); v6 corrects v5's
+  sentence on Iqbal's proof, which covers 13 tau <= 3n+3m+c only on graphs with no 3-regular subgraph (J13 on the whole
+  class remains open). The results are those of v4 ([doi:10.5281/zenodo.24901878](https://doi.org/10.5281/zenodo.24901878)).
   Versions 1-3 predate the priority correction (they present f(25) = 15 and f(29) = 17 as new, n = 29 as proved and
   the 30-point statement as unconditional) and are superseded.
 - On Hexagon: [hexagon:2612.01492v1](https://hexagonmath.org/2612.01492v1) (text of Zenodo v4) and v2 (text of v5,
