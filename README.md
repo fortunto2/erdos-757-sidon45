@@ -188,8 +188,8 @@ Data and checks: `results/n25/`.
   class remains open). The results are those of v4 ([doi:10.5281/zenodo.24901878](https://doi.org/10.5281/zenodo.24901878)).
   Versions 1-3 predate the priority correction (they present f(25) = 15 and f(29) = 17 as new, n = 29 as proved and
   the 30-point statement as unconditional) and are superseded.
-- On Hexagon: [hexagon:2612.01492v1](https://hexagonmath.org/2612.01492v1) (text of Zenodo v4) and v2 (text of v5,
-  submitted 13 Dec 2026, in moderation).
+- On Hexagon: [hexagon:2612.01492v1](https://hexagonmath.org/2612.01492v1) (text of Zenodo v4). A v2 with the text of
+  Zenodo v6 will follow (a first v2 package carried v5's inaccurate sentence and was canceled in moderation).
 - Tao's page for the constant: https://teorth.github.io/optimizationproblems/constants/5b.html
 - Next step, in progress: [`j13/`](j13/README.md), conjecture J13 (13 tau <= 3n + 3m + c on linear F7-free
   3-graphs), which would give C_5b >= 7/13; 18 tight graphs with a verifier, announced non-existence results.
