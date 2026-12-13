@@ -11,6 +11,11 @@ with 65 points in its first set below 4/7. The smallest known set below 4/7 has 
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
 doi:10.5281/zenodo.24651310).
 
+**New (v1.8, 2026-12-13): independent replay of A. Ouahchi's Lean proof of C_5b >= 8/15**
+(commit c7e4f67 of aminouahchiao-lab/erdos757-eight-fifteenths, Palomar PALOMAR-2026-12-05-000021): clean build,
+statement compared with Formal Conjectures, standard axioms, `leanchecker`, and the Rust type checker `nanoda_bin`
+on the exported proof (16,853 declarations, 0 errors). See `replay/ouahchi-8-15/`.
+
 **New (v1.7, 2026-12-13): independent replay of R. Iqbal's Lean proof of C_5b >= 7/13**
 (commit 00d4e4a of abdulrahimiqbal/verified-world-records): clean build, statement compared with Formal
 Conjectures, standard axioms, `leanchecker` on all modules, the Rust type checker `nanoda_bin` on the exported

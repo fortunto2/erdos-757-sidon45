@@ -1,0 +1,57 @@
+== replay of https://github.com/aminouahchiao-lab/erdos757-eight-fifteenths @ c7e4f6785ac09c1636f9aaa63546f5990e16d8a7, 2026-12-13T02:45:06Z
+checked out c7e4f6785ac09c1636f9aaa63546f5990e16d8a7
+toolchain: leanprover/lean4:v4.37.0-rc2
+mathlib rev in manifest: 0c200c9b54fe785fbaeea52be8f47c60245788bc
+== 1. statement against Formal Conjectures @ f606af160664c5a10952e9a957b100a1cd45bbeb
+Challenge.lean: IsAdmissible body EQUAL to Formal Conjectures
+Challenge.lean: IsSidon body EQUAL to Formal Conjectures
+Solution.lean: IsAdmissible body EQUAL to Formal Conjectures
+Solution.lean: IsSidon body EQUAL to Formal Conjectures
+Solution.lean: statement `(8 / 15 : ℝ) ≤ sSup {c : ℝ | IsAdmissible c}` OK
+STATEMENT CHECK: PASS
+== 2. source scan (sorry, native_decide, axiom, eval/IO)
+(Challenge.lean has the one intended sorry: it is the statement file)
+== 3. lake build
+⚠ [18356/18361] Built Challenge (8.3s)
+warning: Challenge.lean:28:64: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: Challenge.lean:41:8: declaration uses `sorry`
+⚠ [18359/18361] Built Solution (28s)
+warning: Solution.lean:6538:20: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+instead of
+  ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+warning: Solution.lean:6568:22: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+instead of
+  ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+warning: Solution.lean:7097:64: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: Solution.lean:7690:8: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (18361 jobs).
+  (34 s)
+sorry warnings outside Challenge: 0
+== 4. axioms
+Erdos757EightFifteenths.eight_fifteenths_le_sSup : 8 / 15 ≤ sSup {c | Erdos757EightFifteenths.IsAdmissible c}
+'Erdos757EightFifteenths.eight_fifteenths_le_sSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E757.main_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+== 5. kernel replay (leanchecker)
+leanchecker Solution: OK
+== 6. independent kernel: nanoda_bin (Rust) on the export of the main theorem
+export:  96999669 bytes
+nanoda_bin: leanprover--lean4---v4.37.0-rc2/bin/nanoda_bin (nanoda_lib 0.4.31, shipped with the toolchain)
+Checked 16853 declarations with no typechecker errors, 1 pretty printer errors: [  (4 s; the pretty-printer note is about printing axioms, not checking)
+== done 2026-12-13T02:46:46Z
