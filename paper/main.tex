@@ -25,7 +25,9 @@ an independent computer-assisted verification\\ for $n\le 27$ and a partial chec
 A finite set $A\subset\mathbb{R}$ is a $(4,5)$-set if every four of its points
 determine at least five distinct differences. Erd\H{o}s asked for the largest $c$ such
 that every $(4,5)$-set $A$ contains a Sidon subset of size $c|A|$. Ma and Tang showed
-$9/17\le c\le 4/7$, the upper bound coming from a $14$-point set. We study the
+$9/17\le c\le 4/7$, the upper bound coming from a $14$-point set; the bounds now
+stand at $8/15\le c\le 5/9$, both checked in Lean, and a Lean proof of $c\ge 7/13$ has
+been announced (not refereed; we replayed it independently). We study the
 smallest sets. By the Henning--Yeo transversal bound, within $n\le 24$ points the only
 shapes that could go below $4/7$ are $(n,h)=(16,9)$, $(18,10)$, $(20,11)$, $(22,12)$ and
 $(23,13)$, where $h$ is the largest Sidon subset. All five were first ruled out by
@@ -70,7 +72,11 @@ self-similar construction~\cite{EPAD} has $11+9K$ points and $h=7+5K$, so $c\le 
 first set below $4/7$ ($K=6$) has $65$ points and $h=37$. The bound $5/9$ and a
 reweighted Henning--Yeo lower bound $c\ge 9001/17000$ have been checked in Lean~4~\cite{OPL26};
 both are recorded on the page for $C_{5b}$ in the crowdsourced repository of optimisation
-constants~\cite{Tao5b}. That page also lists exact values of $f(n)$ for $6\le n\le 15$ and for
+constants~\cite{Tao5b}. Ouahchi~\cite{Ou26} proved $c\ge 8/15$, also in Lean~4, and on
+11 December 2026 Iqbal~\cite{Iqb26} announced $c\ge 7/13$ with a Lean~4 proof of the
+transversal inequality $13\tau\le 3n+3m+c$ that we had stated as a conjecture on 7 December
+\cite{S2026d}; we replayed his Lean build and his finite check independently~\cite{S2026e}.
+Neither is refereed. That page also lists exact values of $f(n)$ for $6\le n\le 15$ and for
 $n=17,19,21$, where an explicit set meets the Henning--Yeo lower bound~\cite{SK26} (also recorded
 later in Turcotte's ledger, entries K66 and K70, 27 October), credits the
 exclusions for $n\le 24$ first to Turcotte, and records $f(25)=15$ and $f(29)=17$. That entry
@@ -736,8 +742,11 @@ the type mapping of the nine realisable classes of the Henning--Yeo-free $n=14$ 
 \bibitem[MT2026]{MT26} J.~Ma and Q.~Tang, Largest Sidon subsets in weak Sidon sets, arXiv:2602.23282v2 (2026).
 \bibitem[OPL26]{OPL26} C.~Gilson (GitHub \texttt{kyleglsn22-spec}; name as listed in~\cite{Tao5b}), Lean~4 proofs for Erd\H{o}s problem \#757, repository \texttt{open-problems-lab}, commit 83a4440 (29 Nov 2026).
 \bibitem[OPL26b]{OPL26b} Open Problems Lab (GitHub \texttt{kyleglsn22-spec/open-problems-lab}), ledger \texttt{ledger/erdos-757.md}, claims 757-5 (Lean proof of $f(20)=12$ and $f(22)=13$; commit \texttt{8f8a0ff8}, 29 Nov 2026), 757-12 ($f(25)=15$, cell $(25,23,11)$ empty; commit \texttt{a9633e34}, 29 Nov 2026, 15:51 UTC; \texttt{ledger/audits.md}: pass, conditional on Turcotte's inequality, PR \#312, the ledger entry still reads ``pending''), 757-13 ($11\tau\le 3n+2m$ on its class for $n\le 28$; commit \texttt{7cd37ba9}, 29 Nov 2026, 21:11 UTC; audit pass, PR \#351) and 757-14 (the same for $n=29,30$, and Conjecture~A for every $(4,5)$-set with at most $30$ points; $f(29)$ not stated; commit \texttt{5a622e36}, 30 Nov 2026, 00:34 UTC; audit pass, PR \#835: $13$ of $15$ cells rerun, top cells $(29,27,13,3)$ and $(30,26,13,3)$ accepted from the committed trace), and notes 757-15 (\nolinkurl{explorer/erdos757/tight/TIGHT.md}: the $699$ classes of $(23,21,10)$ all non-realisable; commit \texttt{25c9bc81}, 30 Nov 2026, 04:09 UTC; audit pass, PR \#1363); not externally refereed.
+\bibitem[Iq2026]{Iqb26} R.~Iqbal, Sidon subsets of $(4,5)$-sets: the constant is at least $7/13$, preprint and Lean~4 formalization (11 Dec 2026), GitHub \texttt{abdulrahimiqbal/verified-world-records}, commit \texttt{00d4e4a}.
 \bibitem[Ou2026]{Ou26} A.~Ouahchi, Sidon subsets of $(4,5)$-sets: the constant is at least $8/15$, preprint (1 Dec 2026), GitHub \texttt{aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound}, commit c820c67; Lean~4 proof in \texttt{aminouahchiao-lab/erdos757-eight-fifteenths}, commit c7e4f67 (both as listed in~\cite{Tao5b}), registered with Palomar as PALOMAR-2026-12-05-000021.
 \bibitem[S2026c]{S2026c} R.~Salavatov, 5b: credit Turcotte for $f(25)$, $f(29)$; independent verification of $f(27)=16$ (comment only), pull request \#570 to \texttt{teorth/optimizationproblems} (opened 6 Dec 2026, open, not merged; head commit \texttt{9e2cf08a}, 6 Dec 2026, 17:40 UTC, ``[S2026b] verifies f(25); n=29 only a partial check pending a clean rerun''; commit \texttt{f7ec7f67} adds the Open Problems Lab; read 6 Dec 2026), citing release v1.5.0 of \texttt{fortunto2/erdos-757-sidon45}.
+\bibitem[S2026d]{S2026d} R.~Salavatov, Erd\H{o}s \#757: conjecture $13\tau\le 3n+3m+c$ and tight graphs, release v1.6.0 (7 Dec 2026), \url{https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.6.0}.
+\bibitem[S2026e]{S2026e} R.~Salavatov, independent replay of~\cite{Iqb26}, release v1.7.0 (13 Dec 2026), \url{https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.7.0}; Tao repository pull request \#755.
 \bibitem[SK2026]{SK26} S.~Suresh Kannan (GitHub \texttt{JeetuSK0808}; name as listed in~\cite{Tao5b}), Exact small values for Erd\H{o}s problem \#757: Sidon subsets of $(4,5)$-sets, data and checker, repository \texttt{tao-constants-certificates}, commit afa2e10 (23 Oct 2026).
 \bibitem[Tao]{Tao5b} T.~Tao and contributors, Optimization constants in mathematics, constant $C_{5b}$, \url{https://teorth.github.io/optimizationproblems/constants/5b.html} (accessed 6 Dec 2026).
 \bibitem[Tu2026]{Tu26} H.~Turcotte, Erd\H{o}s \#757: autonomous research repository, census L004 and certificates L007--L014, GitHub \texttt{hturcotte1/Erdos-757}, commit 979a093 (20 Oct 2026).
