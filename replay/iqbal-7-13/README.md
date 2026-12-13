@@ -20,8 +20,9 @@ None of the proof is ours; this folder only re-runs and re-checks it with separa
 | the author's `verify_typeIII.py` | PASS: 816 = 720 + 96, 4 orbits, 4 x 420 = 1,680 triples covered |
 
 The replay confirms that the Lean development builds and type-checks as stated. It does not referee
-the informal paper. Lean checks the proof against the statement in `Challenge.lean`; that statement
-was compared with Formal Conjectures by text, as listed above.
+the informal paper. The theorem in `Solution.lean` is stated with the definitions of
+`E757SevenThirteenths/Bridge.lean`, not of `Challenge.lean` (the two files define the same names and
+cannot be imported together), so both copies were compared with Formal Conjectures by text, as above.
 
 ## Files
 
