@@ -1,0 +1,4 @@
+import Solution
+#check @Erdos757SevenThirteenths.seven_thirteenths_le_sSup
+#print axioms Erdos757SevenThirteenths.seven_thirteenths_le_sSup
+#print axioms E757SevenThirteenths.main_ineq

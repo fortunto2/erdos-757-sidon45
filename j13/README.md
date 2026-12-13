@@ -4,6 +4,12 @@ Status (8 Dec 2026): **open conjecture with partial computational evidence. No b
 This is a dated announcement of work in progress. The checks were done by computer and refereed by AI
 agents, not by a human or a proof assistant.
 
+**Update (13 Dec 2026).** R. Iqbal proves this inequality on the subclass of hypergraphs with no
+nonempty 3-regular subhypergraph, which contains every progression hypergraph of a (4,5)-set, and so
+C_5b >= 7/13, in Lean (github.com/abdulrahimiqbal/verified-world-records, commit 00d4e4a; on Tao's 5b
+page as [Iqb2026n], 11 Dec 2026). Our independent replay of that proof is in `../replay/iqbal-7-13/`.
+J13 on the whole class (without the 3-regular condition) is still open here.
+
 ## Statement
 
 Let H be a 3-uniform hypergraph that is linear (two edges share at most one vertex) and F7-free

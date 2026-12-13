@@ -11,6 +11,11 @@ with 65 points in its first set below 4/7. The smallest known set below 4/7 has 
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
 doi:10.5281/zenodo.24651310).
 
+**New (v1.7, 2026-12-13): independent replay of R. Iqbal's Lean proof of C_5b >= 7/13**
+(commit 00d4e4a of abdulrahimiqbal/verified-world-records): clean build, statement compared with Formal
+Conjectures, standard axioms, `leanchecker` on all modules, the Rust type checker `nanoda_bin` on the exported
+proof (15,393 declarations, 0 errors), and the author's `verify_typeIII.py`. See `replay/iqbal-7-13/`.
+
 **New (v1.5, 2026-12-06): our own run of f(27) = 16.** f(27) = 16 was first obtained by H. Turcotte
 (certificate L016); this is an independent verification by a different method. The max-degree
 chain `maxchain 27 23 25 12 6`, run without the max-flow sparse-subset filter on levels 23–27, leaves 562

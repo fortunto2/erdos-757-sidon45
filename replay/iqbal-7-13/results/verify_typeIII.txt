@@ -1,0 +1,9 @@
+Total Type-III candidates: 816
+  tau <= 3 (eliminated immediately): 720
+  tau = 4:                           96
+Canonical orbits under base automorphisms: 4
+  Rep 0: 33 4-transversals cover all 420 disjoint-pair triples OK
+  Rep 1: 33 4-transversals cover all 420 disjoint-pair triples OK
+  Rep 2: 32 4-transversals cover all 420 disjoint-pair triples OK
+  Rep 3: 32 4-transversals cover all 420 disjoint-pair triples OK
+ALL TYPE-III CHECKS PASSED (816 = 720 + 96, 4 orbits, 4x420 = 1680 triples covered).
