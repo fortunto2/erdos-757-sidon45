@@ -1,0 +1,36 @@
+# Erdős Problem #757 — Sidon subsets of (4,5)-sets (erdos-757-sidon45)
+
+> This project independently verifies that no (4,5)-set with at most 27 points has Sidon ratio below 4/7. In a (4,5)-set every 4 points determine at least 5 distinct differences. The ratio is the size h of the largest Sidon subset divided by the number of points n.
+
+Index of all results: https://github.com/fortunto2/discovery-lab-results
+
+## Small sets
+
+- [Results](https://github.com/fortunto2/erdos-757-sidon45/blob/main/README.md#results) — f(n) is the smallest possible h at size n. H. Turcotte first proved f(16) = 10, f(18) = 11, f(20) = 12, f(22) = 13 and f(23) = 14. Independent checks here confirm them.
+- [14-point classification](https://github.com/fortunto2/erdos-757-sidon45/blob/main/results/n14-types-vs-turcotte.txt) — When h = 8, there are exactly 12 three-term progressions and 9 possible hypergraph types. Turcotte recorded both findings first, the 9 types conditional on his census. This enumeration recovers all 9 independently.
+- [25 points](https://github.com/fortunto2/erdos-757-sidon45/tree/main/results/n25) — f(25) = 15. H. Turcotte found it first and Open Problems Lab also preceded this computation. None of the 4,568 final classes was realisable.
+- [27 points](https://github.com/fortunto2/erdos-757-sidon45/tree/main/results/n27) — f(27) = 16, first by Turcotte. Two checkers ruled out all 562 final classes in the unfiltered run.
+- [29 points](https://github.com/fortunto2/erdos-757-sidon45/tree/main/results/n29) — Partial check only. All 172 final classes failed, but the source for earlier levels was lost. The claim f(29) = 17 rests on unrefereed computations by Turcotte and Open Problems Lab.
+- [30 points](https://github.com/fortunto2/erdos-757-sidon45/blob/main/README.md) — K. Gill and K. Choi give examples below 4/7 with h = 17. Turcotte’s conclusion that 30 is the minimum depends on f(29) = 17.
+
+## Bounds and independent replays
+
+- [Sidon ratio bounds](https://github.com/fortunto2/erdos-757-sidon45/blob/main/README.md) — Ma–Tang proved 9/17 ≤ c ≤ 4/7. A self-similar family from erdosproblemaday.com gives c ≤ 5/9. The [v6 paper notes](https://github.com/fortunto2/erdos-757-sidon45/blob/main/README.md#paper-and-links) give 8/15 ≤ c ≤ 5/9 and list Iqbal’s 7/13 separately.
+- [R. Iqbal](https://github.com/fortunto2/erdos-757-sidon45/tree/main/replay/iqbal-7-13) proved C_5b ≥ 7/13 and [A. Ouahchi](https://github.com/fortunto2/erdos-757-sidon45/tree/main/replay/ouahchi-8-15) proved C_5b ≥ 8/15 in Lean. The second checker reported 0 errors across 15,393 and 16,853 declarations, respectively.
+- [R. Iqbal’s diagonal Ramsey certificate](https://github.com/fortunto2/erdos-757-sidon45/tree/main/replay/iqbal-17a) — `C_17 <= 3.7589*`. Lean checks the reduction and Iqbal’s C and Python verifiers check the instance.
+
+## Verify
+
+- [Check the 25-point witness](https://github.com/fortunto2/erdos-757-sidon45/blob/main/results/n25/witness_check.py) from the repository root with `python3 results/n25/witness_check.py`. This establishes h = 15 for the example. The lower bound uses the enumeration.
+
+## Paper and references
+
+- [Paper](https://github.com/fortunto2/erdos-757-sidon45/blob/main/paper/main.pdf) · [Zenodo v6](https://doi.org/10.5281/zenodo.25139833) · [All versions](https://doi.org/10.5281/zenodo.24822088) · [Zenodo v4](https://doi.org/10.5281/zenodo.24901878) · [Hexagon v1](https://hexagonmath.org/2612.01492v1) · [Code](https://doi.org/10.5281/zenodo.23494596)
+- [Tao’s 5b page](https://teorth.github.io/optimizationproblems/constants/5b.html) · [K. Gill’s example](https://doi.org/10.5281/zenodo.24521014) · [K. Choi’s example](https://doi.org/10.5281/zenodo.24651310) · [J. Clark’s proofs for 18, 20 and 22 points](https://doi.org/10.5281/zenodo.24571312)
+
+## Related repositories
+
+- [discovery-lab-results](https://github.com/fortunto2/discovery-lab-results) — Find each result, its sources, and a verification script.
+- [romanoff-c45](https://github.com/fortunto2/romanoff-c45) — Inspect numerical certificates for upper bounds on Romanoff’s constant.
+- [romanoff-profile-lean](https://github.com/fortunto2/romanoff-profile-lean) — Read the Lean 4 proofs behind the Romanoff bounds and a fully checked example.
+- [superdupercomputer](https://github.com/fortunto2/superdupercomputer) — Run independent CPU jobs with the Rust scheduler `duper`.
