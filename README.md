@@ -213,6 +213,30 @@ setup, with human direction and review. Every number comes from logs and data in
 except those listed in the paper's "Computation and reproducibility" paragraph (run-note numbers,
 n = 27 levels 1–23, the n = 20 split control, wall times).
 
+<!-- related-works:start -->
+## Related works
+
+- No 16-point (4,5)-set with Sidon number 9 and the fourteen-point classification (v1.0.0) (release) — [DOI 10.5281/zenodo.23494597](https://doi.org/10.5281/zenodo.23494597) · [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.0.0)
+- Independent checks through 24 points (v1.1.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.1.0)
+- Independent generation of the final levels at 23 points (v1.2.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.2.0)
+- Independent computation of f(25) = 15 (v1.3.0) (release) — [DOI 10.5281/zenodo.24819086](https://doi.org/10.5281/zenodo.24819086) · [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.3.0)
+- Partial check at n = 29, with credit corrected in v1.5.1 (v1.4.0) (release) — [DOI 10.5281/zenodo.24867218](https://doi.org/10.5281/zenodo.24867218) · [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.4.0)
+- Independent computation of f(27) = 16 (v1.5.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.5.0)
+- 5b: Erdős #757 at small n: f(25) = 15 and f(27) = 16 (verification) — [GitHub](https://github.com/fortunto2/discovery-lab-results/tree/main/results/5b-erdos757-small-n)
+- Discovery Lab: verified results (tool) — [GitHub](https://github.com/fortunto2/discovery-lab-results)
+- Erdős #757: Sidon subsets of (4,5)-sets and independent proof checks (software) — [DOI 10.5281/zenodo.23494596](https://doi.org/10.5281/zenodo.23494596) · [GitHub](https://github.com/fortunto2/erdos-757-sidon45)
+- Six independent replays of recent machine-assisted bounds: Erdős #757, diagonal Ramsey and Romanoff’s constant (note) — [DOI 10.5281/zenodo.25156945](https://doi.org/10.5281/zenodo.25156945)
+- Connected sparse linear F7-free 3-graphs on at most 13 vertices with transversal numbers (dataset) — [DOI 10.5281/zenodo.25184124](https://doi.org/10.5281/zenodo.25184124)
+- J13 conjecture, eighteen tight examples and verifier (v1.6.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.6.0)
+- Replay of Iqbal’s Lean proof of 7/13 (v1.7.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.7.0)
+- Replay of Ouahchi’s Lean proof of 8/15 (v1.8.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.8.0)
+- Replay of Iqbal’s diagonal Ramsey certificate (v1.9.0) (release) — [GitHub](https://github.com/fortunto2/erdos-757-sidon45/releases/tag/v1.9.0)
+- Small (4,5)-sets with few Sidon elements: an independent computer-assisted verification for n ≤ 27 and a partial check at n = 29 (Erdős Problem #757) (paper) — [DOI 10.5281/zenodo.25139833](https://doi.org/10.5281/zenodo.25139833) · [Hexagon 2612.01492](https://hexagonmath.org/abs/2612.01492)
+- 5b: independent replay of R. Iqbal's Lean proof of C_5b ≥ 7/13 (verification) — [GitHub](https://github.com/fortunto2/discovery-lab-results/tree/main/results/5b-verify-iqbal-7-13)
+- 5b: independent replay of A. Ouahchi's Lean proof of C_5b ≥ 8/15 (verification) — [GitHub](https://github.com/fortunto2/discovery-lab-results/tree/main/results/5b-verify-ouahchi-8-15)
+- 17a: independent replay of R. Iqbal's diagonal Ramsey bound C₁₇ ≤ 3.7589 (verification) — [GitHub](https://github.com/fortunto2/discovery-lab-results/tree/main/results/17a-verify-iqbal-ramsey)
+<!-- related-works:end -->
+
 ## Citation
 
 See `CITATION.cff`. Data and results are licensed CC BY 4.0, code MIT.
