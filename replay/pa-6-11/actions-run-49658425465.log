@@ -1,0 +1,586 @@
+replay	Set up job	﻿2026-12-15T22:02:17.5504251Z Current runner version: '2.338.2'
+replay	Set up job	2026-12-15T22:02:17.5524284Z ##[group]Runner Image Provisioner
+replay	Set up job	2026-12-15T22:02:17.5524941Z Hosted Compute Agent
+replay	Set up job	2026-12-15T22:02:17.5525390Z Version: 20261111.635
+replay	Set up job	2026-12-15T22:02:17.5525776Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+replay	Set up job	2026-12-15T22:02:17.5526208Z Build Date: 2026-11-11T01:49:01Z
+replay	Set up job	2026-12-15T22:02:17.5526684Z Worker ID: {05e04f5f-c5ad-4531-a887-68fdd777ecfc}
+replay	Set up job	2026-12-15T22:02:17.5527150Z Region: westcentralus
+replay	Set up job	2026-12-15T22:02:17.5527528Z Cloud: Azure
+replay	Set up job	2026-12-15T22:02:17.5527884Z ##[endgroup]
+replay	Set up job	2026-12-15T22:02:17.5528683Z ##[group]Operating System
+replay	Set up job	2026-12-15T22:02:17.5529100Z Ubuntu
+replay	Set up job	2026-12-15T22:02:17.5529502Z 24.04.5
+replay	Set up job	2026-12-15T22:02:17.5530410Z LTS
+replay	Set up job	2026-12-15T22:02:17.5530969Z ##[endgroup]
+replay	Set up job	2026-12-15T22:02:17.5531336Z ##[group]Runner Image
+replay	Set up job	2026-12-15T22:02:17.5531755Z Image: ubuntu-24.04
+replay	Set up job	2026-12-15T22:02:17.5532142Z Version: 20261129.29.1
+replay	Set up job	2026-12-15T22:02:17.5532763Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+replay	Set up job	2026-12-15T22:02:17.5533900Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+replay	Set up job	2026-12-15T22:02:17.5534501Z ##[endgroup]
+replay	Set up job	2026-12-15T22:02:17.5535224Z ##[group]GITHUB_TOKEN Permissions
+replay	Set up job	2026-12-15T22:02:17.5536504Z Contents: read
+replay	Set up job	2026-12-15T22:02:17.5536876Z Metadata: read
+replay	Set up job	2026-12-15T22:02:17.5537228Z ##[endgroup]
+replay	Set up job	2026-12-15T22:02:17.5538742Z Secret source: Actions
+replay	Set up job	2026-12-15T22:02:17.5539345Z Cache mode: write
+replay	Set up job	2026-12-15T22:02:17.5539864Z Prepare workflow directory
+replay	Set up job	2026-12-15T22:02:17.5763068Z Prepare all required actions
+replay	Set up job	2026-12-15T22:02:17.5796679Z Getting action download info
+replay	Set up job	2026-12-15T22:02:17.9714742Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+replay	Set up job	2026-12-15T22:02:18.1050229Z Complete job name: replay
+replay	Run actions/checkout@v4	﻿2026-12-15T22:02:18.1675874Z ##[group]Run actions/checkout@v4
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1676550Z with:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1676889Z   fetch-depth: 0
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1677307Z   repository: fortunto2/erdos757-six-elevenths
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1680934Z   token: ***
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1681202Z   ssh-strict: true
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1681447Z   ssh-user: git
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1681698Z   persist-credentials: true
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1681971Z   clean: true
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1682226Z   sparse-checkout-cone-mode: true
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1682518Z   fetch-tags: false
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1682772Z   show-progress: true
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1683022Z   lfs: false
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1683256Z   submodules: false
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1683509Z   set-safe-directory: true
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1683796Z   allow-unsafe-pr-checkout: false
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.1684343Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3626025Z Syncing repository: fortunto2/erdos757-six-elevenths
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3627300Z ##[group]Getting Git version info
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3627786Z Working directory is '/home/runner/work/erdos757-six-elevenths/erdos757-six-elevenths'
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3628722Z [command]/usr/bin/git version
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3695392Z git version 2.56.1
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3709531Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3719793Z Temporarily overriding HOME='/home/runner/work/_temp/984545e4-9f54-4777-8921-5cdd8e132c34' before making global git config changes
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3721094Z Adding repository directory to the temporary git global config as a safe directory
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3723566Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erdos757-six-elevenths/erdos757-six-elevenths
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3768223Z Deleting the contents of '/home/runner/work/erdos757-six-elevenths/erdos757-six-elevenths'
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3771890Z ##[group]Initializing the repository
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3774769Z [command]/usr/bin/git init /home/runner/work/erdos757-six-elevenths/erdos757-six-elevenths
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3895477Z hint: Using 'master' as the name for the initial branch. This default branch name
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3896498Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3897586Z hint: to use in all of your new repositories, which will suppress this warning,
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3899628Z hint: call:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3899976Z hint:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3900420Z hint: 	git config --global init.defaultBranch <name>
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3901081Z hint:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3901606Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3902437Z hint: 'development'. The just-created branch can be renamed via this command:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3903073Z hint:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3903438Z hint: 	git branch -m <name>
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3903849Z hint:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3904421Z hint: Disable this message with "git config set advice.defaultBranchName false"
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3905483Z Initialized empty Git repository in /home/runner/work/erdos757-six-elevenths/erdos757-six-elevenths/.git/
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3907182Z [command]/usr/bin/git remote add origin https://github.com/fortunto2/erdos757-six-elevenths
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3959325Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3959807Z ##[group]Disabling automatic garbage collection
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3963150Z [command]/usr/bin/git config --local gc.auto 0
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3993778Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.3994398Z ##[group]Setting up auth
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4000490Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4035197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4379772Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4420946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4625388Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4666351Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4871502Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4920878Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4921782Z ##[group]Fetching the repository
+replay	Run actions/checkout@v4	2026-12-15T22:02:18.4933735Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1296817Z From https://github.com/fortunto2/erdos757-six-elevenths
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1297530Z  * [new branch]      main       -> origin/main
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1305988Z [command]/usr/bin/git branch --list --remote origin/main
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1346124Z   origin/main
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1354112Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1385448Z d34c7304d0ebceea358174de1e76d267f1b4a0a2
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1389056Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1389479Z ##[group]Determining the checkout info
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1390227Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1400111Z [command]/usr/bin/git sparse-checkout disable
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1455434Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1491718Z ##[group]Checking out the ref
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1494353Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1625518Z Switched to a new branch 'main'
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1627367Z branch 'main' set up to track 'origin/main'.
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1634967Z ##[endgroup]
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1683108Z [command]/usr/bin/git log -1 --format=%H
+replay	Run actions/checkout@v4	2026-12-15T22:02:19.1716304Z d34c7304d0ebceea358174de1e76d267f1b4a0a2
+replay	tools	﻿2026-12-15T22:02:19.1902761Z ##[group]Run sudo apt-get update -q && sudo apt-get install -y -q bubblewrap zstd
+replay	tools	2026-12-15T22:02:19.1903440Z ^[[36;1msudo apt-get update -q && sudo apt-get install -y -q bubblewrap zstd^[[0m
+replay	tools	2026-12-15T22:02:19.1904136Z ^[[36;1msudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true^[[0m
+replay	tools	2026-12-15T22:02:19.1904826Z ^[[36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none^[[0m
+replay	tools	2026-12-15T22:02:19.1905415Z ^[[36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"^[[0m
+replay	tools	2026-12-15T22:02:19.1944031Z shell: /usr/bin/bash -e {0}
+replay	tools	2026-12-15T22:02:19.1944350Z ##[endgroup]
+replay	tools	2026-12-15T22:02:19.2473861Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+replay	tools	2026-12-15T22:02:19.2942529Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+replay	tools	2026-12-15T22:02:19.2958197Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+replay	tools	2026-12-15T22:02:19.2998588Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+replay	tools	2026-12-15T22:02:19.3035922Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+replay	tools	2026-12-15T22:02:19.3921683Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+replay	tools	2026-12-15T22:02:19.4033135Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+replay	tools	2026-12-15T22:02:19.4039698Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+replay	tools	2026-12-15T22:02:19.4121015Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+replay	tools	2026-12-15T22:02:19.4133945Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+replay	tools	2026-12-15T22:02:19.4223291Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+replay	tools	2026-12-15T22:02:19.4244236Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+replay	tools	2026-12-15T22:02:19.4250355Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+replay	tools	2026-12-15T22:02:19.4328620Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+replay	tools	2026-12-15T22:02:19.4705767Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+replay	tools	2026-12-15T22:02:19.4934394Z Get:23 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+replay	tools	2026-12-15T22:02:19.5188717Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [260 kB]
+replay	tools	2026-12-15T22:02:19.5222009Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1290 kB]
+replay	tools	2026-12-15T22:02:19.5284631Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+replay	tools	2026-12-15T22:02:19.5313737Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+replay	tools	2026-12-15T22:02:19.5397604Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+replay	tools	2026-12-15T22:02:19.5429790Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+replay	tools	2026-12-15T22:02:19.5442945Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+replay	tools	2026-12-15T22:02:19.5504228Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+replay	tools	2026-12-15T22:02:19.5549885Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [965 kB]
+replay	tools	2026-12-15T22:02:19.5663536Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [887 kB]
+replay	tools	2026-12-15T22:02:23.3238256Z Fetched 14.5 MB in 1s (12.9 MB/s)
+replay	tools	2026-12-15T22:02:24.4167809Z Reading package lists...
+replay	tools	2026-12-15T22:02:24.4500221Z Reading package lists...
+replay	tools	2026-12-15T22:02:24.6880107Z Building dependency tree...
+replay	tools	2026-12-15T22:02:24.6886561Z Reading state information...
+replay	tools	2026-12-15T22:02:24.8041538Z The following additional packages will be installed:
+replay	tools	2026-12-15T22:02:24.8043046Z   libzstd-dev libzstd1
+replay	tools	2026-12-15T22:02:24.8210756Z The following NEW packages will be installed:
+replay	tools	2026-12-15T22:02:24.8214339Z   bubblewrap
+replay	tools	2026-12-15T22:02:24.8218107Z The following packages will be upgraded:
+replay	tools	2026-12-15T22:02:24.8219184Z   libzstd-dev libzstd1 zstd
+replay	tools	2026-12-15T22:02:24.8379275Z 3 upgraded, 1 newly installed, 0 to remove and 178 not upgraded.
+replay	tools	2026-12-15T22:02:24.8379761Z Need to get 1360 kB of archives.
+replay	tools	2026-12-15T22:02:24.8380134Z After this operation, 133 kB of additional disk space will be used.
+replay	tools	2026-12-15T22:02:24.8380634Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+replay	tools	2026-12-15T22:02:24.8884972Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libzstd-dev amd64 1.5.5+dfsg2-2ubuntu0.1 [364 kB]
+replay	tools	2026-12-15T22:02:24.9062062Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libzstd1 amd64 1.5.5+dfsg2-2ubuntu0.1 [300 kB]
+replay	tools	2026-12-15T22:02:24.9270625Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 bubblewrap amd64 0.9.0-1ubuntu0.3 [50.4 kB]
+replay	tools	2026-12-15T22:02:24.9330088Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 zstd amd64 1.5.5+dfsg2-2ubuntu0.1 [645 kB]
+replay	tools	2026-12-15T22:02:25.1799161Z Fetched 1360 kB in 0s (10.5 MB/s)
+replay	tools	2026-12-15T22:02:25.2164585Z (Reading database ... 
+replay	tools	2026-12-15T22:02:25.2165327Z (Reading database ... 5%
+replay	tools	2026-12-15T22:02:25.2165996Z (Reading database ... 10%
+replay	tools	2026-12-15T22:02:25.2166241Z (Reading database ... 15%
+replay	tools	2026-12-15T22:02:25.2166470Z (Reading database ... 20%
+replay	tools	2026-12-15T22:02:25.2166678Z (Reading database ... 25%
+replay	tools	2026-12-15T22:02:25.2166882Z (Reading database ... 30%
+replay	tools	2026-12-15T22:02:25.2167090Z (Reading database ... 35%
+replay	tools	2026-12-15T22:02:25.2167307Z (Reading database ... 40%
+replay	tools	2026-12-15T22:02:25.2167588Z (Reading database ... 45%
+replay	tools	2026-12-15T22:02:25.2168735Z (Reading database ... 50%
+replay	tools	2026-12-15T22:02:25.2213441Z (Reading database ... 55%
+replay	tools	2026-12-15T22:02:25.2463724Z (Reading database ... 60%
+replay	tools	2026-12-15T22:02:25.2831002Z (Reading database ... 65%
+replay	tools	2026-12-15T22:02:25.3073473Z (Reading database ... 70%
+replay	tools	2026-12-15T22:02:25.3318334Z (Reading database ... 75%
+replay	tools	2026-12-15T22:02:25.3748174Z (Reading database ... 80%
+replay	tools	2026-12-15T22:02:25.4145022Z (Reading database ... 85%
+replay	tools	2026-12-15T22:02:25.4494314Z (Reading database ... 90%
+replay	tools	2026-12-15T22:02:25.5037153Z (Reading database ... 95%
+replay	tools	2026-12-15T22:02:25.5037495Z (Reading database ... 100%
+replay	tools	2026-12-15T22:02:25.5037864Z (Reading database ... 217194 files and directories currently installed.)
+replay	tools	2026-12-15T22:02:25.5077853Z Preparing to unpack .../libzstd-dev_1.5.5+dfsg2-2ubuntu0.1_amd64.deb ...
+replay	tools	2026-12-15T22:02:25.5109835Z Unpacking libzstd-dev:amd64 (1.5.5+dfsg2-2ubuntu0.1) over (1.5.5+dfsg2-2build1.1) ...
+replay	tools	2026-12-15T22:02:25.5585770Z Preparing to unpack .../libzstd1_1.5.5+dfsg2-2ubuntu0.1_amd64.deb ...
+replay	tools	2026-12-15T22:02:25.5675903Z Unpacking libzstd1:amd64 (1.5.5+dfsg2-2ubuntu0.1) over (1.5.5+dfsg2-2build1.1) ...
+replay	tools	2026-12-15T22:02:25.6083009Z Setting up libzstd1:amd64 (1.5.5+dfsg2-2ubuntu0.1) ...
+replay	tools	2026-12-15T22:02:25.6313979Z Selecting previously unselected package bubblewrap.
+replay	tools	2026-12-15T22:02:25.6358947Z (Reading database ... 
+replay	tools	2026-12-15T22:02:25.6359500Z (Reading database ... 5%
+replay	tools	2026-12-15T22:02:25.6359936Z (Reading database ... 10%
+replay	tools	2026-12-15T22:02:25.6360217Z (Reading database ... 15%
+replay	tools	2026-12-15T22:02:25.6360534Z (Reading database ... 20%
+replay	tools	2026-12-15T22:02:25.6361075Z (Reading database ... 25%
+replay	tools	2026-12-15T22:02:25.6361353Z (Reading database ... 30%
+replay	tools	2026-12-15T22:02:25.6361641Z (Reading database ... 35%
+replay	tools	2026-12-15T22:02:25.6361917Z (Reading database ... 40%
+replay	tools	2026-12-15T22:02:25.6362212Z (Reading database ... 45%
+replay	tools	2026-12-15T22:02:25.6362499Z (Reading database ... 50%
+replay	tools	2026-12-15T22:02:25.6375113Z (Reading database ... 55%
+replay	tools	2026-12-15T22:02:25.6399015Z (Reading database ... 60%
+replay	tools	2026-12-15T22:02:25.6419308Z (Reading database ... 65%
+replay	tools	2026-12-15T22:02:25.6440511Z (Reading database ... 70%
+replay	tools	2026-12-15T22:02:25.6454287Z (Reading database ... 75%
+replay	tools	2026-12-15T22:02:25.6562066Z (Reading database ... 80%
+replay	tools	2026-12-15T22:02:25.6666998Z (Reading database ... 85%
+replay	tools	2026-12-15T22:02:25.6728606Z (Reading database ... 90%
+replay	tools	2026-12-15T22:02:25.6925336Z (Reading database ... 95%
+replay	tools	2026-12-15T22:02:25.6925551Z (Reading database ... 100%
+replay	tools	2026-12-15T22:02:25.6926158Z (Reading database ... 217194 files and directories currently installed.)
+replay	tools	2026-12-15T22:02:25.6963339Z Preparing to unpack .../bubblewrap_0.9.0-1ubuntu0.3_amd64.deb ...
+replay	tools	2026-12-15T22:02:25.6971654Z Unpacking bubblewrap (0.9.0-1ubuntu0.3) ...
+replay	tools	2026-12-15T22:02:25.7323634Z Preparing to unpack .../zstd_1.5.5+dfsg2-2ubuntu0.1_amd64.deb ...
+replay	tools	2026-12-15T22:02:25.7342008Z Unpacking zstd (1.5.5+dfsg2-2ubuntu0.1) over (1.5.5+dfsg2-2build1.1) ...
+replay	tools	2026-12-15T22:02:25.7940978Z Setting up bubblewrap (0.9.0-1ubuntu0.3) ...
+replay	tools	2026-12-15T22:02:25.7984831Z Setting up libzstd-dev:amd64 (1.5.5+dfsg2-2ubuntu0.1) ...
+replay	tools	2026-12-15T22:02:25.8004281Z Setting up zstd (1.5.5+dfsg2-2ubuntu0.1) ...
+replay	tools	2026-12-15T22:02:25.8025141Z Processing triggers for man-db (2.12.0-4build2) ...
+replay	tools	2026-12-15T22:02:25.8043870Z Not building database; man-db/auto-update is not 'true'.
+replay	tools	2026-12-15T22:02:25.8057485Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+replay	tools	2026-12-15T22:02:26.3845176Z 
+replay	tools	2026-12-15T22:02:26.3845952Z Running kernel seems to be up-to-date.
+replay	tools	2026-12-15T22:02:26.3846248Z 
+replay	tools	2026-12-15T22:02:26.3846344Z Restarting services...
+replay	tools	2026-12-15T22:02:26.4682130Z  /etc/needrestart/restart.d/systemd-manager
+replay	tools	2026-12-15T22:02:26.7127974Z  systemctl restart multipathd.service packagekit.service php8.3-fpm.service polkit.service rsyslog.service systemd-fsckd.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-timedated.service systemd-udevd.service udisks2.service
+replay	tools	2026-12-15T22:02:26.9637739Z 
+replay	tools	2026-12-15T22:02:26.9638456Z Service restarts being deferred:
+replay	tools	2026-12-15T22:02:26.9638792Z  systemctl restart ModemManager.service
+replay	tools	2026-12-15T22:02:26.9639107Z  /etc/needrestart/restart.d/dbus.service
+replay	tools	2026-12-15T22:02:26.9651754Z  systemctl restart docker.service
+replay	tools	2026-12-15T22:02:26.9652327Z  systemctl restart networkd-dispatcher.service
+replay	tools	2026-12-15T22:02:26.9652800Z  systemctl restart systemd-logind.service
+replay	tools	2026-12-15T22:02:26.9653198Z 
+replay	tools	2026-12-15T22:02:26.9653415Z No containers need to be restarted.
+replay	tools	2026-12-15T22:02:26.9653893Z 
+replay	tools	2026-12-15T22:02:26.9661407Z User sessions running outdated binaries:
+replay	tools	2026-12-15T22:02:26.9661837Z  runner @ user manager service: systemd[1004]
+replay	tools	2026-12-15T22:02:26.9726327Z 
+replay	tools	2026-12-15T22:02:26.9731530Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+replay	tools	2026-12-15T22:02:28.1241242Z kernel.apparmor_restrict_unprivileged_userns = 0
+replay	tools	2026-12-15T22:02:28.2121824Z info: downloading installer
+replay	build	﻿2026-12-15T22:02:28.9362044Z ##[group]Run git log --oneline -3
+replay	build	2026-12-15T22:02:28.9362280Z ^[[36;1mgit log --oneline -3^[[0m
+replay	build	2026-12-15T22:02:28.9362479Z ^[[36;1mgit diff --stat 8f4f3ed HEAD -- . ':!.github' ':!scripts'^[[0m
+replay	build	2026-12-15T22:02:28.9428105Z ^[[36;1mlake exe cache get^[[0m
+replay	build	2026-12-15T22:02:28.9428348Z ^[[36;1m/usr/bin/time -v lake build Challenge Formal757 2>&1 | tail -30^[[0m
+replay	build	2026-12-15T22:02:28.9469024Z shell: /usr/bin/bash -e {0}
+replay	build	2026-12-15T22:02:28.9469195Z ##[endgroup]
+replay	build	2026-12-15T22:02:28.9540131Z d34c730 replay: full history for the diff check
+replay	build	2026-12-15T22:02:28.9540611Z 1c6d4b3 Replay workflow: Comparator with three kernels on commit 8f4f3ed (proof unchanged)
+replay	build	2026-12-15T22:02:28.9541447Z 8f4f3ed Formalize the 6/11 lower bound for Erdős 757 and Turcotte’s I11
+replay	build	2026-12-15T22:02:29.5670247Z info: downloading https://releases.lean-lang.org/lean4/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst
+replay	build	2026-12-15T22:02:35.1444548Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc2
+replay	build	2026-12-15T22:02:44.5303320Z info: mathlib: materializing new dependency
+replay	build	2026-12-15T22:02:44.7121853Z info: mathlib: fetching revision '0c200c9b54fe785fbaeea52be8f47c60245788bc' from https://github.com/leanprover-community/mathlib4
+replay	build	2026-12-15T22:02:46.8283599Z info: mathlib: checking out revision '0c200c9b54fe785fbaeea52be8f47c60245788bc'
+replay	build	2026-12-15T22:02:58.1639871Z info: plausible: materializing new dependency
+replay	build	2026-12-15T22:02:58.2459649Z info: plausible: fetching revision '10a034bc597af9a00d9a375e525ec4a2cc927a07' from https://github.com/leanprover-community/plausible
+replay	build	2026-12-15T22:02:58.8989790Z info: plausible: checking out revision '10a034bc597af9a00d9a375e525ec4a2cc927a07'
+replay	build	2026-12-15T22:03:00.0633141Z info: LeanSearchClient: materializing new dependency
+replay	build	2026-12-15T22:03:00.1473146Z info: LeanSearchClient: fetching revision 'ea7f49dfb79d83c4be55752d361cac9a90586fb4' from https://github.com/leanprover-community/LeanSearchClient
+replay	build	2026-12-15T22:03:00.7244237Z info: LeanSearchClient: checking out revision 'ea7f49dfb79d83c4be55752d361cac9a90586fb4'
+replay	build	2026-12-15T22:03:02.1261560Z info: importGraph: materializing new dependency
+replay	build	2026-12-15T22:03:02.1364675Z info: importGraph: fetching revision '8ed31b1765ebc5b43f2076e6c166c578db04cc12' from https://github.com/leanprover-community/import-graph
+replay	build	2026-12-15T22:03:02.6342898Z info: importGraph: checking out revision '8ed31b1765ebc5b43f2076e6c166c578db04cc12'
+replay	build	2026-12-15T22:03:03.6615324Z info: proofwidgets: materializing new dependency
+replay	build	2026-12-15T22:03:03.6734401Z info: proofwidgets: fetching revision '5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a' from https://github.com/leanprover-community/ProofWidgets4
+replay	build	2026-12-15T22:03:04.2035906Z info: proofwidgets: checking out revision '5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a'
+replay	build	2026-12-15T22:03:05.7885629Z info: aesop: materializing new dependency
+replay	build	2026-12-15T22:03:05.8064252Z info: aesop: fetching revision 'b6c08e4ab3d2e53692e6ff1d59c05756b30633a7' from https://github.com/leanprover-community/aesop
+replay	build	2026-12-15T22:03:06.3787835Z info: aesop: checking out revision 'b6c08e4ab3d2e53692e6ff1d59c05756b30633a7'
+replay	build	2026-12-15T22:03:07.4185869Z info: Qq: materializing new dependency
+replay	build	2026-12-15T22:03:07.4289342Z info: Qq: fetching revision '7a1919c71246628c549c802b971212a21af77eb3' from https://github.com/leanprover-community/quote4
+replay	build	2026-12-15T22:03:07.8906405Z info: Qq: checking out revision '7a1919c71246628c549c802b971212a21af77eb3'
+replay	build	2026-12-15T22:03:08.7574896Z info: batteries: materializing new dependency
+replay	build	2026-12-15T22:03:08.7677923Z info: batteries: fetching revision 'e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b' from https://github.com/leanprover-community/batteries
+replay	build	2026-12-15T22:03:09.6595888Z info: batteries: checking out revision 'e8e5cbcdeaa844fd93d3b5cab6b64b05f16d633b'
+replay	build	2026-12-15T22:03:10.9857775Z info: Cli: materializing new dependency
+replay	build	2026-12-15T22:03:10.9960363Z info: Cli: fetching revision 'ede83ee5d3be8ccd213d851768a67f53536c52b1' from https://github.com/leanprover/lean4-cli
+replay	build	2026-12-15T22:03:11.3925719Z info: Cli: checking out revision 'ede83ee5d3be8ccd213d851768a67f53536c52b1'
+replay	build	2026-12-15T22:03:12.4865026Z ✔ [3/10] Built Cache.Cli (177ms)
+replay	build	2026-12-15T22:03:12.5872254Z ✔ [6/64] Built Cache.Lean (228ms)
+replay	build	2026-12-15T22:03:12.6876137Z ✔ [11/64] Built Cache.Cli:c.o (117ms)
+replay	build	2026-12-15T22:03:12.7875796Z ✔ [12/64] Built Cache.Lean:c.o (191ms)
+replay	build	2026-12-15T22:03:12.8902144Z ✔ [13/64] Built Cache.Env (246ms)
+replay	build	2026-12-15T22:03:12.9894025Z ✔ [15/64] Built Cache.Env:c.o (152ms)
+replay	build	2026-12-15T22:03:13.0895949Z ✔ [16/64] Built Cache.Infra (192ms)
+replay	build	2026-12-15T22:03:13.1897281Z ✔ [18/64] Built Cache.Infra:c.o (112ms)
+replay	build	2026-12-15T22:03:13.2899213Z ✔ [19/64] Built Batteries.Tactic.OpenPrivate (664ms)
+replay	build	2026-12-15T22:03:13.2899922Z ✔ [21/64] Built Cache.Location (243ms)
+replay	build	2026-12-15T22:03:13.4901440Z ✔ [23/64] Built Cache.Location:c.o (155ms)
+replay	build	2026-12-15T22:03:14.0895965Z ✔ [24/64] Built Cache.IO (835ms)
+replay	build	2026-12-15T22:03:14.0897054Z ✔ [26/64] Built Batteries.Tactic.OpenPrivate:c.o (768ms)
+replay	build	2026-12-15T22:03:14.3902824Z ✔ [27/64] Built Cache.Hashing (317ms)
+replay	build	2026-12-15T22:03:14.8912507Z ✔ [29/64] Built Cache.Hashing:c.o (436ms)
+replay	build	2026-12-15T22:03:15.2916332Z ✔ [30/64] Built Cache.IO:c.o (1.2s)
+replay	build	2026-12-15T22:03:15.5932786Z ✔ [31/64] Built Cache.Requests (1.2s)
+replay	build	2026-12-15T22:03:15.7932182Z ✔ [33/64] Built Cache.Marker (181ms)
+replay	build	2026-12-15T22:03:15.8955805Z ✔ [35/64] Built Cache.Marker:c.o (115ms)
+replay	build	2026-12-15T22:03:16.1934138Z ✔ [36/64] Built Cache.Upload.Curl (314ms)
+replay	build	2026-12-15T22:03:16.1951646Z ✔ [38/64] Built Cache.Upload.Rclone (402ms)
+replay	build	2026-12-15T22:03:16.2935317Z ✔ [40/64] Built Cache.Query (507ms)
+replay	build	2026-12-15T22:03:16.3971991Z ✔ [42/64] Built Cache.Upload.Curl:c.o (226ms)
+replay	build	2026-12-15T22:03:16.4001568Z ✔ [43/64] Built Cache.Upload.Rclone:c.o (217ms)
+replay	build	2026-12-15T22:03:16.6952371Z ✔ [44/64] Built Cache.Upload.S3 (443ms)
+replay	build	2026-12-15T22:03:16.6981436Z ✔ [46/64] Built Cache.Query:c.o (284ms)
+replay	build	2026-12-15T22:03:16.7942153Z ✔ [47/64] Built Cache.Upload.Azure (358ms)
+replay	build	2026-12-15T22:03:16.9982528Z ✔ [49/64] Built Cache.Upload.Azure:c.o (251ms)
+replay	build	2026-12-15T22:03:17.0031536Z ✔ [50/64] Built Cache.Upload.S3:c.o (266ms)
+replay	build	2026-12-15T22:03:17.0965123Z ✔ [51/64] Built Cache.Warning (412ms)
+replay	build	2026-12-15T22:03:17.2972501Z ✔ [53/64] Built Cache.Upload.Defs (265ms)
+replay	build	2026-12-15T22:03:17.3970632Z ✔ [55/64] Built Cache.Upload.Defs:c.o (141ms)
+replay	build	2026-12-15T22:03:17.3971855Z ✔ [56/64] Built Cache.Warning:c.o (268ms)
+replay	build	2026-12-15T22:03:17.4964166Z ✔ [57/64] Built Cache.Upload (211ms)
+replay	build	2026-12-15T22:03:17.5967599Z ✔ [59/64] Built Cache.Upload:c.o (82ms)
+replay	build	2026-12-15T22:03:17.9972397Z ✔ [60/64] Built Cache.Main (552ms)
+replay	build	2026-12-15T22:03:18.2975797Z ✔ [62/64] Built Cache.Requests:c.o (2.7s)
+replay	build	2026-12-15T22:03:18.5980017Z ✔ [63/64] Built Cache.Main:c.o (597ms)
+replay	build	2026-12-15T22:03:19.1992270Z ✔ [64/64] Built cache:exe (555ms)
+replay	build	2026-12-15T22:03:21.1533934Z Current branch: HEAD
+replay	build	2026-12-15T22:03:21.1534242Z Using cache from origin: (some leanprover-community/mathlib4)
+replay	build	2026-12-15T22:03:21.1534715Z Attempting to download 9165 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+replay	build	2026-12-15T22:03:21.3265038Z 
+replay	build	2026-12-15T22:03:21.4270427Z Downloaded: 1 file(s) [attempted 1/9165 = 0%, 41 KB/s]
+replay	build	2026-12-15T22:03:21.5371000Z Downloaded: 46 file(s) [attempted 46/9165 = 0%, 185 KB/s]
+replay	build	2026-12-15T22:03:21.6374666Z Downloaded: 103 file(s) [attempted 103/9165 = 1%, 1304 KB/s]
+replay	build	2026-12-15T22:03:21.7376893Z Downloaded: 153 file(s) [attempted 153/9165 = 1%, 84 KB/s]
+replay	build	2026-12-15T22:03:21.8399362Z Downloaded: 229 file(s) [attempted 229/9165 = 2%, 592 KB/s]
+replay	build	2026-12-15T22:03:21.9489157Z Downloaded: 297 file(s) [attempted 297/9165 = 3%, 97 KB/s]
+replay	build	2026-12-15T22:03:22.0491516Z Downloaded: 369 file(s) [attempted 369/9165 = 4%, 274 KB/s]
+replay	build	2026-12-15T22:03:22.1605437Z Downloaded: 443 file(s) [attempted 443/9165 = 4%, 1204 KB/s]
+replay	build	2026-12-15T22:03:22.2851239Z Downloaded: 489 file(s) [attempted 489/9165 = 5%, 343 KB/s]
+replay	build	2026-12-15T22:03:22.3858588Z Downloaded: 527 file(s) [attempted 527/9165 = 5%, 1269 KB/s]
+replay	build	2026-12-15T22:03:22.4872125Z Downloaded: 577 file(s) [attempted 577/9165 = 6%, 585 KB/s]
+replay	build	2026-12-15T22:03:22.5880894Z Downloaded: 675 file(s) [attempted 675/9165 = 7%, 364 KB/s]
+replay	build	2026-12-15T22:03:22.6931473Z Downloaded: 752 file(s) [attempted 752/9165 = 8%, 701 KB/s]
+replay	build	2026-12-15T22:03:22.7951878Z Downloaded: 833 file(s) [attempted 833/9165 = 9%, 2859 KB/s]
+replay	build	2026-12-15T22:03:22.9001013Z Downloaded: 927 file(s) [attempted 927/9165 = 10%, 94 KB/s]
+replay	build	2026-12-15T22:03:23.0042753Z Downloaded: 1006 file(s) [attempted 1006/9165 = 10%, 365 KB/s]
+replay	build	2026-12-15T22:03:23.1072808Z Downloaded: 1096 file(s) [attempted 1096/9165 = 11%, 1327 KB/s]
+replay	build	2026-12-15T22:03:23.2072436Z Downloaded: 1187 file(s) [attempted 1187/9165 = 12%, 135 KB/s]
+replay	build	2026-12-15T22:03:23.3067914Z Downloaded: 1273 file(s) [attempted 1273/9165 = 13%, 630 KB/s]
+replay	build	2026-12-15T22:03:23.4075493Z Downloaded: 1350 file(s) [attempted 1350/9165 = 14%, 292 KB/s]
+replay	build	2026-12-15T22:03:23.5183156Z Downloaded: 1424 file(s) [attempted 1424/9165 = 15%, 1175 KB/s]
+replay	build	2026-12-15T22:03:23.6177716Z Downloaded: 1505 file(s) [attempted 1505/9165 = 16%, 1119 KB/s]
+replay	build	2026-12-15T22:03:23.7193719Z Downloaded: 1591 file(s) [attempted 1591/9165 = 17%, 440 KB/s]
+replay	build	2026-12-15T22:03:23.8271123Z Downloaded: 1670 file(s) [attempted 1670/9165 = 18%, 651 KB/s]
+replay	build	2026-12-15T22:03:23.9596573Z Downloaded: 1747 file(s) [attempted 1747/9165 = 19%, 718 KB/s]
+replay	build	2026-12-15T22:03:24.0649691Z Downloaded: 1797 file(s) [attempted 1797/9165 = 19%, 205 KB/s]
+replay	build	2026-12-15T22:03:24.1787313Z Downloaded: 1857 file(s) [attempted 1857/9165 = 20%, 741 KB/s]
+replay	build	2026-12-15T22:03:24.2799496Z Downloaded: 1912 file(s) [attempted 1912/9165 = 20%, 197 KB/s]
+replay	build	2026-12-15T22:03:24.3802094Z Downloaded: 1983 file(s) [attempted 1983/9165 = 21%, 357 KB/s]
+replay	build	2026-12-15T22:03:24.4921750Z Downloaded: 2043 file(s) [attempted 2043/9165 = 22%, 184 KB/s]
+replay	build	2026-12-15T22:03:24.5922794Z Downloaded: 2110 file(s) [attempted 2110/9165 = 23%, 93 KB/s]
+replay	build	2026-12-15T22:03:24.6937808Z Downloaded: 2191 file(s) [attempted 2191/9165 = 23%, 535 KB/s]
+replay	build	2026-12-15T22:03:24.8005525Z Downloaded: 2275 file(s) [attempted 2275/9165 = 24%, 312 KB/s]
+replay	build	2026-12-15T22:03:24.9060182Z Downloaded: 2333 file(s) [attempted 2333/9165 = 25%, 296 KB/s]
+replay	build	2026-12-15T22:03:25.0094423Z Downloaded: 2407 file(s) [attempted 2407/9165 = 26%, 309 KB/s]
+replay	build	2026-12-15T22:03:25.1202028Z Downloaded: 2466 file(s) [attempted 2466/9165 = 26%, 514 KB/s]
+replay	build	2026-12-15T22:03:25.2373910Z Downloaded: 2550 file(s) [attempted 2550/9165 = 27%, 580 KB/s]
+replay	build	2026-12-15T22:03:25.3371187Z Downloaded: 2624 file(s) [attempted 2624/9165 = 28%, 121 KB/s]
+replay	build	2026-12-15T22:03:25.4368045Z Downloaded: 2722 file(s) [attempted 2722/9165 = 29%, 561 KB/s]
+replay	build	2026-12-15T22:03:25.5378615Z Downloaded: 2794 file(s) [attempted 2794/9165 = 30%, 629 KB/s]
+replay	build	2026-12-15T22:03:25.6392246Z Downloaded: 2863 file(s) [attempted 2863/9165 = 31%, 35 KB/s]
+replay	build	2026-12-15T22:03:25.7374125Z Downloaded: 2933 file(s) [attempted 2933/9165 = 32%, 218 KB/s]
+replay	build	2026-12-15T22:03:25.8571949Z Downloaded: 2993 file(s) [attempted 2993/9165 = 32%, 4176 KB/s]
+replay	build	2026-12-15T22:03:25.9591856Z Downloaded: 3059 file(s) [attempted 3059/9165 = 33%, 353 KB/s]
+replay	build	2026-12-15T22:03:26.0879070Z Downloaded: 3126 file(s) [attempted 3126/9165 = 34%, 363 KB/s]
+replay	build	2026-12-15T22:03:26.2160223Z Downloaded: 3191 file(s) [attempted 3191/9165 = 34%, 907 KB/s]
+replay	build	2026-12-15T22:03:26.3280017Z Downloaded: 3241 file(s) [attempted 3241/9165 = 35%, 889 KB/s]
+replay	build	2026-12-15T22:03:26.4286651Z Downloaded: 3322 file(s) [attempted 3322/9165 = 36%, 350 KB/s]
+replay	build	2026-12-15T22:03:26.5388129Z Downloaded: 3406 file(s) [attempted 3406/9165 = 37%, 1213 KB/s]
+replay	build	2026-12-15T22:03:26.6485255Z Downloaded: 3492 file(s) [attempted 3492/9165 = 38%, 3138 KB/s]
+replay	build	2026-12-15T22:03:26.7672150Z Downloaded: 3569 file(s) [attempted 3569/9165 = 38%, 264 KB/s]
+replay	build	2026-12-15T22:03:26.9047954Z Downloaded: 3638 file(s) [attempted 3638/9165 = 39%, 163 KB/s]
+replay	build	2026-12-15T22:03:27.0150342Z Downloaded: 3700 file(s) [attempted 3700/9165 = 40%, 421 KB/s]
+replay	build	2026-12-15T22:03:27.1202993Z Downloaded: 3810 file(s) [attempted 3810/9165 = 41%, 1009 KB/s]
+replay	build	2026-12-15T22:03:27.2192806Z Downloaded: 3915 file(s) [attempted 3915/9165 = 42%, 3180 KB/s]
+replay	build	2026-12-15T22:03:27.3232111Z Downloaded: 4017 file(s) [attempted 4017/9165 = 43%, 145 KB/s]
+replay	build	2026-12-15T22:03:27.4232163Z Downloaded: 4111 file(s) [attempted 4111/9165 = 44%, 741 KB/s]
+replay	build	2026-12-15T22:03:27.5261685Z Downloaded: 4181 file(s) [attempted 4181/9165 = 45%, 219 KB/s]
+replay	build	2026-12-15T22:03:27.6312769Z Downloaded: 4279 file(s) [attempted 4279/9165 = 46%, 332 KB/s]
+replay	build	2026-12-15T22:03:27.7332058Z Downloaded: 4370 file(s) [attempted 4370/9165 = 47%, 1678 KB/s]
+replay	build	2026-12-15T22:03:27.8358991Z Downloaded: 4434 file(s) [attempted 4434/9165 = 48%, 1435 KB/s]
+replay	build	2026-12-15T22:03:27.9348359Z Downloaded: 4506 file(s) [attempted 4506/9165 = 49%, 288 KB/s]
+replay	build	2026-12-15T22:03:28.0351562Z Downloaded: 4564 file(s) [attempted 4564/9165 = 49%, 936 KB/s]
+replay	build	2026-12-15T22:03:28.1348611Z Downloaded: 4611 file(s) [attempted 4611/9165 = 50%, 226 KB/s]
+replay	build	2026-12-15T22:03:28.2427124Z Downloaded: 4668 file(s) [attempted 4668/9165 = 50%, 1057 KB/s]
+replay	build	2026-12-15T22:03:28.3421901Z Downloaded: 4757 file(s) [attempted 4757/9165 = 51%, 79 KB/s]
+replay	build	2026-12-15T22:03:28.4635351Z Downloaded: 4839 file(s) [attempted 4839/9165 = 52%, 586 KB/s]
+replay	build	2026-12-15T22:03:28.5662502Z Downloaded: 4917 file(s) [attempted 4917/9165 = 53%, 1057 KB/s]
+replay	build	2026-12-15T22:03:28.6743385Z Downloaded: 4989 file(s) [attempted 4989/9165 = 54%, 47 KB/s]
+replay	build	2026-12-15T22:03:28.7780962Z Downloaded: 5068 file(s) [attempted 5068/9165 = 55%, 223 KB/s]
+replay	build	2026-12-15T22:03:28.8872360Z Downloaded: 5147 file(s) [attempted 5147/9165 = 56%, 204 KB/s]
+replay	build	2026-12-15T22:03:28.9931971Z Downloaded: 5214 file(s) [attempted 5214/9165 = 56%, 418 KB/s]
+replay	build	2026-12-15T22:03:29.0921824Z Downloaded: 5297 file(s) [attempted 5297/9165 = 57%, 2035 KB/s]
+replay	build	2026-12-15T22:03:29.1924329Z Downloaded: 5381 file(s) [attempted 5381/9165 = 58%, 860 KB/s]
+replay	build	2026-12-15T22:03:29.3103386Z Downloaded: 5450 file(s) [attempted 5450/9165 = 59%, 232 KB/s]
+replay	build	2026-12-15T22:03:29.4104825Z Downloaded: 5534 file(s) [attempted 5534/9165 = 60%, 2095 KB/s]
+replay	build	2026-12-15T22:03:29.5123907Z Downloaded: 5632 file(s) [attempted 5632/9165 = 61%, 240 KB/s]
+replay	build	2026-12-15T22:03:29.6178263Z Downloaded: 5732 file(s) [attempted 5732/9165 = 62%, 219 KB/s]
+replay	build	2026-12-15T22:03:29.7208922Z Downloaded: 5811 file(s) [attempted 5811/9165 = 63%, 97 KB/s]
+replay	build	2026-12-15T22:03:29.8326781Z Downloaded: 5895 file(s) [attempted 5895/9165 = 64%, 944 KB/s]
+replay	build	2026-12-15T22:03:29.9663788Z Downloaded: 5952 file(s) [attempted 5952/9165 = 64%, 463 KB/s]
+replay	build	2026-12-15T22:03:30.0831348Z Downloaded: 6026 file(s) [attempted 6026/9165 = 65%, 711 KB/s]
+replay	build	2026-12-15T22:03:30.1809604Z Downloaded: 6110 file(s) [attempted 6110/9165 = 66%, 472 KB/s]
+replay	build	2026-12-15T22:03:30.2840090Z Downloaded: 6206 file(s) [attempted 6206/9165 = 67%, 502 KB/s]
+replay	build	2026-12-15T22:03:30.3844595Z Downloaded: 6309 file(s) [attempted 6309/9165 = 68%, 67 KB/s]
+replay	build	2026-12-15T22:03:30.4849392Z Downloaded: 6428 file(s) [attempted 6428/9165 = 70%, 293 KB/s]
+replay	build	2026-12-15T22:03:30.5859748Z Downloaded: 6545 file(s) [attempted 6545/9165 = 71%, 2208 KB/s]
+replay	build	2026-12-15T22:03:30.6921963Z Downloaded: 6634 file(s) [attempted 6634/9165 = 72%, 2257 KB/s]
+replay	build	2026-12-15T22:03:30.7905444Z Downloaded: 6734 file(s) [attempted 6734/9165 = 73%, 1494 KB/s]
+replay	build	2026-12-15T22:03:30.8952245Z Downloaded: 6839 file(s) [attempted 6839/9165 = 74%, 423 KB/s]
+replay	build	2026-12-15T22:03:30.9989776Z Downloaded: 6954 file(s) [attempted 6954/9165 = 75%, 788 KB/s]
+replay	build	2026-12-15T22:03:31.1021487Z Downloaded: 7062 file(s) [attempted 7062/9165 = 77%, 357 KB/s]
+replay	build	2026-12-15T22:03:31.2024910Z Downloaded: 7157 file(s) [attempted 7157/9165 = 78%, 619 KB/s]
+replay	build	2026-12-15T22:03:31.3139055Z Downloaded: 7253 file(s) [attempted 7253/9165 = 79%, 1229 KB/s]
+replay	build	2026-12-15T22:03:31.4439328Z Downloaded: 7298 file(s) [attempted 7298/9165 = 79%, 2469 KB/s]
+replay	build	2026-12-15T22:03:31.7671266Z Downloaded: 7349 file(s) [attempted 7349/9165 = 80%, 179 KB/s]
+replay	build	2026-12-15T22:03:31.8699921Z Downloaded: 7392 file(s) [attempted 7392/9165 = 80%, 163 KB/s]
+replay	build	2026-12-15T22:03:32.1777527Z Downloaded: 7463 file(s) [attempted 7463/9165 = 81%, 288 KB/s]
+replay	build	2026-12-15T22:03:32.2778488Z Downloaded: 7502 file(s) [attempted 7502/9165 = 81%, 1000 KB/s]
+replay	build	2026-12-15T22:03:32.3850223Z Downloaded: 7588 file(s) [attempted 7588/9165 = 82%, 428 KB/s]
+replay	build	2026-12-15T22:03:32.4941655Z Downloaded: 7671 file(s) [attempted 7671/9165 = 83%, 397 KB/s]
+replay	build	2026-12-15T22:03:32.6009381Z Downloaded: 7750 file(s) [attempted 7750/9165 = 84%, 154 KB/s]
+replay	build	2026-12-15T22:03:32.6994448Z Downloaded: 7836 file(s) [attempted 7836/9165 = 85%, 1375 KB/s]
+replay	build	2026-12-15T22:03:32.8025678Z Downloaded: 7917 file(s) [attempted 7917/9165 = 86%, 167 KB/s]
+replay	build	2026-12-15T22:03:32.9039301Z Downloaded: 7999 file(s) [attempted 7999/9165 = 87%, 166 KB/s]
+replay	build	2026-12-15T22:03:33.0501861Z Downloaded: 8104 file(s) [attempted 8104/9165 = 88%, 1664 KB/s]
+replay	build	2026-12-15T22:03:33.2793862Z Downloaded: 8116 file(s) [attempted 8116/9165 = 88%, 465 KB/s]
+replay	build	2026-12-15T22:03:33.3880506Z Downloaded: 8204 file(s) [attempted 8204/9165 = 89%, 489 KB/s]
+replay	build	2026-12-15T22:03:33.5211893Z Downloaded: 8305 file(s) [attempted 8305/9165 = 90%, 680 KB/s]
+replay	build	2026-12-15T22:03:33.7515240Z Downloaded: 8307 file(s) [attempted 8307/9165 = 90%, 752 KB/s]
+replay	build	2026-12-15T22:03:33.9760213Z Downloaded: 8396 file(s) [attempted 8396/9165 = 91%, 271 KB/s]
+replay	build	2026-12-15T22:03:34.1311859Z Downloaded: 8487 file(s) [attempted 8487/9165 = 92%, 1574 KB/s]
+replay	build	2026-12-15T22:03:34.2369041Z Downloaded: 8542 file(s) [attempted 8542/9165 = 93%, 1158 KB/s]
+replay	build	2026-12-15T22:03:34.3363001Z Downloaded: 8592 file(s) [attempted 8592/9165 = 93%, 3221 KB/s]
+replay	build	2026-12-15T22:03:34.4399388Z Downloaded: 8665 file(s) [attempted 8665/9165 = 94%, 911 KB/s]
+replay	build	2026-12-15T22:03:34.5811891Z Downloaded: 8730 file(s) [attempted 8730/9165 = 95%, 709 KB/s]
+replay	build	2026-12-15T22:03:34.6783172Z Downloaded: 8819 file(s) [attempted 8819/9165 = 96%, 205 KB/s]
+replay	build	2026-12-15T22:03:34.8079994Z Downloaded: 8907 file(s) [attempted 8907/9165 = 97%, 450 KB/s]
+replay	build	2026-12-15T22:03:34.9090365Z Downloaded: 8946 file(s) [attempted 8946/9165 = 97%, 259 KB/s]
+replay	build	2026-12-15T22:03:35.0481574Z Downloaded: 9022 file(s) [attempted 9022/9165 = 98%, 1046 KB/s]
+replay	build	2026-12-15T22:03:35.1239926Z Downloaded: 9089 file(s) [attempted 9089/9165 = 99%, 1554 KB/s]
+replay	build	2026-12-15T22:03:35.1240456Z Downloaded: 9165 file(s) [attempted 9165/9165 = 100%, 1554 KB/s]
+replay	build	2026-12-15T22:03:35.1258291Z Still decompressing downloaded files...
+replay	build	2026-12-15T22:04:02.1608140Z Decompressed 9165 file(s)
+replay	build	2026-12-15T22:04:02.1608458Z Already decompressed 9165 file(s)
+replay	build	2026-12-15T22:06:25.7109410Z ✔ [18739/18751] Built FourNo222 (1.7s)
+replay	build	2026-12-15T22:06:25.7109756Z ✔ [18741/18751] Built AtMostInsert (2.9s)
+replay	build	2026-12-15T22:06:25.7109957Z ✔ [18743/18751] Built AtMostBridge (3.7s)
+replay	build	2026-12-15T22:06:25.7110147Z ✔ [18745/18751] Built AtMostEnds (1.6s)
+replay	build	2026-12-15T22:06:25.7110333Z ✔ [18747/18751] Built AtMost (1.5s)
+replay	build	2026-12-15T22:06:25.7110512Z ✔ [18749/18751] Built Formal757 (1.5s)
+replay	build	2026-12-15T22:06:25.7110816Z Build completed successfully (18751 jobs).
+replay	build	2026-12-15T22:06:25.7111138Z 	Command being timed: "lake build Challenge Formal757"
+replay	build	2026-12-15T22:06:25.7111338Z 	User time (seconds): 375.20
+replay	build	2026-12-15T22:06:25.7111490Z 	System time (seconds): 73.66
+replay	build	2026-12-15T22:06:25.7111646Z 	Percent of CPU this job got: 312%
+replay	build	2026-12-15T22:06:25.7111828Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:23.48
+replay	build	2026-12-15T22:06:25.7112019Z 	Average shared text size (kbytes): 0
+replay	build	2026-12-15T22:06:25.7112187Z 	Average unshared data size (kbytes): 0
+replay	build	2026-12-15T22:06:25.7112366Z 	Average stack size (kbytes): 0
+replay	build	2026-12-15T22:06:25.7112518Z 	Average total size (kbytes): 0
+replay	build	2026-12-15T22:06:25.7112676Z 	Maximum resident set size (kbytes): 3846088
+replay	build	2026-12-15T22:06:25.7112853Z 	Average resident set size (kbytes): 0
+replay	build	2026-12-15T22:06:25.7113028Z 	Major (requiring I/O) page faults: 290
+replay	build	2026-12-15T22:06:25.7113213Z 	Minor (reclaiming a frame) page faults: 6533280
+replay	build	2026-12-15T22:06:25.7113394Z 	Voluntary context switches: 264491
+replay	build	2026-12-15T22:06:25.7113554Z 	Involuntary context switches: 172507
+replay	build	2026-12-15T22:06:25.7113708Z 	Swaps: 0
+replay	build	2026-12-15T22:06:25.7113825Z 	File system inputs: 808
+replay	build	2026-12-15T22:06:25.7113970Z 	File system outputs: 1799856
+replay	build	2026-12-15T22:06:25.7114115Z 	Socket messages sent: 0
+replay	build	2026-12-15T22:06:25.7114253Z 	Socket messages received: 0
+replay	build	2026-12-15T22:06:25.7114393Z 	Signals delivered: 0
+replay	build	2026-12-15T22:06:25.7114522Z 	Page size (bytes): 4096
+replay	build	2026-12-15T22:06:25.7114654Z 	Exit status: 0
+replay	scan	﻿2026-12-15T22:06:25.7148552Z ##[group]Run grep -rn --include=*.lean -E "^\s*(sorry|admit)\b|native_decide|@\[extern" . --exclude-dir=.lake | grep -v '^./Challenge.lean' || echo "no sorry/admit/native_decide/extern outside Challenge"
+replay	scan	2026-12-15T22:06:25.7149332Z ^[[36;1mgrep -rn --include=*.lean -E "^\s*(sorry|admit)\b|native_decide|@\[extern" . --exclude-dir=.lake | grep -v '^./Challenge.lean' || echo "no sorry/admit/native_decide/extern outside Challenge"^[[0m
+replay	scan	2026-12-15T22:06:25.7201129Z shell: /usr/bin/bash -e {0}
+replay	scan	2026-12-15T22:06:25.7201288Z ##[endgroup]
+replay	scan	2026-12-15T22:06:25.7436382Z no sorry/admit/native_decide/extern outside Challenge
+replay	comparator	﻿2026-12-15T22:06:25.7463262Z ##[group]Run /usr/bin/time -v bash scripts/verify-comparator-replay.sh 2>&1 | tee comparator.log
+replay	comparator	2026-12-15T22:06:25.7463728Z ^[[36;1m/usr/bin/time -v bash scripts/verify-comparator-replay.sh 2>&1 | tee comparator.log^[[0m
+replay	comparator	2026-12-15T22:06:25.7464134Z ^[[36;1mfor k in 'Lean default' nanoda con-ron; do grep -F "$k kernel accepts the solution" comparator.log; done^[[0m
+replay	comparator	2026-12-15T22:06:25.7464468Z ^[[36;1mgrep -F 'Your solution is okay!' comparator.log^[[0m
+replay	comparator	2026-12-15T22:06:25.7501785Z shell: /usr/bin/bash -e {0}
+replay	comparator	2026-12-15T22:06:25.7501941Z ##[endgroup]
+replay	comparator	2026-12-15T22:06:29.7903801Z Current branch: HEAD
+replay	comparator	2026-12-15T22:06:29.7904225Z Using cache from origin: (some leanprover-community/mathlib4)
+replay	comparator	2026-12-15T22:06:29.7904561Z No files to download
+replay	comparator	2026-12-15T22:06:29.7904771Z Already decompressed 9165 file(s)
+replay	comparator	2026-12-15T22:06:30.5732797Z Resolving dependencies
+replay	comparator	2026-12-15T22:06:30.5733303Z Building Challenge
+replay	comparator	2026-12-15T22:06:33.7356452Z ⚠ [18355/18357] Replayed Challenge
+replay	comparator	2026-12-15T22:06:33.7357872Z warning: Challenge.lean:36:64: Try this:
+replay	comparator	2026-12-15T22:06:33.7358550Z   ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+replay	comparator	2026-12-15T22:06:33.7358781Z 
+replay	comparator	2026-12-15T22:06:33.7358960Z The basic `∀` syntax is preferred over `∀ᵉ`.
+replay	comparator	2026-12-15T22:06:33.7359264Z warning: Challenge.lean:97:8: declaration uses `sorry`
+replay	comparator	2026-12-15T22:06:33.7359626Z warning: Challenge.lean:102:8: declaration uses `sorry`
+replay	comparator	2026-12-15T22:06:33.7360993Z warning: Challenge.lean:106:8: declaration uses `sorry`
+replay	comparator	2026-12-15T22:06:33.7362347Z warning: Challenge.lean:114:8: declaration uses `sorry`
+replay	comparator	2026-12-15T22:06:34.0534312Z Build completed successfully (18357 jobs).
+replay	comparator	2026-12-15T22:06:37.6367736Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PA757.six_elevenths_le_sSup, PA757.six_elevenths_admissible, PA757.sidon_nonempty, PA757.sparse_inequality, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+replay	comparator	2026-12-15T22:06:37.6369650Z Building Formal757
+replay	comparator	2026-12-15T22:06:40.9019941Z ⚠ [18370/18747] Replayed Solution
+replay	comparator	2026-12-15T22:06:40.9020815Z warning: Solution.lean:6538:20: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+replay	comparator	2026-12-15T22:06:40.9021239Z 
+replay	comparator	2026-12-15T22:06:40.9021350Z Note: The updated constant has a different type:
+replay	comparator	2026-12-15T22:06:40.9021706Z   ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+replay	comparator	2026-12-15T22:06:40.9021950Z instead of
+replay	comparator	2026-12-15T22:06:40.9022181Z   ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+replay	comparator	2026-12-15T22:06:40.9022663Z warning: Solution.lean:6568:22: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+replay	comparator	2026-12-15T22:06:40.9023055Z 
+replay	comparator	2026-12-15T22:06:40.9023158Z Note: The updated constant has a different type:
+replay	comparator	2026-12-15T22:06:40.9023522Z   ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+replay	comparator	2026-12-15T22:06:40.9023775Z instead of
+replay	comparator	2026-12-15T22:06:40.9024004Z   ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+replay	comparator	2026-12-15T22:06:40.9024266Z warning: Solution.lean:7097:64: Try this:
+replay	comparator	2026-12-15T22:06:40.9024635Z   ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+replay	comparator	2026-12-15T22:06:40.9024847Z 
+replay	comparator	2026-12-15T22:06:40.9024984Z The basic `∀` syntax is preferred over `∀ᵉ`.
+replay	comparator	2026-12-15T22:06:40.9025343Z warning: Solution.lean:7690:8: Variable name `e` is not explicitly referenced.
+replay	comparator	2026-12-15T22:06:40.9025614Z 
+replay	comparator	2026-12-15T22:06:40.9025981Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+replay	comparator	2026-12-15T22:06:40.9026493Z   [apply] _e
+replay	comparator	2026-12-15T22:06:40.9026589Z 
+replay	comparator	2026-12-15T22:06:40.9026777Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+replay	comparator	2026-12-15T22:06:41.1192756Z Build completed successfully (18747 jobs).
+replay	comparator	2026-12-15T22:06:51.8811088Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PA757.six_elevenths_le_sSup, PA757.six_elevenths_admissible, PA757.sidon_nonempty, PA757.sparse_inequality, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Formal757
+replay	comparator	2026-12-15T22:06:54.8069233Z Running con-ron kernel on solution
+replay	comparator	2026-12-15T22:06:54.8069699Z con-ron: accepted 18152 declarations (--verified)
+replay	comparator	2026-12-15T22:06:54.8145668Z con-ron kernel accepts the solution
+replay	comparator	2026-12-15T22:06:54.8146035Z Running nanoda kernel on solution
+replay	comparator	2026-12-15T22:06:59.0061620Z nanoda kernel accepts the solution
+replay	comparator	2026-12-15T22:06:59.0061927Z Running Lean default kernel on solution
+replay	comparator	2026-12-15T22:07:15.7756570Z Lean default kernel accepts the solution
+replay	comparator	2026-12-15T22:07:15.7757641Z Your solution is okay!
+replay	comparator	2026-12-15T22:07:15.7829195Z 	Command being timed: "bash scripts/verify-comparator-replay.sh"
+replay	comparator	2026-12-15T22:07:15.7832200Z 	User time (seconds): 6.41
+replay	comparator	2026-12-15T22:07:15.7832883Z 	System time (seconds): 2.32
+replay	comparator	2026-12-15T22:07:15.7833193Z 	Percent of CPU this job got: 17%
+replay	comparator	2026-12-15T22:07:15.7833486Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.02
+replay	comparator	2026-12-15T22:07:15.7833797Z 	Average shared text size (kbytes): 0
+replay	comparator	2026-12-15T22:07:15.7834079Z 	Average unshared data size (kbytes): 0
+replay	comparator	2026-12-15T22:07:15.7834328Z 	Average stack size (kbytes): 0
+replay	comparator	2026-12-15T22:07:15.7834552Z 	Average total size (kbytes): 0
+replay	comparator	2026-12-15T22:07:15.7834786Z 	Maximum resident set size (kbytes): 710096
+replay	comparator	2026-12-15T22:07:15.7835049Z 	Average resident set size (kbytes): 0
+replay	comparator	2026-12-15T22:07:15.7835296Z 	Major (requiring I/O) page faults: 76
+replay	comparator	2026-12-15T22:07:15.7835560Z 	Minor (reclaiming a frame) page faults: 44002
+replay	comparator	2026-12-15T22:07:15.7835835Z 	Voluntary context switches: 44892
+replay	comparator	2026-12-15T22:07:15.7836097Z 	Involuntary context switches: 158
+replay	comparator	2026-12-15T22:07:15.7836327Z 	Swaps: 0
+replay	comparator	2026-12-15T22:07:15.7836522Z 	File system inputs: 13832
+replay	comparator	2026-12-15T22:07:15.7836746Z 	File system outputs: 335064
+replay	comparator	2026-12-15T22:07:15.7836965Z 	Socket messages sent: 0
+replay	comparator	2026-12-15T22:07:15.7837177Z 	Socket messages received: 0
+replay	comparator	2026-12-15T22:07:15.7837393Z 	Signals delivered: 0
+replay	comparator	2026-12-15T22:07:15.7837594Z 	Page size (bytes): 4096
+replay	comparator	2026-12-15T22:07:15.7837791Z 	Exit status: 0
+replay	comparator	2026-12-15T22:07:15.7850835Z Lean default kernel accepts the solution
+replay	comparator	2026-12-15T22:07:15.7865446Z nanoda kernel accepts the solution
+replay	comparator	2026-12-15T22:07:15.7878752Z con-ron kernel accepts the solution
+replay	comparator	2026-12-15T22:07:15.7892024Z Your solution is okay!
+replay	Post Run actions/checkout@v4	﻿2026-12-15T22:07:15.8028577Z Post job cleanup.
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8757164Z [command]/usr/bin/git version
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8797838Z git version 2.56.1
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8828307Z Temporarily overriding HOME='/home/runner/work/_temp/1e455426-1b45-4b2e-bb30-7daca17fb874' before making global git config changes
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8829264Z Adding repository directory to the temporary git global config as a safe directory
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8833229Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erdos757-six-elevenths/erdos757-six-elevenths
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8875530Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.8923819Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.9227645Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.9266947Z http.https://github.com/.extraheader
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.9278697Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.9317277Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.9562542Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+replay	Post Run actions/checkout@v4	2026-12-15T22:07:15.9613319Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+replay	Complete job	﻿2026-12-15T22:07:15.9990112Z Cleaning up orphan processes
+replay	Complete job	2026-12-15T22:07:16.0407447Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

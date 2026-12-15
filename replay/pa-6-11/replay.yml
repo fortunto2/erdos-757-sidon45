@@ -1,0 +1,33 @@
+# Independent replay of PanoramicaSystems' Lean proof (commit 8f4f3ed) by Comparator with the
+# toolchain's three kernels (Lean default, nanoda, con-ron) under bubblewrap. Nothing in the proof is changed.
+name: replay
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap zstd
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: build
+        run: |
+          git log --oneline -3
+          git diff --stat 8f4f3ed HEAD -- . ':!.github' ':!scripts'
+          lake exe cache get
+          /usr/bin/time -v lake build Challenge Formal757 2>&1 | tail -30
+      - name: scan
+        run: grep -rn --include=*.lean -E "^\s*(sorry|admit)\b|native_decide|@\[extern" . --exclude-dir=.lake | grep -v '^./Challenge.lean' || echo "no sorry/admit/native_decide/extern outside Challenge"
+      - name: comparator
+        run: |
+          /usr/bin/time -v bash scripts/verify-comparator-replay.sh 2>&1 | tee comparator.log
+          for k in 'Lean default' nanoda con-ron; do grep -F "$k kernel accepts the solution" comparator.log; done
+          grep -F 'Your solution is okay!' comparator.log

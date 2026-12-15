@@ -13,6 +13,10 @@ with 65 points in its first set below 4/7. The smallest known set below 4/7 has 
 (h = 17, K. Gill, doi:10.5281/zenodo.24521014, 24 Nov 2026; also K. Choi,
 doi:10.5281/zenodo.24651310).
 
+**New (v1.10, 2026-12-15): independent replay of Pan Arabica Systems' Lean proof of C_5b >= 6/11**
+(commit 8f4f3ed of PanoramicaSystems/erdos757-six-elevenths). Both definition bodies match Formal Conjectures.
+Comparator's Lean default, nanoda and con-ron kernels accepted all four statements. See [the replay report](replay/pa-6-11/).
+
 **New (v1.9, 2026-12-13): independent replay of R. Iqbal's 17a certificate (diagonal Ramsey, C_17 <= 3.7589*)**
 (commit a695c31 of abdulrahimiqbal/verified-world-records, Tao PR #749): checksums, our own recomputation of
 exp F(1), both of the author's exact verifiers (C and Python), Lean 4.32.1 + Mathlib build, standard axioms and
